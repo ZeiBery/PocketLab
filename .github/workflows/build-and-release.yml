@@ -1,0 +1,107 @@
+name: Build Debug APK & GitHub Release
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    tags:
+      - "v*"
+  pull_request:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Build, Test & Release Debug APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Restore Debug Keystore
+        run: |
+          if [ -f debug.keystore.base64 ]; then
+            base64 -d debug.keystore.base64 > debug.keystore
+          else
+            keytool -genkeypair -v -keystore debug.keystore \
+              -storepass android -alias androiddebugkey -keypass android \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+      - name: Make Gradlew Executable
+        run: chmod +x ./gradlew
+
+      - name: Run Unit Tests
+        run: ./gradlew :app:testDebugUnitTest
+
+      - name: Build Debug APK
+        run: ./gradlew :app:assembleDebug
+
+      - name: Extract App Version & Prepare APK
+        id: app_meta
+        run: |
+          VERSION_NAME=$(grep -E 'versionName\s*=' app/build.gradle.kts | head -n1 | sed -E 's/.*"([^"]+)".*/\1/')
+          VERSION_CODE=$(grep -E 'versionCode\s*=' app/build.gradle.kts | head -n1 | sed -E 's/[^0-9]*([0-9]+).*/\1/')
+          if [ -z "$VERSION_NAME" ]; then
+            VERSION_NAME="1.0.0"
+          fi
+          TAG_NAME="v${VERSION_NAME}"
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            TAG_NAME="${GITHUB_REF_NAME}"
+          fi
+          APK_SRC="app/build/outputs/apk/debug/app-debug.apk"
+          APK_OUT="PocketLab-${TAG_NAME}-debug.apk"
+          cp "$APK_SRC" "$APK_OUT"
+          echo "version_name=${VERSION_NAME}" >> "$GITHUB_OUTPUT"
+          echo "version_code=${VERSION_CODE}" >> "$GITHUB_OUTPUT"
+          echo "tag_name=${TAG_NAME}" >> "$GITHUB_OUTPUT"
+          echo "apk_file=${APK_OUT}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload Debug APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PocketLab-${{ steps.app_meta.outputs.tag_name }}-debug-apk
+          path: ${{ steps.app_meta.outputs.apk_file }}
+
+      - name: Publish Debug APK to GitHub Release
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.app_meta.outputs.tag_name }}
+          name: PocketLab ${{ steps.app_meta.outputs.tag_name }} (Debug Build)
+          body: |
+            ## PocketLab ${{ steps.app_meta.outputs.tag_name }} (Build ${{ steps.app_meta.outputs.version_code }})
+
+            **Your Pocket Engineering Laboratory** — *Calculate. Understand. Learn. Anywhere.*
+
+            ### Unduh & Instal
+            1. Unduh file **`${{ steps.app_meta.outputs.apk_file }}`** pada bagian **Assets** di bawah.
+            2. Buka file `.apk` di perangkat Android Anda (Android 7.0 / API 24 ke atas).
+            3. Izinkan instalasi dari sumber tidak dikenal (*Install unknown apps*) jika diminta.
+            4. Buka **PocketLab** dan gunakan seluruh fitur secara offline tanpa login.
+
+            ### Info Build
+            - **Versi Aplikasi:** `${{ steps.app_meta.outputs.version_name }}` (versionCode `${{ steps.app_meta.outputs.version_code }}`)
+            - **Tipe Build:** Debug APK
+            - **Commit:** `${{ github.sha }}`
+          files: ${{ steps.app_meta.outputs.apk_file }}
+          draft: false
+          prerelease: false
+          generate_release_notes: true
