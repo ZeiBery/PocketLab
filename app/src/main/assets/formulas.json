@@ -1,187 +1,229 @@
 [
   {
     "id": "form_ohms_law",
-    "title": "Ohm's Law",
-    "domain": "Electronics",
+    "title_id": "Hukum Ohm",
+    "title_en": "Ohm's Law",
+    "domain_id": "Elektronika",
+    "domain_en": "Electronics",
     "expression": "V = I × R",
     "variables": [
-      { "symbol": "V", "name": "Voltage (Potential Difference)", "unit": "V (Volts)" },
-      { "symbol": "I", "name": "Electric Current", "unit": "A (Amperes)" },
-      { "symbol": "R", "name": "Electrical Resistance", "unit": "Ω (Ohms)" }
+      { "symbol": "V", "name_id": "Tegangan (Beda Potensial)", "name_en": "Voltage (Potential Difference)", "unit": "V (Volts)" },
+      { "symbol": "I", "name_id": "Arus Listrik", "name_en": "Electric Current", "unit": "A (Amperes)" },
+      { "symbol": "R", "name_id": "Hambatan Listrik", "name_en": "Electrical Resistance", "unit": "Ω (Ohms)" }
     ],
-    "explanation": "States that current through an ideal linear resistor is directly proportional to the voltage across it and inversely proportional to its resistance.",
+    "explanation_id": "Menyatakan bahwa arus pada resistor linear ideal berbanding lurus dengan tegangan dan berbanding terbalik dengan hambatannya.",
+    "explanation_en": "States that current through an ideal linear resistor is directly proportional to the voltage across it and inversely proportional to its resistance.",
     "relatedToolId": "calc_ohms_law"
   },
   {
     "id": "form_dc_power",
-    "title": "DC Electrical Power",
-    "domain": "Electronics",
+    "title_id": "Daya Listrik DC",
+    "title_en": "DC Electrical Power",
+    "domain_id": "Elektronika",
+    "domain_en": "Electronics",
     "expression": "P = V × I = I² × R = V² / R",
     "variables": [
-      { "symbol": "P", "name": "Electrical Power", "unit": "W (Watts)" },
-      { "symbol": "V", "name": "Voltage", "unit": "V (Volts)" },
-      { "symbol": "I", "name": "Current", "unit": "A (Amperes)" },
-      { "symbol": "R", "name": "Resistance", "unit": "Ω (Ohms)" }
+      { "symbol": "P", "name_id": "Daya Listrik", "name_en": "Electrical Power", "unit": "W (Watts)" },
+      { "symbol": "V", "name_id": "Tegangan", "name_en": "Voltage", "unit": "V (Volts)" },
+      { "symbol": "I", "name_id": "Arus", "name_en": "Current", "unit": "A (Amperes)" },
+      { "symbol": "R", "name_id": "Resistansi", "name_en": "Resistance", "unit": "Ω (Ohms)" }
     ],
-    "explanation": "Rate at which electrical energy is transferred or dissipated as heat in a DC resistive load.",
+    "explanation_id": "Laju transfer atau disipasi energi listrik menjadi panas pada beban resistif DC.",
+    "explanation_en": "Rate at which electrical energy is transferred or dissipated as heat in a DC resistive load.",
     "relatedToolId": "calc_power"
   },
   {
     "id": "form_voltage_divider",
-    "title": "Resistive Voltage Divider",
-    "domain": "Electronics",
+    "title_id": "Pembagi Tegangan Resistif",
+    "title_en": "Resistive Voltage Divider",
+    "domain_id": "Elektronika",
+    "domain_en": "Electronics",
     "expression": "Vout = Vin × (R2 / (R1 + R2))",
     "variables": [
-      { "symbol": "Vout", "name": "Output Voltage", "unit": "V (Volts)" },
-      { "symbol": "Vin", "name": "Input Voltage", "unit": "V (Volts)" },
-      { "symbol": "R1", "name": "Top Series Resistor", "unit": "Ω (Ohms)" },
-      { "symbol": "R2", "name": "Bottom Ground Resistor", "unit": "Ω (Ohms)" }
+      { "symbol": "Vout", "name_id": "Tegangan Keluaran", "name_en": "Output Voltage", "unit": "V (Volts)" },
+      { "symbol": "Vin", "name_id": "Tegangan Masukan", "name_en": "Input Voltage", "unit": "V (Volts)" },
+      { "symbol": "R1", "name_id": "Resistor Seri Atas", "name_en": "Top Series Resistor", "unit": "Ω (Ohms)" },
+      { "symbol": "R2", "name_id": "Resistor Bawah ke Ground", "name_en": "Bottom Ground Resistor", "unit": "Ω (Ohms)" }
     ],
-    "explanation": "Produces an output voltage that is a fraction of its input voltage. Assumes negligible load current drawn from Vout.",
+    "explanation_id": "Menghasilkan tegangan keluaran berupa pecahan dari tegangan masukan. Mengasumsikan arus beban pada Vout sangat kecil.",
+    "explanation_en": "Produces an output voltage that is a fraction of its input voltage. Assumes negligible load current drawn from Vout.",
     "relatedToolId": "calc_voltage_divider"
   },
   {
     "id": "form_resistors_series",
-    "title": "Resistors in Series",
-    "domain": "Electronics",
+    "title_id": "Resistor Rangkaian Seri",
+    "title_en": "Resistors in Series",
+    "domain_id": "Elektronika",
+    "domain_en": "Electronics",
     "expression": "R_total = R1 + R2 + ... + Rn",
     "variables": [
-      { "symbol": "R_total", "name": "Total Equivalent Resistance", "unit": "Ω (Ohms)" },
-      { "symbol": "R1..Rn", "name": "Individual Resistor Values", "unit": "Ω (Ohms)" }
+      { "symbol": "R_total", "name_id": "Resistansi Total Ekuivalen", "name_en": "Total Equivalent Resistance", "unit": "Ω (Ohms)" },
+      { "symbol": "R1..Rn", "name_id": "Nilai Masing-Masing Resistor", "name_en": "Individual Resistor Values", "unit": "Ω (Ohms)" }
     ],
-    "explanation": "In a series chain, the same current flows through every resistor, so their resistances add linearly.",
+    "explanation_id": "Pada rangkaian seri, arus yang sama mengalir melewati setiap resistor sehingga nilai hambatannya dijumlahkan langsung.",
+    "explanation_en": "In a series chain, the same current flows through every resistor, so their resistances add linearly.",
     "relatedToolId": "calc_resistor_network"
   },
   {
     "id": "form_resistors_parallel",
-    "title": "Resistors in Parallel",
-    "domain": "Electronics",
+    "title_id": "Resistor Rangkaian Paralel",
+    "title_en": "Resistors in Parallel",
+    "domain_id": "Elektronika",
+    "domain_en": "Electronics",
     "expression": "1 / R_total = 1/R1 + 1/R2 + ... + 1/Rn",
     "variables": [
-      { "symbol": "R_total", "name": "Total Equivalent Resistance", "unit": "Ω (Ohms)" },
-      { "symbol": "R1..Rn", "name": "Branch Resistances", "unit": "Ω (Ohms)" }
+      { "symbol": "R_total", "name_id": "Resistansi Total Ekuivalen", "name_en": "Total Equivalent Resistance", "unit": "Ω (Ohms)" },
+      { "symbol": "R1..Rn", "name_id": "Resistansi Tiap Cabang", "name_en": "Branch Resistances", "unit": "Ω (Ohms)" }
     ],
-    "explanation": "Parallel branches share the same voltage. Total resistance is always smaller than the smallest individual branch resistor.",
+    "explanation_id": "Cabang paralel memiliki tegangan yang sama. Resistansi total selalu lebih kecil daripada resistor cabang terkecil.",
+    "explanation_en": "Parallel branches share the same voltage. Total resistance is always smaller than the smallest individual branch resistor.",
     "relatedToolId": "calc_resistor_network"
   },
   {
     "id": "form_led_resistor",
-    "title": "LED Current-Limiting Resistor",
-    "domain": "Electronics",
+    "title_id": "Resistor Pembatas Arus LED",
+    "title_en": "LED Current-Limiting Resistor",
+    "domain_id": "Elektronika",
+    "domain_en": "Electronics",
     "expression": "R = (Vs − Vf) / If",
     "variables": [
-      { "symbol": "R", "name": "Limiting Resistance", "unit": "Ω (Ohms)" },
-      { "symbol": "Vs", "name": "Supply Voltage", "unit": "V (Volts)" },
-      { "symbol": "Vf", "name": "LED Forward Voltage", "unit": "V (Volts)" },
-      { "symbol": "If", "name": "Target Forward Current", "unit": "A (Amperes)" }
+      { "symbol": "R", "name_id": "Resistansi Pembatas", "name_en": "Limiting Resistance", "unit": "Ω (Ohms)" },
+      { "symbol": "Vs", "name_id": "Tegangan Sumber", "name_en": "Supply Voltage", "unit": "V (Volts)" },
+      { "symbol": "Vf", "name_id": "Tegangan Maju LED", "name_en": "LED Forward Voltage", "unit": "V (Volts)" },
+      { "symbol": "If", "name_id": "Arus Maju Target", "name_en": "Target Forward Current", "unit": "A (Amperes)" }
     ],
-    "explanation": "Protects an LED from excessive current by dropping the remaining supply voltage (Vs − Vf) across a series resistor.",
+    "explanation_id": "Melindungi LED dari arus berlebih dengan menjatuhkan sisa tegangan sumber (Vs − Vf) pada resistor seri.",
+    "explanation_en": "Protects an LED from excessive current by dropping the remaining supply voltage (Vs − Vf) across a series resistor.",
     "relatedToolId": "calc_led_resistor"
   },
   {
     "id": "form_capacitor_reactance",
-    "title": "Capacitive Reactance",
-    "domain": "Electronics",
+    "title_id": "Reaktansi Kapasitif",
+    "title_en": "Capacitive Reactance",
+    "domain_id": "Elektronika",
+    "domain_en": "Electronics",
     "expression": "Xc = 1 / (2π × f × C)",
     "variables": [
-      { "symbol": "Xc", "name": "Capacitive Reactance", "unit": "Ω (Ohms)" },
-      { "symbol": "f", "name": "Signal Frequency", "unit": "Hz (Hertz)" },
-      { "symbol": "C", "name": "Capacitance", "unit": "F (Farads)" }
+      { "symbol": "Xc", "name_id": "Reaktansi Kapasitif", "name_en": "Capacitive Reactance", "unit": "Ω (Ohms)" },
+      { "symbol": "f", "name_id": "Frekuensi Sinyal", "name_en": "Signal Frequency", "unit": "Hz (Hertz)" },
+      { "symbol": "C", "name_id": "Kapasitansi", "name_en": "Capacitance", "unit": "F (Farads)" }
     ],
-    "explanation": "Opposition of a capacitor to alternating current. Reactance decreases as frequency or capacitance increases.",
+    "explanation_id": "Hambatan kapasitor terhadap arus bolak-balik (AC). Reaktansi menurun saat frekuensi atau kapasitansi meningkat.",
+    "explanation_en": "Opposition of a capacitor to alternating current. Reactance decreases as frequency or capacitance increases.",
     "relatedToolId": "calc_unit_converter"
   },
   {
     "id": "form_rc_time_constant",
-    "title": "RC Time Constant",
-    "domain": "Electronics",
+    "title_id": "Konstanta Waktu RC",
+    "title_en": "RC Time Constant",
+    "domain_id": "Elektronika",
+    "domain_en": "Electronics",
     "expression": "τ = R × C",
     "variables": [
-      { "symbol": "τ", "name": "Time Constant", "unit": "s (Seconds)" },
-      { "symbol": "R", "name": "Resistance", "unit": "Ω (Ohms)" },
-      { "symbol": "C", "name": "Capacitance", "unit": "F (Farads)" }
+      { "symbol": "τ", "name_id": "Konstanta Waktu", "name_en": "Time Constant", "unit": "s (Seconds)" },
+      { "symbol": "R", "name_id": "Resistansi", "name_en": "Resistance", "unit": "Ω (Ohms)" },
+      { "symbol": "C", "name_id": "Kapasitansi", "name_en": "Capacitance", "unit": "F (Farads)" }
     ],
-    "explanation": "Time required for a capacitor in an RC circuit to charge to ~63.2% of the supply voltage (or discharge to ~36.8%).",
+    "explanation_id": "Waktu yang dibutuhkan kapasitor pada rangkaian RC untuk mengisi hingga ~63,2% tegangan sumber (atau mengosong hingga ~36,8%).",
+    "explanation_en": "Time required for a capacitor in an RC circuit to charge to ~63.2% of the supply voltage (or discharge to ~36.8%).",
     "relatedToolId": null
   },
   {
     "id": "form_electrical_energy",
-    "title": "Electrical Energy",
-    "domain": "Electrical",
+    "title_id": "Energi Listrik",
+    "title_en": "Electrical Energy",
+    "domain_id": "Listrik",
+    "domain_en": "Electrical",
     "expression": "E = P × t",
     "variables": [
-      { "symbol": "E", "name": "Electrical Energy", "unit": "Wh / kWh / J" },
-      { "symbol": "P", "name": "Power", "unit": "W or kW" },
-      { "symbol": "t", "name": "Duration", "unit": "h or s" }
+      { "symbol": "E", "name_id": "Energi Listrik", "name_en": "Electrical Energy", "unit": "Wh / kWh / J" },
+      { "symbol": "P", "name_id": "Daya", "name_en": "Power", "unit": "W / kW" },
+      { "symbol": "t", "name_id": "Durasi", "name_en": "Duration", "unit": "h / s" }
     ],
-    "explanation": "1 kWh equals 1,000 watts sustained for 1 hour, which is equivalent to 3,600,000 Joules (3.6 MJ).",
+    "explanation_id": "1 kWh setara dengan 1.000 watt yang digunakan selama 1 jam, atau sama dengan 3.600.000 Joule (3,6 MJ).",
+    "explanation_en": "1 kWh equals 1,000 watts sustained for 1 hour, which is equivalent to 3,600,000 Joules (3.6 MJ).",
     "relatedToolId": "calc_energy"
   },
   {
     "id": "form_battery_runtime",
-    "title": "Battery Runtime Estimate",
-    "domain": "Electrical",
+    "title_id": "Estimasi Waktu Pakai Baterai",
+    "title_en": "Battery Runtime Estimate",
+    "domain_id": "Listrik",
+    "domain_en": "Electrical",
     "expression": "t = (C / I_load) × η",
     "variables": [
-      { "symbol": "t", "name": "Estimated Runtime", "unit": "h (Hours)" },
-      { "symbol": "C", "name": "Battery Capacity", "unit": "mAh or Ah" },
-      { "symbol": "I_load", "name": "Average Load Current", "unit": "mA or A" },
-      { "symbol": "η", "name": "Usable Efficiency Factor", "unit": "0.0 – 1.0" }
+      { "symbol": "t", "name_id": "Estimasi Durasi", "name_en": "Estimated Runtime", "unit": "h (Hours)" },
+      { "symbol": "C", "name_id": "Kapasitas Baterai", "name_en": "Battery Capacity", "unit": "mAh / Ah" },
+      { "symbol": "I_load", "name_id": "Arus Beban Rata-rata", "name_en": "Average Load Current", "unit": "mA / A" },
+      { "symbol": "η", "name_id": "Faktor Efisiensi Terpakai", "name_en": "Usable Efficiency Factor", "unit": "0.0 – 1.0" }
     ],
-    "explanation": "Applies a realistic derating factor (typically 80–90%) to account for converter losses, voltage sag, and cutoff limits.",
+    "explanation_id": "Menerapkan faktor penurunan efisiensi (umumnya 80–90%) untuk memperhitungkan rugi regulator, jatuh tegangan, dan batas cutoff.",
+    "explanation_en": "Applies a realistic derating factor (typically 80–90%) to account for converter losses, voltage sag, and cutoff limits.",
     "relatedToolId": "calc_battery_runtime"
   },
   {
     "id": "form_dc_voltage_drop",
-    "title": "DC 2-Wire Voltage Drop",
-    "domain": "Electrical",
+    "title_id": "Jatuh Tegangan Kabel DC 2-Kawat",
+    "title_en": "DC 2-Wire Voltage Drop",
+    "domain_id": "Listrik",
+    "domain_en": "Electrical",
     "expression": "V_drop = I × (2 × L × ρ / A)",
     "variables": [
-      { "symbol": "V_drop", "name": "Voltage Drop", "unit": "V (Volts)" },
-      { "symbol": "I", "name": "Load Current", "unit": "A (Amperes)" },
-      { "symbol": "L", "name": "One-way Cable Length", "unit": "m (Meters)" },
-      { "symbol": "ρ", "name": "Conductor Resistivity", "unit": "Ω·mm²/m" },
-      { "symbol": "A", "name": "Cross-sectional Area", "unit": "mm²" }
+      { "symbol": "V_drop", "name_id": "Jatuh Tegangan", "name_en": "Voltage Drop", "unit": "V (Volts)" },
+      { "symbol": "I", "name_id": "Arus Beban", "name_en": "Load Current", "unit": "A (Amperes)" },
+      { "symbol": "L", "name_id": "Panjang Kabel Satu Arah", "name_en": "One-way Cable Length", "unit": "m (Meters)" },
+      { "symbol": "ρ", "name_id": "Resistivitas Konduktor", "name_en": "Conductor Resistivity", "unit": "Ω·mm²/m" },
+      { "symbol": "A", "name_id": "Luas Penampang Kabel", "name_en": "Cross-sectional Area", "unit": "mm²" }
     ],
-    "explanation": "Calculates voltage lost across both supply and return conductors in a DC cable run.",
+    "explanation_id": "Menghitung tegangan yang hilang sepanjang jalur suplai dan jalur kembali pada kabel DC.",
+    "explanation_en": "Calculates voltage lost across both supply and return conductors in a DC cable run.",
     "relatedToolId": "calc_voltage_drop"
   },
   {
     "id": "form_ipv4_hosts",
-    "title": "IPv4 Usable Hosts",
-    "domain": "Networking",
+    "title_id": "Jumlah Host IPv4 Terpakai",
+    "title_en": "IPv4 Usable Hosts",
+    "domain_id": "Jaringan",
+    "domain_en": "Networking",
     "expression": "Hosts = 2^(32 − prefix) − 2",
     "variables": [
-      { "symbol": "prefix", "name": "CIDR Subnet Prefix", "unit": "bits (0–32)" },
-      { "symbol": "Hosts", "name": "Usable Host Addresses", "unit": "addresses" }
+      { "symbol": "prefix", "name_id": "Prefix Subnet CIDR", "name_en": "CIDR Subnet Prefix", "unit": "bits (0–32)" },
+      { "symbol": "Hosts", "name_id": "Alamat Host yang Dapat Dipakai", "name_en": "Usable Host Addresses", "unit": "addresses" }
     ],
-    "explanation": "Subtracts the network address and broadcast address for prefixes /0 through /30. Exceptions: /31 provides 2 host links (RFC 3021) and /32 represents 1 host.",
+    "explanation_id": "Mengurangi alamat network dan broadcast untuk prefix /0 hingga /30. Pengecualian: /31 menyediakan 2 alamat point-to-point (RFC 3021) dan /32 adalah 1 host tunggal.",
+    "explanation_en": "Subtracts the network address and broadcast address for prefixes /0 through /30. Exceptions: /31 provides 2 host links (RFC 3021) and /32 represents 1 host.",
     "relatedToolId": "calc_ipv4_subnet"
   },
   {
     "id": "form_celsius_fahrenheit",
-    "title": "Temperature Offset Conversion",
-    "domain": "Physics & Units",
+    "title_id": "Konversi Suhu dengan Offset",
+    "title_en": "Temperature Offset Conversion",
+    "domain_id": "Fisika & Satuan",
+    "domain_en": "Physics & Units",
     "expression": "°F = (°C × 9/5) + 32  |  K = °C + 273.15",
     "variables": [
-      { "symbol": "°C", "name": "Degrees Celsius", "unit": "°C" },
-      { "symbol": "°F", "name": "Degrees Fahrenheit", "unit": "°F" },
-      { "symbol": "K", "name": "Kelvin", "unit": "K" }
+      { "symbol": "°C", "name_id": "Derajat Celcius", "name_en": "Degrees Celsius", "unit": "°C" },
+      { "symbol": "°F", "name_id": "Derajat Fahrenheit", "name_en": "Degrees Fahrenheit", "unit": "°F" },
+      { "symbol": "K", "name_id": "Kelvin", "name_en": "Kelvin", "unit": "K" }
     ],
-    "explanation": "Unlike length or mass, temperature scales have different zero offsets in addition to scale factors.",
+    "explanation_id": "Berbeda dengan panjang atau massa, skala suhu memiliki titik nol (offset) yang berbeda selain faktor skala.",
+    "explanation_en": "Unlike length or mass, temperature scales have different zero offsets in addition to scale factors.",
     "relatedToolId": "calc_unit_converter"
   },
   {
     "id": "form_percent_change",
-    "title": "Percentage Change",
-    "domain": "Mathematics",
+    "title_id": "Persentase Perubahan",
+    "title_en": "Percentage Change",
+    "domain_id": "Matematika",
+    "domain_en": "Mathematics",
     "expression": "%Δ = ((New − Old) / |Old|) × 100%",
     "variables": [
-      { "symbol": "Old", "name": "Baseline Value", "unit": "unitless" },
-      { "symbol": "New", "name": "Updated Value", "unit": "unitless" },
-      { "symbol": "%Δ", "name": "Relative Change", "unit": "%" }
+      { "symbol": "Old", "name_id": "Nilai Awal", "name_en": "Baseline Value", "unit": "-" },
+      { "symbol": "New", "name_id": "Nilai Baru", "name_en": "Updated Value", "unit": "-" },
+      { "symbol": "%Δ", "name_id": "Perubahan Relatif", "name_en": "Relative Change", "unit": "%" }
     ],
-    "explanation": "Measures relative increase or decrease compared to an initial reference quantity.",
+    "explanation_id": "Mengukur kenaikan atau penurunan relatif terhadap nilai referensi awal.",
+    "explanation_en": "Measures relative increase or decrease compared to an initial reference quantity.",
     "relatedToolId": "calc_percentage"
   }
 ]

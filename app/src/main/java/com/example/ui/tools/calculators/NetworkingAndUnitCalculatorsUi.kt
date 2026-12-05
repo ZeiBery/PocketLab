@@ -33,6 +33,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.example.core.localization.LocalAppLocale
+import com.example.core.localization.tr
 import com.example.core.units.NumberFormatter
 import com.example.core.units.UnitCategory
 import com.example.core.validation.DomainResult
@@ -61,19 +63,20 @@ fun Ipv4SubnetScreen(
     showFormulaInitially: Boolean,
     onSaveHistory: SaveHistoryCallback
 ) {
+    val locale = LocalAppLocale.current
     var ipAddress by remember { mutableStateOf("192.168.1.10") }
     var cidr by remember { mutableStateOf("24") }
     var resultState by remember { mutableStateOf<DomainResult<Ipv4SubnetOutput>?>(null) }
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
-            text = "Enter an IPv4 address (4 octets 0–255) and CIDR prefix (0–32).",
+            text = tr(locale, "Masukkan alamat IPv4 (4 oktet 0–255) dan prefix CIDR (0–32).", "Enter an IPv4 address (4 octets 0–255) and CIDR prefix (0–32)."),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             LabeledNumberField(
-                label = "IPv4 Address",
+                label = tr(locale, "Alamat IPv4", "IPv4 Address"),
                 value = ipAddress,
                 onValueChange = { ipAddress = it },
                 placeholder = "192.168.1.10",
@@ -95,7 +98,7 @@ fun Ipv4SubnetScreen(
 
         val success = (resultState as? DomainResult.Success)?.data
         CalculatorActionBar(
-            onCalculate = { resultState = Ipv4SubnetCalculator.calculate(ipAddress, cidr) },
+            onCalculate = { resultState = Ipv4SubnetCalculator.calculate(ipAddress, cidr, locale) },
             onReset = { ipAddress = ""; cidr = "24"; resultState = null },
             canSave = success != null,
             onSaveToHistory = {
@@ -103,10 +106,10 @@ fun Ipv4SubnetScreen(
                     onSaveHistory(
                         listOf(CalculationFieldItem("IPv4 / CIDR", "${out.ipAddress}/${out.cidr}", "")),
                         listOf(
-                            CalculationFieldItem("Network", out.networkAddress, ""),
+                            CalculationFieldItem(tr(locale, "Jaringan", "Network"), out.networkAddress, ""),
                             CalculationFieldItem("Broadcast", out.broadcastAddress, ""),
                             CalculationFieldItem("Subnet Mask", out.subnetMask, ""),
-                            CalculationFieldItem("Usable Hosts", out.usableHosts.toString(), "hosts")
+                            CalculationFieldItem(tr(locale, "Host Tersedia", "Usable Hosts"), NumberFormatter.formatInteger(out.usableHosts, locale), "hosts")
                         ),
                         out.specialCidrNote
                     )
@@ -115,24 +118,28 @@ fun Ipv4SubnetScreen(
         )
 
         when (val state = resultState) {
-            is DomainResult.Error -> StatusBanner(BannerTone.ERROR, "Invalid IPv4 / CIDR", state.message)
+            is DomainResult.Error -> StatusBanner(BannerTone.ERROR, tr(locale, "IPv4 / CIDR Tidak Valid", "Invalid IPv4 / CIDR"), state.message)
             is DomainResult.Success -> {
                 val out = state.data
                 if (out.specialCidrNote != null) {
-                    StatusBanner(BannerTone.INFO, "Special Prefix /${out.cidr}", out.specialCidrNote)
+                    StatusBanner(BannerTone.INFO, tr(locale, "Prefix Khusus /${out.cidr}", "Special Prefix /${out.cidr}"), out.specialCidrNote)
                 }
                 ResultCard(
-                    title = "Subnet Breakdown (/${out.cidr})",
-                    formulaText = "Hosts = 2^(32 − ${out.cidr}) − 2 (for /0–/30)",
-                    assumptionText = "IP Scope: ${out.ipScopeNote}",
+                    title = tr(locale, "Rincian Subnet (/${out.cidr})", "Subnet Breakdown (/${out.cidr})"),
+                    formulaText = "Hosts = 2^(32 − ${out.cidr}) − 2 (/0–/30)",
+                    assumptionText = "${tr(locale, "Cakupan IP", "IP Scope")}: ${out.ipScopeNote}",
                     showFormulaInitially = showFormulaInitially
                 ) {
-                    ResultMetricRow("Network Address", out.networkAddress, "/${out.cidr}", highlight = true)
-                    ResultMetricRow("Broadcast Address", out.broadcastAddress, "")
+                    ResultMetricRow(tr(locale, "Alamat Jaringan", "Network Address"), out.networkAddress, "/${out.cidr}", highlight = true)
+                    ResultMetricRow(tr(locale, "Alamat Broadcast", "Broadcast Address"), out.broadcastAddress, "")
                     ResultMetricRow("Subnet Mask", out.subnetMask, "")
                     ResultMetricRow("Wildcard Mask", out.wildcardMask, "")
-                    ResultMetricRow("Host Range", "${out.firstHost} – ${out.lastHost}", "")
-                    ResultMetricRow("Usable Hosts", out.usableHosts.toString(), "of ${out.totalAddresses}")
+                    ResultMetricRow(tr(locale, "Rentang Host", "Host Range"), "${out.firstHost} – ${out.lastHost}", "")
+                    ResultMetricRow(
+                        tr(locale, "Host Dapat Dipakai", "Usable Hosts"),
+                        NumberFormatter.formatInteger(out.usableHosts, locale),
+                        tr(locale, "dari ${NumberFormatter.formatInteger(out.totalAddresses, locale)}", "of ${NumberFormatter.formatInteger(out.totalAddresses, locale)}")
+                    )
                 }
             }
             null -> Unit
@@ -145,6 +152,7 @@ fun CidrConverterScreen(
     showFormulaInitially: Boolean,
     onSaveHistory: SaveHistoryCallback
 ) {
+    val locale = LocalAppLocale.current
     var fromCidrMode by remember { mutableStateOf(true) }
     var cidrInput by remember { mutableStateOf("24") }
     var maskInput by remember { mutableStateOf("255.255.255.0") }
@@ -165,20 +173,20 @@ fun CidrConverterScreen(
 
         if (fromCidrMode) {
             LabeledNumberField(
-                label = "CIDR Prefix (0–32)",
+                label = tr(locale, "Prefix CIDR (0–32)", "CIDR Prefix (0–32)"),
                 value = cidrInput,
                 onValueChange = { cidrInput = it },
-                placeholder = "e.g. 24",
+                placeholder = tr(locale, "mis. 24", "e.g. 24"),
                 unitLabel = "/",
                 keyboardType = KeyboardType.Number,
                 testTag = "cidr_prefix_input"
             )
         } else {
             LabeledNumberField(
-                label = "Dotted Subnet Mask",
+                label = tr(locale, "Subnet Mask Desimal", "Dotted Subnet Mask"),
                 value = maskInput,
                 onValueChange = { maskInput = it },
-                placeholder = "e.g. 255.255.255.0",
+                placeholder = tr(locale, "mis. 255.255.255.0", "e.g. 255.255.255.0"),
                 keyboardType = KeyboardType.Uri,
                 testTag = "cidr_mask_input"
             )
@@ -188,9 +196,9 @@ fun CidrConverterScreen(
         CalculatorActionBar(
             onCalculate = {
                 resultState = if (fromCidrMode) {
-                    CidrConverter.fromCidr(cidrInput)
+                    CidrConverter.fromCidr(cidrInput, locale)
                 } else {
-                    CidrConverter.fromSubnetMask(maskInput)
+                    CidrConverter.fromSubnetMask(maskInput, locale)
                 }
             },
             onReset = { cidrInput = "24"; maskInput = "255.255.255.0"; resultState = null },
@@ -202,7 +210,7 @@ fun CidrConverterScreen(
                         listOf(
                             CalculationFieldItem("CIDR", "/${out.cidr}", ""),
                             CalculationFieldItem("Subnet Mask", out.subnetMask, ""),
-                            CalculationFieldItem("Usable Hosts", out.usableHosts.toString(), "hosts")
+                            CalculationFieldItem(tr(locale, "Host Tersedia", "Usable Hosts"), NumberFormatter.formatInteger(out.usableHosts, locale), "hosts")
                         ),
                         null
                     )
@@ -211,7 +219,7 @@ fun CidrConverterScreen(
         )
 
         when (val state = resultState) {
-            is DomainResult.Error -> StatusBanner(BannerTone.ERROR, "Invalid Input", state.message)
+            is DomainResult.Error -> StatusBanner(BannerTone.ERROR, tr(locale, "Masukan Tidak Valid", "Invalid Input"), state.message)
             is DomainResult.Success -> {
                 val out = state.data
                 ResultCard(
@@ -219,11 +227,11 @@ fun CidrConverterScreen(
                     formulaText = out.binaryMask,
                     showFormulaInitially = showFormulaInitially
                 ) {
-                    ResultMetricRow("CIDR Prefix", "/${out.cidr}", "", highlight = true)
+                    ResultMetricRow(tr(locale, "Prefix CIDR", "CIDR Prefix"), "/${out.cidr}", "", highlight = true)
                     ResultMetricRow("Subnet Mask", out.subnetMask, "")
                     ResultMetricRow("Wildcard Mask", out.wildcardMask, "")
-                    ResultMetricRow("Total Addresses", out.totalAddresses.toString(), "")
-                    ResultMetricRow("Usable Hosts", out.usableHosts.toString(), "")
+                    ResultMetricRow(tr(locale, "Total Alamat", "Total Addresses"), NumberFormatter.formatInteger(out.totalAddresses, locale), "")
+                    ResultMetricRow(tr(locale, "Host Dapat Dipakai", "Usable Hosts"), NumberFormatter.formatInteger(out.usableHosts, locale), "")
                 }
             }
             null -> Unit
@@ -236,27 +244,28 @@ fun BinaryNetworkingScreen(
     showFormulaInitially: Boolean,
     onSaveHistory: SaveHistoryCallback
 ) {
+    val locale = LocalAppLocale.current
     var ipInput by remember { mutableStateOf("192.168.10.1") }
     var resultState by remember { mutableStateOf<DomainResult<BinaryNetworkingOutput>?>(null) }
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
-            text = "Inspect the 8-bit binary and hexadecimal representation of each IPv4 octet.",
+            text = tr(locale, "Periksa representasi biner 8-bit dan heksadesimal dari tiap oktet IPv4.", "Inspect the 8-bit binary and hexadecimal representation of each IPv4 octet."),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         LabeledNumberField(
-            label = "IPv4 Address",
+            label = tr(locale, "Alamat IPv4", "IPv4 Address"),
             value = ipInput,
             onValueChange = { ipInput = it },
-            placeholder = "e.g. 10.0.0.1",
+            placeholder = tr(locale, "mis. 10.0.0.1", "e.g. 10.0.0.1"),
             keyboardType = KeyboardType.Uri,
             testTag = "binnet_ip_input"
         )
 
         val success = (resultState as? DomainResult.Success)?.data
         CalculatorActionBar(
-            onCalculate = { resultState = BinaryNetworkingHelper.analyzeIpv4(ipInput) },
+            onCalculate = { resultState = BinaryNetworkingHelper.analyzeIpv4(ipInput, locale) },
             onReset = { ipInput = ""; resultState = null },
             canSave = success != null,
             onSaveToHistory = {
@@ -264,8 +273,8 @@ fun BinaryNetworkingScreen(
                     onSaveHistory(
                         listOf(CalculationFieldItem("IPv4", out.ipv4, "")),
                         listOf(
-                            CalculationFieldItem("Binary (32-bit)", out.fullBinary, ""),
-                            CalculationFieldItem("Hexadecimal", out.fullHex, "")
+                            CalculationFieldItem(tr(locale, "Biner (32-bit)", "Binary (32-bit)"), out.fullBinary, ""),
+                            CalculationFieldItem(tr(locale, "Heksadesimal", "Hexadecimal"), out.fullHex, "")
                         ),
                         null
                     )
@@ -274,19 +283,19 @@ fun BinaryNetworkingScreen(
         )
 
         when (val state = resultState) {
-            is DomainResult.Error -> StatusBanner(BannerTone.ERROR, "Invalid IPv4", state.message)
+            is DomainResult.Error -> StatusBanner(BannerTone.ERROR, tr(locale, "IPv4 Tidak Valid", "Invalid IPv4"), state.message)
             is DomainResult.Success -> {
                 val out = state.data
                 ResultCard(
-                    title = "32-Bit IPv4 Breakdown",
-                    formulaText = "Bit weights per octet: 128 · 64 · 32 · 16 · 8 · 4 · 2 · 1",
+                    title = tr(locale, "Rincian Biner IPv4 32-Bit", "32-Bit IPv4 Breakdown"),
+                    formulaText = tr(locale, "Bobot bit per oktet: 128 · 64 · 32 · 16 · 8 · 4 · 2 · 1", "Bit weights per octet: 128 · 64 · 32 · 16 · 8 · 4 · 2 · 1"),
                     showFormulaInitially = showFormulaInitially
                 ) {
-                    ResultMetricRow("32-bit Binary", out.fullBinary, "", highlight = true)
-                    ResultMetricRow("Hexadecimal", out.fullHex, "")
+                    ResultMetricRow(tr(locale, "Biner 32-bit", "32-bit Binary"), out.fullBinary, "", highlight = true)
+                    ResultMetricRow(tr(locale, "Heksadesimal", "Hexadecimal"), out.fullHex, "")
                     out.octets.forEachIndexed { idx, octet ->
                         ResultMetricRow(
-                            label = "Octet ${idx + 1} (${octet.decimal})",
+                            label = tr(locale, "Oktet ${idx + 1} (${octet.decimal})", "Octet ${idx + 1} (${octet.decimal})"),
                             value = octet.binary,
                             unit = "0x${octet.hex}"
                         )
@@ -300,6 +309,7 @@ fun BinaryNetworkingScreen(
 
 @Composable
 fun OsiModelReferenceScreen(layers: List<OsiLayerItem>) {
+    val locale = LocalAppLocale.current
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(16.dp),
@@ -307,7 +317,7 @@ fun OsiModelReferenceScreen(layers: List<OsiLayerItem>) {
     ) {
         item {
             Text(
-                text = "7-Layer OSI Reference Model (Top Layer 7 → Physical Layer 1)",
+                text = tr(locale, "Model Referensi OSI 7-Lapisan (Lapisan 7 → Lapisan Fisik 1)", "7-Layer OSI Reference Model (Top Layer 7 → Physical Layer 1)"),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -327,7 +337,7 @@ fun OsiModelReferenceScreen(layers: List<OsiLayerItem>) {
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Layer ${layer.layerNumber}: ${layer.name}",
+                            text = tr(locale, "Lapisan ${layer.layerNumber}: ${layer.name(locale)}", "Layer ${layer.layerNumber}: ${layer.name(locale)}"),
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.primary
                         )
@@ -343,19 +353,19 @@ fun OsiModelReferenceScreen(layers: List<OsiLayerItem>) {
                             )
                         }
                     }
-                    Text(text = layer.description, style = MaterialTheme.typography.bodySmall)
+                    Text(text = layer.description(locale), style = MaterialTheme.typography.bodySmall)
                     Text(
-                        text = "Protocols: ${layer.protocols.joinToString(", ")}",
+                        text = "${tr(locale, "Protokol", "Protocols")}: ${layer.protocols.joinToString(", ")}",
                         style = MonoFormulaStyle,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = "Devices: ${layer.devices.joinToString(", ")}",
+                        text = "${tr(locale, "Perangkat", "Devices")}: ${layer.devices(locale).joinToString(", ")}",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Text(
-                        text = "Troubleshoot: ${layer.troubleshootingTip}",
+                        text = "${tr(locale, "Tips Pemecahan Masalah", "Troubleshoot")}: ${layer.troubleshootingTip(locale)}",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.secondary
                     )
@@ -367,6 +377,7 @@ fun OsiModelReferenceScreen(layers: List<OsiLayerItem>) {
 
 @Composable
 fun CommonPortsReferenceScreen(ports: List<NetworkPortItem>) {
+    val locale = LocalAppLocale.current
     var query by remember { mutableStateOf("") }
     val filtered = remember(ports, query) {
         val q = query.trim().lowercase()
@@ -375,8 +386,10 @@ fun CommonPortsReferenceScreen(ports: List<NetworkPortItem>) {
             it.port.toString().contains(q) ||
                 it.service.lowercase().contains(q) ||
                 it.protocol.lowercase().contains(q) ||
-                it.category.lowercase().contains(q) ||
-                it.description.lowercase().contains(q)
+                it.category_id.lowercase().contains(q) ||
+                it.category_en.lowercase().contains(q) ||
+                it.description_id.lowercase().contains(q) ||
+                it.description_en.lowercase().contains(q)
         }
     }
 
@@ -384,7 +397,7 @@ fun CommonPortsReferenceScreen(ports: List<NetworkPortItem>) {
         OutlinedTextField(
             value = query,
             onValueChange = { query = it },
-            label = { Text("Filter ports, protocols, or services") },
+            label = { Text(tr(locale, "Saring port, protokol, atau layanan", "Filter ports, protocols, or services")) },
             leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
             singleLine = true,
             modifier = Modifier
@@ -425,13 +438,13 @@ fun CommonPortsReferenceScreen(ports: List<NetworkPortItem>) {
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Text(port.service, style = MaterialTheme.typography.titleSmall)
                                 Text(
-                                    text = "${port.protocol} • ${port.category}",
+                                    text = "${port.protocol} • ${port.category(locale)}",
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.secondary
                                 )
                             }
                             Text(
-                                text = port.description,
+                                text = port.description(locale),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -448,6 +461,7 @@ fun UnitConverterScreen(
     showFormulaInitially: Boolean,
     onSaveHistory: SaveHistoryCallback
 ) {
+    val locale = LocalAppLocale.current
     var category by remember { mutableStateOf(UnitCategory.LENGTH) }
     val availableUnits = remember(category) { UnitConverterCalculator.unitsByCategory[category].orEmpty() }
     var fromUnit by remember(category) { mutableStateOf(availableUnits.first()) }
@@ -462,7 +476,7 @@ fun UnitConverterScreen(
         UnitDropdownChip(
             selected = category,
             options = UnitCategory.entries,
-            labelProvider = { "Category: ${it.title}" },
+            labelProvider = { "${tr(locale, "Kategori", "Category")}: ${it.title(locale)}" },
             onSelected = {
                 category = it
                 resultState = null
@@ -471,10 +485,10 @@ fun UnitConverterScreen(
         )
 
         LabeledNumberField(
-            label = "Value to Convert (${fromUnit.name})",
+            label = "${tr(locale, "Nilai yang Dikonversi", "Value to Convert")} (${fromUnit.name(locale)})",
             value = rawValue,
             onValueChange = { rawValue = it },
-            placeholder = "e.g. 1",
+            placeholder = tr(locale, "mis. 1", "e.g. 1"),
             unitLabel = fromUnit.symbol,
             testTag = "unit_value_input"
         )
@@ -485,12 +499,13 @@ fun UnitConverterScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text("From Unit", style = MaterialTheme.typography.labelSmall)
+                Text(tr(locale, "Dari Satuan", "From Unit"), style = MaterialTheme.typography.labelSmall)
                 UnitDropdownChip(
                     selected = fromUnit,
                     options = availableUnits,
                     labelProvider = {
-                        if (it.subGroup.isNotEmpty()) "${it.symbol} (${it.subGroup})" else "${it.symbol} — ${it.name}"
+                        val sub = it.subGroup(locale)
+                        if (sub.isNotEmpty()) "${it.symbol} ($sub)" else "${it.symbol} — ${it.name(locale)}"
                     },
                     onSelected = {
                         fromUnit = it
@@ -500,11 +515,11 @@ fun UnitConverterScreen(
                 )
             }
             Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.End) {
-                Text("To Unit", style = MaterialTheme.typography.labelSmall)
+                Text(tr(locale, "Ke Satuan", "To Unit"), style = MaterialTheme.typography.labelSmall)
                 UnitDropdownChip(
                     selected = toUnit,
                     options = compatibleTargets,
-                    labelProvider = { "${it.symbol} — ${it.name}" },
+                    labelProvider = { "${it.symbol} — ${it.name(locale)}" },
                     onSelected = {
                         toUnit = it
                         resultState = null
@@ -516,14 +531,14 @@ fun UnitConverterScreen(
 
         val success = (resultState as? DomainResult.Success)?.data
         CalculatorActionBar(
-            onCalculate = { resultState = UnitConverterCalculator.convert(rawValue, fromUnit, toUnit) },
+            onCalculate = { resultState = UnitConverterCalculator.convert(rawValue, fromUnit, toUnit, locale) },
             onReset = { rawValue = ""; resultState = null },
             canSave = success != null,
             onSaveToHistory = {
                 success?.let { out ->
                     onSaveHistory(
-                        listOf(CalculationFieldItem("From (${out.fromUnit.name})", NumberFormatter.formatGeneral(out.inputValue), out.fromUnit.symbol)),
-                        listOf(CalculationFieldItem("To (${out.toUnit.name})", NumberFormatter.formatGeneral(out.outputValue), out.toUnit.symbol)),
+                        listOf(CalculationFieldItem("${tr(locale, "Dari", "From")} (${out.fromUnit.name(locale)})", NumberFormatter.formatGeneral(out.inputValue, locale), out.fromUnit.symbol)),
+                        listOf(CalculationFieldItem("${tr(locale, "Ke", "To")} (${out.toUnit.name(locale)})", NumberFormatter.formatGeneral(out.outputValue, locale), out.toUnit.symbol)),
                         out.formulaHint
                     )
                 }
@@ -531,18 +546,24 @@ fun UnitConverterScreen(
         )
 
         when (val state = resultState) {
-            is DomainResult.Error -> StatusBanner(BannerTone.ERROR, "Invalid Conversion", state.message)
+            is DomainResult.Error -> StatusBanner(BannerTone.ERROR, tr(locale, "Konversi Tidak Valid", "Invalid Conversion"), state.message)
             is DomainResult.Success -> {
                 val out = state.data
                 ResultCard(
-                    title = "${out.fromUnit.name} → ${out.toUnit.name}",
+                    title = "${out.fromUnit.name(locale)} → ${out.toUnit.name(locale)}",
                     formulaText = out.formulaHint,
-                    assumptionText = if (category == UnitCategory.TEMPERATURE) "Offset-aware temperature conversion (absolute zero floor: -273.15 °C)." else null,
+                    assumptionText = if (category == UnitCategory.TEMPERATURE) {
+                        tr(
+                            locale,
+                            "Konversi suhu berbasis offset (batas bawah nol mutlak: -273,15 °C).",
+                            "Offset-aware temperature conversion (absolute zero floor: -273.15 °C)."
+                        )
+                    } else null,
                     showFormulaInitially = showFormulaInitially
                 ) {
                     ResultMetricRow(
-                        label = "Converted Value (${out.toUnit.name})",
-                        value = NumberFormatter.formatGeneral(out.outputValue),
+                        label = "${tr(locale, "Nilai Terkonversi", "Converted Value")} (${out.toUnit.name(locale)})",
+                        value = NumberFormatter.formatGeneral(out.outputValue, locale),
                         unit = out.toUnit.symbol,
                         highlight = true
                     )

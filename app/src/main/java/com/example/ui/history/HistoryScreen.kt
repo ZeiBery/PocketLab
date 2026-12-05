@@ -7,11 +7,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -40,15 +38,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.core.localization.LocalAppLocale
+import com.example.core.localization.formatLocalizedTimestamp
+import com.example.core.localization.tr
 import com.example.data.local.CalculationHistoryEntity
 import com.example.data.local.PocketLabDatabase
 import com.example.data.models.CalculationFieldItem
 import com.example.ui.components.EmptyStateView
 import com.example.ui.components.PocketLabTopBar
 import com.example.ui.theme.MonoFormulaStyle
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 @Composable
 fun HistoryScreen(
@@ -59,13 +57,18 @@ fun HistoryScreen(
     onOpenTool: (String) -> Unit,
     onExploreTools: () -> Unit
 ) {
+    val locale = LocalAppLocale.current
     var showClearDialog by remember { mutableStateOf(false) }
     var selectedItem by remember { mutableStateOf<CalculationHistoryEntity?>(null) }
 
     Column(modifier = Modifier.fillMaxSize()) {
         PocketLabTopBar(
-            title = "Calculation History",
-            subtitle = "${items.size} / ${PocketLabDatabase.MAX_HISTORY_ENTRIES} saved (FIFO)",
+            title = tr(locale, "Riwayat Perhitungan", "Calculation History"),
+            subtitle = tr(
+                locale,
+                "${items.size} / ${PocketLabDatabase.MAX_HISTORY_ENTRIES} tersimpan (FIFO)",
+                "${items.size} / ${PocketLabDatabase.MAX_HISTORY_ENTRIES} saved (FIFO)"
+            ),
             actions = {
                 if (items.isNotEmpty()) {
                     IconButton(
@@ -74,7 +77,7 @@ fun HistoryScreen(
                             .minimumInteractiveComponentSize()
                             .testTag("clear_all_history_button")
                     ) {
-                        Icon(Icons.Filled.DeleteSweep, contentDescription = "Clear All History")
+                        Icon(Icons.Filled.DeleteSweep, contentDescription = tr(locale, "Hapus Semua Riwayat", "Clear All History"))
                     }
                 }
             }
@@ -83,9 +86,13 @@ fun HistoryScreen(
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
             if (items.isEmpty()) {
                 EmptyStateView(
-                    title = "No saved calculations yet",
-                    description = "History is saved manually. Press 'Save to History' inside any calculator to keep up to 200 calculations (oldest removed automatically via FIFO).",
-                    actionLabel = "Browse Tools",
+                    title = tr(locale, "Belum ada perhitungan tersimpan", "No saved calculations yet"),
+                    description = tr(
+                        locale,
+                        "Riwayat disimpan manual. Tekan 'Simpan ke Riwayat' di kalkulator mana pun untuk menyimpan hingga 200 perhitungan (data terlama dihapus otomatis dengan FIFO).",
+                        "History is saved manually. Press 'Save to History' inside any calculator to keep up to 200 calculations (oldest removed automatically via FIFO)."
+                    ),
+                    actionLabel = tr(locale, "Jelajahi Alat", "Browse Tools"),
                     onAction = onExploreTools
                 )
             } else {
@@ -103,7 +110,11 @@ fun HistoryScreen(
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Text(
-                                text = "Manual save only • Stores up to 200 entries (FIFO removes oldest when exceeded).",
+                                text = tr(
+                                    locale,
+                                    "Simpan manual saja • Maksimal 200 entri (FIFO menghapus entri terlama saat penuh).",
+                                    "Manual save only • Stores up to 200 entries (FIFO removes oldest when exceeded)."
+                                ),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
@@ -133,7 +144,7 @@ fun HistoryScreen(
                                     verticalArrangement = Arrangement.spacedBy(4.dp)
                                 ) {
                                     Text(
-                                        text = formatTimestamp(entry.createdAt),
+                                        text = formatLocalizedTimestamp(entry.createdAt, locale),
                                         style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -143,7 +154,7 @@ fun HistoryScreen(
                                     )
                                     if (inputs.isNotEmpty()) {
                                         Text(
-                                            text = "In: " + inputs.joinToString(" • ") { "${it.label}: ${it.value} ${it.unit}".trim() },
+                                            text = tr(locale, "Masuk: ", "In: ") + inputs.joinToString(" • ") { "${it.label}: ${it.value} ${it.unit}".trim() },
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
@@ -164,7 +175,7 @@ fun HistoryScreen(
                                 ) {
                                     Icon(
                                         Icons.Filled.Delete,
-                                        contentDescription = "Delete history entry",
+                                        contentDescription = tr(locale, "Hapus entri riwayat", "Delete history entry"),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 }
@@ -179,9 +190,15 @@ fun HistoryScreen(
     if (showClearDialog) {
         AlertDialog(
             onDismissRequest = { showClearDialog = false },
-            title = { Text("Clear All History?") },
+            title = { Text(tr(locale, "Hapus Semua Riwayat?", "Clear All History?")) },
             text = {
-                Text("This will permanently delete all ${items.size} saved calculation entries from this device. This action cannot be undone unless you have a JSON backup.")
+                Text(
+                    tr(
+                        locale,
+                        "Tindakan ini akan menghapus permanen seluruh ${items.size} entri perhitungan dari perangkat ini dan tidak dapat dibatalkan tanpa cadangan JSON.",
+                        "This will permanently delete all ${items.size} saved calculation entries from this device. This action cannot be undone unless you have a JSON backup."
+                    )
+                )
             },
             confirmButton = {
                 Button(
@@ -192,12 +209,12 @@ fun HistoryScreen(
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                     modifier = Modifier.testTag("confirm_clear_all_history")
                 ) {
-                    Text("Clear All")
+                    Text(tr(locale, "Hapus Semua", "Clear All"))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showClearDialog = false }) {
-                    Text("Cancel")
+                    Text(tr(locale, "Batal", "Cancel"))
                 }
             }
         )
@@ -211,17 +228,20 @@ fun HistoryScreen(
             title = { Text(detail.toolName) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Saved: ${formatTimestamp(detail.createdAt)}", style = MaterialTheme.typography.labelSmall)
-                    Text("Inputs", style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        tr(locale, "Tersimpan: ${formatLocalizedTimestamp(detail.createdAt, locale)}", "Saved: ${formatLocalizedTimestamp(detail.createdAt, locale)}"),
+                        style = MaterialTheme.typography.labelSmall
+                    )
+                    Text(tr(locale, "Masukan", "Inputs"), style = MaterialTheme.typography.titleSmall)
                     inputs.forEach { field ->
                         Text("• ${field.label}: ${field.value} ${field.unit}".trim(), style = MaterialTheme.typography.bodySmall)
                     }
-                    Text("Results", style = MaterialTheme.typography.titleSmall)
+                    Text(tr(locale, "Hasil", "Results"), style = MaterialTheme.typography.titleSmall)
                     results.forEach { field ->
                         Text("• ${field.label}: ${field.value} ${field.unit}".trim(), style = MonoFormulaStyle)
                     }
                     if (!detail.notes.isNullOrBlank()) {
-                        Text("Notes", style = MaterialTheme.typography.titleSmall)
+                        Text(tr(locale, "Catatan", "Notes"), style = MaterialTheme.typography.titleSmall)
                         Text(detail.notes, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
@@ -232,19 +252,14 @@ fun HistoryScreen(
                     selectedItem = null
                     onOpenTool(toolId)
                 }) {
-                    Text("Open Calculator")
+                    Text(tr(locale, "Buka Kalkulator", "Open Calculator"))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { selectedItem = null }) {
-                    Text("Close")
+                    Text(tr(locale, "Tutup", "Close"))
                 }
             }
         )
     }
-}
-
-private fun formatTimestamp(epochMs: Long): String {
-    val sdf = SimpleDateFormat("dd MMM yyyy, HH:mm", Locale.getDefault())
-    return sdf.format(Date(epochMs))
 }

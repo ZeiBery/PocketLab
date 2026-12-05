@@ -12,10 +12,15 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
-enum class ThemeMode(val label: String) {
-    SYSTEM("System"),
-    LIGHT("Light"),
-    DARK("Dark")
+import com.example.core.localization.AppLocale
+import com.example.core.localization.tr
+
+enum class ThemeMode(val labelId: String, val labelEn: String) {
+    SYSTEM("Sistem", "System"),
+    LIGHT("Terang", "Light"),
+    DARK("Gelap", "Dark");
+
+    fun label(locale: AppLocale = AppLocale.EN): String = tr(locale, labelId, labelEn)
 }
 
 data class SemanticColors(

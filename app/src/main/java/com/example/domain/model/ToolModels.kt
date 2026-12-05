@@ -1,21 +1,68 @@
 package com.example.domain.model
 
-enum class ToolCategory(val id: String, val title: String, val subtitle: String) {
-    ELECTRONICS("electronics", "Electronics", "Ohm's law, dividers, resistors, LED & SI prefixes"),
-    ELECTRICAL("electrical", "Electrical", "Energy, cost, battery runtime & voltage drop"),
-    MATHEMATICS("mathematics", "Mathematics", "Scientific calculator, bases & percentages"),
-    NETWORKING("networking", "Networking", "IPv4 subnetting, CIDR, binary, OSI & ports"),
-    CONVERTER("converter", "Unit Converter", "Length, mass, time, temperature, pressure & electrical")
+import com.example.core.localization.AppLocale
+import com.example.core.localization.tr
+
+enum class ToolCategory(
+    val id: String,
+    val titleId: String,
+    val titleEn: String,
+    val subtitleId: String,
+    val subtitleEn: String
+) {
+    ELECTRONICS(
+        "electronics",
+        "Elektronika",
+        "Electronics",
+        "Hukum Ohm, pembagi tegangan, resistor, LED & prefiks SI",
+        "Ohm's law, dividers, resistors, LED & SI prefixes"
+    ),
+    ELECTRICAL(
+        "electrical",
+        "Listrik",
+        "Electrical",
+        "Energi, biaya listrik, durasi baterai & jatuh tegangan",
+        "Energy, cost, battery runtime & voltage drop"
+    ),
+    MATHEMATICS(
+        "mathematics",
+        "Matematika",
+        "Mathematics",
+        "Kalkulator ilmiah, konverter basis & persentase",
+        "Scientific calculator, bases & percentages"
+    ),
+    NETWORKING(
+        "networking",
+        "Jaringan",
+        "Networking",
+        "Subnetting IPv4, CIDR, biner, model OSI & port",
+        "IPv4 subnetting, CIDR, binary, OSI & ports"
+    ),
+    CONVERTER(
+        "converter",
+        "Konverter Satuan",
+        "Unit Converter",
+        "Panjang, massa, waktu, suhu, tekanan & besaran listrik",
+        "Length, mass, time, temperature, pressure & electrical"
+    );
+
+    fun title(locale: AppLocale): String = tr(locale, titleId, titleEn)
+    fun subtitle(locale: AppLocale): String = tr(locale, subtitleId, subtitleEn)
 }
 
 data class ToolDescriptor(
     val id: String,
-    val title: String,
-    val shortDescription: String,
+    val titleId: String,
+    val titleEn: String,
+    val shortDescriptionId: String,
+    val shortDescriptionEn: String,
     val category: ToolCategory,
     val isReferenceOnly: Boolean = false,
     val keywords: List<String> = emptyList()
-)
+) {
+    fun title(locale: AppLocale): String = tr(locale, titleId, titleEn)
+    fun shortDescription(locale: AppLocale): String = tr(locale, shortDescriptionId, shortDescriptionEn)
+}
 
 object ToolCatalog {
     const val OHMS_LAW = "calc_ohms_law"
@@ -45,163 +92,196 @@ object ToolCatalog {
     const val UNIT_CONVERTER = "calc_unit_converter"
 
     val allTools: List<ToolDescriptor> = listOf(
-        // Electronics
         ToolDescriptor(
             id = OHMS_LAW,
-            title = "Ohm's Law Calculator",
-            shortDescription = "Solve Voltage (V), Current (I), or Resistance (R) from any two values.",
+            titleId = "Kalkulator Hukum Ohm",
+            titleEn = "Ohm's Law Calculator",
+            shortDescriptionId = "Hitung Tegangan (V), Arus (I), atau Resistansi (R) dari dua nilai diketahui.",
+            shortDescriptionEn = "Solve Voltage (V), Current (I), or Resistance (R) from any two values.",
             category = ToolCategory.ELECTRONICS,
-            keywords = listOf("ohm", "voltage", "current", "resistance", "v=ir")
+            keywords = listOf("ohm", "hukum ohm", "voltage", "tegangan", "current", "arus", "resistance", "hambatan", "v=ir")
         ),
         ToolDescriptor(
             id = POWER,
-            title = "Electrical Power Calculator",
-            shortDescription = "Calculate Power (P), V, I, and R using DC power relationships.",
+            titleId = "Kalkulator Daya Listrik",
+            titleEn = "Electrical Power Calculator",
+            shortDescriptionId = "Hitung Daya (P), V, I, dan R menggunakan relasi daya DC.",
+            shortDescriptionEn = "Calculate Power (P), V, I, and R using DC power relationships.",
             category = ToolCategory.ELECTRONICS,
-            keywords = listOf("watt", "power", "p=vi", "joule")
+            keywords = listOf("watt", "daya", "power", "p=vi", "joule")
         ),
         ToolDescriptor(
             id = VOLTAGE_DIVIDER,
-            title = "Voltage Divider",
-            shortDescription = "Find output voltage, ratio, and current across R1 and R2.",
+            titleId = "Pembagi Tegangan",
+            titleEn = "Voltage Divider",
+            shortDescriptionId = "Hitung tegangan keluaran, rasio, dan arus pada R1 serta R2.",
+            shortDescriptionEn = "Find output voltage, ratio, and current across R1 and R2.",
             category = ToolCategory.ELECTRONICS,
-            keywords = listOf("divider", "vout", "r1", "r2", "attenuation")
+            keywords = listOf("divider", "pembagi tegangan", "vout", "r1", "r2")
         ),
         ToolDescriptor(
             id = RESISTOR_NETWORK,
-            title = "Resistor Series & Parallel",
-            shortDescription = "Compute equivalent resistance for 2 to 10 series or parallel resistors.",
+            titleId = "Resistor Seri & Paralel",
+            titleEn = "Resistor Series & Parallel",
+            shortDescriptionId = "Hitung resistansi ekuivalen untuk 2 hingga 10 resistor seri atau paralel.",
+            shortDescriptionEn = "Compute equivalent resistance for 2 to 10 series or parallel resistors.",
             category = ToolCategory.ELECTRONICS,
-            keywords = listOf("series", "parallel", "resistor", "equivalent")
+            keywords = listOf("seri", "series", "paralel", "parallel", "resistor", "ekuivalen")
         ),
         ToolDescriptor(
             id = LED_RESISTOR,
-            title = "LED Resistor Calculator",
-            shortDescription = "Determine series limiting resistor, nearest E24 value, and wattage.",
+            titleId = "Kalkulator Resistor LED",
+            titleEn = "LED Resistor Calculator",
+            shortDescriptionId = "Tentukan resistor pembatas LED, nilai standar E24 terdekat, dan rating watt.",
+            shortDescriptionEn = "Determine series limiting resistor, nearest E24 value, and wattage.",
             category = ToolCategory.ELECTRONICS,
-            keywords = listOf("led", "diode", "forward voltage", "limiting resistor")
+            keywords = listOf("led", "dioda", "diode", "forward voltage", "resistor pembatas")
         ),
         ToolDescriptor(
             id = RESISTOR_COLOR,
-            title = "Resistor Color Code",
-            shortDescription = "Decode 4-band and 5-band axial resistor color stripes.",
+            titleId = "Kode Warna Resistor",
+            titleEn = "Resistor Color Code",
+            shortDescriptionId = "Dekode pita warna resistor aksial 4-band dan 5-band.",
+            shortDescriptionEn = "Decode 4-band and 5-band axial resistor color stripes.",
             category = ToolCategory.ELECTRONICS,
-            keywords = listOf("color", "band", "4-band", "5-band", "tolerance")
+            keywords = listOf("warna", "color", "band", "4-band", "5-band", "toleransi")
         ),
         ToolDescriptor(
             id = SMD_RESISTOR,
-            title = "SMD Resistor Decoder",
-            shortDescription = "Decode 3-digit, 4-digit, and R-notation surface-mount codes.",
+            titleId = "Dekoder Resistor SMD",
+            titleEn = "SMD Resistor Decoder",
+            shortDescriptionId = "Dekode kode SMD 3-digit, 4-digit, dan notasi desimal R.",
+            shortDescriptionEn = "Decode 3-digit, 4-digit, and R-notation surface-mount codes.",
             category = ToolCategory.ELECTRONICS,
             keywords = listOf("smd", "surface mount", "4r7", "103", "1002")
         ),
         ToolDescriptor(
             id = SI_PREFIX,
-            title = "SI Prefix Tool",
-            shortDescription = "Scale values across pico, nano, micro, milli, kilo, mega, and giga.",
+            titleId = "Alat Prefiks SI",
+            titleEn = "SI Prefix Tool",
+            shortDescriptionId = "Konversi nilai antar prefiks pico, nano, micro, milli, kilo, mega, dan giga.",
+            shortDescriptionEn = "Scale values across pico, nano, micro, milli, kilo, mega, and giga.",
             category = ToolCategory.ELECTRONICS,
-            keywords = listOf("prefix", "milli", "micro", "kilo", "mega", "engineering notation")
+            keywords = listOf("prefiks", "prefix", "milli", "micro", "kilo", "mega")
         ),
-
-        // Electrical
         ToolDescriptor(
             id = ENERGY,
-            title = "Energy Calculator",
-            shortDescription = "Compute electrical energy in Wh, kWh, and Joules from power & time.",
+            titleId = "Kalkulator Energi Listrik",
+            titleEn = "Energy Calculator",
+            shortDescriptionId = "Hitung energi listrik dalam Wh, kWh, dan Joule dari daya & durasi.",
+            shortDescriptionEn = "Compute electrical energy in Wh, kWh, and Joules from power & time.",
             category = ToolCategory.ELECTRICAL,
-            keywords = listOf("energy", "kwh", "wh", "joules", "watt-hour")
+            keywords = listOf("energi", "energy", "kwh", "wh", "joules")
         ),
         ToolDescriptor(
             id = ELECTRICITY_COST,
-            title = "Electricity Cost Calculator",
-            shortDescription = "Estimate daily and monthly electricity cost from power and tariff.",
+            titleId = "Estimasi Biaya Listrik",
+            titleEn = "Electricity Cost Calculator",
+            shortDescriptionId = "Perkirakan biaya listrik harian dan bulanan dari daya dan tarif.",
+            shortDescriptionEn = "Estimate daily and monthly electricity cost from power and tariff.",
             category = ToolCategory.ELECTRICAL,
-            keywords = listOf("cost", "tariff", "bill", "kwh", "electricity")
+            keywords = listOf("biaya", "cost", "tarif", "tariff", "tagihan", "kwh")
         ),
         ToolDescriptor(
             id = BATTERY_RUNTIME,
-            title = "Battery Runtime Estimator",
-            shortDescription = "Estimate battery operating time with configurable efficiency derating.",
+            titleId = "Estimator Durasi Baterai",
+            titleEn = "Battery Runtime Estimator",
+            shortDescriptionId = "Perkirakan lama pakai baterai dengan faktor efisiensi yang dapat diatur.",
+            shortDescriptionEn = "Estimate battery operating time with configurable efficiency derating.",
             category = ToolCategory.ELECTRICAL,
-            keywords = listOf("battery", "mah", "ah", "runtime", "ups")
+            keywords = listOf("baterai", "battery", "mah", "ah", "runtime", "ups")
         ),
         ToolDescriptor(
             id = VOLTAGE_DROP,
-            title = "Voltage Drop Calculator",
-            shortDescription = "Estimate cable voltage drop for copper and aluminum conductors.",
+            titleId = "Kalkulator Jatuh Tegangan",
+            titleEn = "Voltage Drop Calculator",
+            shortDescriptionId = "Perkirakan jatuh tegangan kabel untuk konduktor tembaga dan aluminium.",
+            shortDescriptionEn = "Estimate cable voltage drop for copper and aluminum conductors.",
             category = ToolCategory.ELECTRICAL,
-            keywords = listOf("voltage drop", "wire", "cable", "copper", "aluminum", "mm2")
+            keywords = listOf("jatuh tegangan", "voltage drop", "kabel", "wire", "tembaga", "copper", "mm2")
         ),
-
-        // Mathematics
         ToolDescriptor(
             id = SCIENTIFIC,
-            title = "Scientific Calculator",
-            shortDescription = "Evaluate expressions with trig, logs, powers, roots, and constants.",
+            titleId = "Kalkulator Ilmiah",
+            titleEn = "Scientific Calculator",
+            shortDescriptionId = "Evaluasi ekspresi dengan trigonometri, logaritma, pangkat, akar, dan konstanta.",
+            shortDescriptionEn = "Evaluate expressions with trig, logs, powers, roots, and constants.",
             category = ToolCategory.MATHEMATICS,
-            keywords = listOf("scientific", "sin", "cos", "log", "sqrt", "expression")
+            keywords = listOf("ilmiah", "scientific", "sin", "cos", "log", "sqrt", "ekspresi")
         ),
         ToolDescriptor(
             id = BASE_CONVERTER,
-            title = "Number Base Converter",
-            shortDescription = "Convert integers between Binary, Octal, Decimal, and Hexadecimal.",
+            titleId = "Konverter Basis Bilangan",
+            titleEn = "Number Base Converter",
+            shortDescriptionId = "Konversi bilangan bulat antara Biner, Oktal, Desimal, dan Heksadesimal.",
+            shortDescriptionEn = "Convert integers between Binary, Octal, Decimal, and Hexadecimal.",
             category = ToolCategory.MATHEMATICS,
-            keywords = listOf("binary", "octal", "decimal", "hex", "radix")
+            keywords = listOf("biner", "binary", "oktal", "octal", "desimal", "decimal", "hex")
         ),
         ToolDescriptor(
             id = PERCENTAGE,
-            title = "Percentage Calculator",
-            shortDescription = "Solve percentage of value, share ratio, and percentage change.",
+            titleId = "Kalkulator Persentase",
+            titleEn = "Percentage Calculator",
+            shortDescriptionId = "Hitung persen dari nilai, rasio persentase, dan persentase perubahan.",
+            shortDescriptionEn = "Solve percentage of value, share ratio, and percentage change.",
             category = ToolCategory.MATHEMATICS,
-            keywords = listOf("percent", "ratio", "change", "discount", "tolerance")
+            keywords = listOf("persen", "percent", "rasio", "perubahan", "toleransi")
         ),
-
-        // Networking
         ToolDescriptor(
             id = IPV4_SUBNET,
-            title = "IPv4 Subnet Calculator",
-            shortDescription = "Compute network, broadcast, mask, and host range including /31 & /32.",
+            titleId = "Kalkulator Subnet IPv4",
+            titleEn = "IPv4 Subnet Calculator",
+            shortDescriptionId = "Hitung network, broadcast, mask, dan rentang host termasuk /31 & /32.",
+            shortDescriptionEn = "Compute network, broadcast, mask, and host range including /31 & /32.",
             category = ToolCategory.NETWORKING,
             keywords = listOf("ipv4", "subnet", "cidr", "mask", "broadcast", "host")
         ),
         ToolDescriptor(
             id = CIDR_CONVERTER,
-            title = "CIDR Converter",
-            shortDescription = "Convert between CIDR prefix, subnet mask, wildcard, and host count.",
+            titleId = "Konverter CIDR",
+            titleEn = "CIDR Converter",
+            shortDescriptionId = "Konversi antara prefix CIDR, subnet mask, wildcard, dan jumlah host.",
+            shortDescriptionEn = "Convert between CIDR prefix, subnet mask, wildcard, and host count.",
             category = ToolCategory.NETWORKING,
             keywords = listOf("cidr", "netmask", "wildcard", "prefix")
         ),
         ToolDescriptor(
             id = BINARY_NET,
-            title = "Binary Networking Helper",
-            shortDescription = "Inspect 32-bit binary and hex octets of any IPv4 address.",
+            titleId = "Pembantu Jaringan Biner",
+            titleEn = "Binary Networking Helper",
+            shortDescriptionId = "Periksa oktet biner 32-bit dan heksadesimal dari alamat IPv4.",
+            shortDescriptionEn = "Inspect 32-bit binary and hex octets of any IPv4 address.",
             category = ToolCategory.NETWORKING,
-            keywords = listOf("binary", "octet", "ipv4", "bit")
+            keywords = listOf("biner", "binary", "oktet", "octet", "ipv4", "bit")
         ),
         ToolDescriptor(
             id = OSI_MODEL,
-            title = "OSI Model Reference",
-            shortDescription = "7-layer OSI architecture with PDUs, protocols, devices, and tips.",
+            titleId = "Referensi Model OSI",
+            titleEn = "OSI Model Reference",
+            shortDescriptionId = "Arsitektur 7-layer OSI lengkap dengan PDU, protokol, perangkat, dan tips.",
+            shortDescriptionEn = "7-layer OSI architecture with PDUs, protocols, devices, and tips.",
             category = ToolCategory.NETWORKING,
             isReferenceOnly = true,
-            keywords = listOf("osi", "layer", "tcp/ip", "pdu", "network model")
+            keywords = listOf("osi", "layer", "tcp/ip", "pdu", "model jaringan")
         ),
         ToolDescriptor(
             id = COMMON_PORTS,
-            title = "Common Network Ports",
-            shortDescription = "Offline directory of standard TCP and UDP ports and services.",
+            titleId = "Referensi Port Jaringan Umum",
+            titleEn = "Common Network Ports",
+            shortDescriptionId = "Direktori offline port TCP dan UDP standar beserta layanannya.",
+            shortDescriptionEn = "Offline directory of standard TCP and UDP ports and services.",
             category = ToolCategory.NETWORKING,
             isReferenceOnly = true,
             keywords = listOf("port", "tcp", "udp", "http", "ssh", "dns")
         ),
-
-        // Unit Converter
         ToolDescriptor(
             id = UNIT_CONVERTER,
-            title = "Unit Converter",
-            shortDescription = "Convert Length, Mass, Time, Temperature, Pressure & Electrical units.",
+            titleId = "Konverter Satuan",
+            titleEn = "Unit Converter",
+            shortDescriptionId = "Konversi Panjang, Massa, Waktu, Suhu, Tekanan & Besaran Listrik.",
+            shortDescriptionEn = "Convert Length, Mass, Time, Temperature, Pressure & Electrical units.",
             category = ToolCategory.CONVERTER,
-            keywords = listOf("unit", "convert", "temperature", "celsius", "pressure", "length")
+            keywords = listOf("satuan", "unit", "konversi", "suhu", "celcius", "tekanan", "panjang")
         )
     )
 

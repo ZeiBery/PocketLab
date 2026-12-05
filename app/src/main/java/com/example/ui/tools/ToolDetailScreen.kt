@@ -12,6 +12,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.core.localization.LocalAppLocale
+import com.example.core.localization.tr
 import com.example.data.models.CalculationFieldItem
 import com.example.data.repository.ReferenceContent
 import com.example.domain.model.ToolCatalog
@@ -49,12 +51,13 @@ fun ToolDetailScreen(
     onSaveHistory: (String, String, List<CalculationFieldItem>, List<CalculationFieldItem>, String?) -> Unit,
     onNavigateBack: () -> Unit
 ) {
+    val locale = LocalAppLocale.current
     val descriptor = ToolCatalog.findById(toolId)
 
     Column(modifier = Modifier.fillMaxSize()) {
         PocketLabTopBar(
-            title = descriptor?.title ?: "Tool",
-            subtitle = descriptor?.category?.title,
+            title = descriptor?.title(locale) ?: tr(locale, "Alat", "Tool"),
+            subtitle = descriptor?.category?.title(locale),
             onNavigateBack = onNavigateBack,
             actions = {
                 FavoriteToggleButton(
@@ -66,7 +69,7 @@ fun ToolDetailScreen(
 
         val saveFn: (List<CalculationFieldItem>, List<CalculationFieldItem>, String?) -> Unit =
             { inputs, results, notes ->
-                onSaveHistory(toolId, descriptor?.title ?: toolId, inputs, results, notes)
+                onSaveHistory(toolId, descriptor?.title(locale) ?: toolId, inputs, results, notes)
             }
 
         // Reference screens use LazyColumn internally, so don't wrap them in verticalScroll
@@ -127,7 +130,7 @@ fun ToolDetailScreen(
 
                         ToolCatalog.UNIT_CONVERTER -> UnitConverterScreen(showFormulasExpanded, saveFn)
 
-                        else -> Text("Unknown tool ID: $toolId")
+                        else -> Text(tr(locale, "ID alat tidak dikenal: $toolId", "Unknown tool ID: $toolId"))
                     }
                 }
             }

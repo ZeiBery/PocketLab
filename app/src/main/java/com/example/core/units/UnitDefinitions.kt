@@ -1,5 +1,8 @@
 package com.example.core.units
 
+import com.example.core.localization.AppLocale
+import com.example.core.localization.tr
+
 enum class SiPrefix(
     val symbol: String,
     val label: String,
@@ -41,20 +44,27 @@ enum class PowerUnit(val symbol: String, val toWatts: Double) {
     KILOWATT("kW", 1e3)
 }
 
-enum class UnitCategory(val id: String, val title: String) {
-    LENGTH("length", "Length"),
-    MASS("mass", "Mass"),
-    TIME("time", "Time"),
-    TEMPERATURE("temperature", "Temperature"),
-    PRESSURE("pressure", "Pressure"),
-    ELECTRICAL("electrical", "Electrical Quantities")
+enum class UnitCategory(val id: String, val titleId: String, val titleEn: String) {
+    LENGTH("length", "Panjang", "Length"),
+    MASS("mass", "Massa", "Mass"),
+    TIME("time", "Waktu", "Time"),
+    TEMPERATURE("temperature", "Suhu", "Temperature"),
+    PRESSURE("pressure", "Tekanan", "Pressure"),
+    ELECTRICAL("electrical", "Besaran Listrik", "Electrical Quantities");
+
+    fun title(locale: AppLocale): String = tr(locale, titleId, titleEn)
 }
 
 data class UnitDef(
     val id: String,
     val symbol: String,
-    val name: String,
+    val nameId: String,
+    val nameEn: String,
     val category: UnitCategory,
     val toBaseFactor: Double = 1.0,
-    val subGroup: String = ""
-)
+    val subGroupId: String = "",
+    val subGroupEn: String = ""
+) {
+    fun name(locale: AppLocale): String = tr(locale, nameId, nameEn)
+    fun subGroup(locale: AppLocale): String = tr(locale, subGroupId, subGroupEn)
+}

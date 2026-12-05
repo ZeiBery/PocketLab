@@ -34,6 +34,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import com.example.core.localization.LocalAppLocale
+import com.example.core.localization.tr
 import com.example.data.local.FavoriteEntity
 import com.example.data.repository.FavoriteItemTypes
 import com.example.domain.model.ToolCatalog
@@ -49,6 +51,7 @@ fun ToolsScreen(
     onOpenTool: (String) -> Unit,
     onNavigateBack: (() -> Unit)? = null
 ) {
+    val locale = LocalAppLocale.current
     var selectedCategory by remember(initialCategoryId) {
         mutableStateOf(ToolCategory.entries.find { it.id == initialCategoryId })
     }
@@ -64,8 +67,8 @@ fun ToolsScreen(
 
     Column(modifier = Modifier.fillMaxSize()) {
         PocketLabTopBar(
-            title = selectedCategory?.title ?: "Engineering Tools",
-            subtitle = "${displayedTools.size} offline tools & references",
+            title = selectedCategory?.title(locale) ?: tr(locale, "Alat Teknik", "Engineering Tools"),
+            subtitle = tr(locale, "${displayedTools.size} alat & referensi luring", "${displayedTools.size} offline tools & references"),
             onNavigateBack = onNavigateBack
         )
 
@@ -77,7 +80,7 @@ fun ToolsScreen(
                 FilterChip(
                     selected = selectedCategory == null,
                     onClick = { selectedCategory = null },
-                    label = { Text("All (${ToolCatalog.allTools.size})") },
+                    label = { Text(tr(locale, "Semua (${ToolCatalog.allTools.size})", "All (${ToolCatalog.allTools.size})")) },
                     modifier = Modifier.testTag("filter_all_tools")
                 )
             }
@@ -85,7 +88,7 @@ fun ToolsScreen(
                 FilterChip(
                     selected = selectedCategory == cat,
                     onClick = { selectedCategory = cat },
-                    label = { Text(cat.title) },
+                    label = { Text(cat.title(locale)) },
                     modifier = Modifier.testTag("filter_cat_${cat.id}")
                 )
             }
@@ -131,7 +134,7 @@ fun ToolsScreen(
                                         shape = MaterialTheme.shapes.extraSmall
                                     ) {
                                         Text(
-                                            text = tool.category.title,
+                                            text = tool.category.title(locale),
                                             style = MaterialTheme.typography.labelSmall,
                                             color = MaterialTheme.colorScheme.onSecondaryContainer,
                                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
@@ -143,7 +146,7 @@ fun ToolsScreen(
                                             shape = MaterialTheme.shapes.extraSmall
                                         ) {
                                             Text(
-                                                text = "Reference",
+                                                text = tr(locale, "Referensi", "Reference"),
                                                 style = MaterialTheme.typography.labelSmall,
                                                 color = MaterialTheme.colorScheme.onTertiaryContainer,
                                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
@@ -152,11 +155,11 @@ fun ToolsScreen(
                                     }
                                 }
                                 Text(
-                                    text = tool.title,
+                                    text = tool.title(locale),
                                     style = MaterialTheme.typography.titleMedium
                                 )
                                 Text(
-                                    text = tool.shortDescription,
+                                    text = tool.shortDescription(locale),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -169,7 +172,7 @@ fun ToolsScreen(
                             Spacer(Modifier.width(2.dp))
                             Icon(
                                 Icons.AutoMirrored.Filled.ArrowForward,
-                                contentDescription = "Open ${tool.title}",
+                                contentDescription = tr(locale, "Buka ${tool.title(locale)}", "Open ${tool.title(locale)}"),
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.padding(end = 8.dp)
                             )

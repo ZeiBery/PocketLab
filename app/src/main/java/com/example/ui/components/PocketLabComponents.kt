@@ -56,12 +56,15 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.core.localization.LocalAppLocale
+import com.example.core.localization.tr
 import com.example.ui.theme.LocalSemanticColors
 import com.example.ui.theme.MonoFormulaStyle
 import com.example.ui.theme.MonoValueStyle
@@ -158,7 +161,7 @@ fun PocketLabTopBar(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "Navigate back"
+                        contentDescription = stringResource(R.string.action_navigate_back)
                     )
                 }
             }
@@ -185,7 +188,9 @@ fun FavoriteToggleButton(
     ) {
         Icon(
             imageVector = if (isFavorite) Icons.Filled.Star else Icons.Outlined.StarBorder,
-            contentDescription = if (isFavorite) "Remove from favorites" else "Add to favorites",
+            contentDescription = stringResource(
+                if (isFavorite) R.string.action_remove_favorite else R.string.action_add_favorite
+            ),
             tint = if (isFavorite) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
@@ -291,7 +296,7 @@ fun CalculatorActionBar(
                         .minimumInteractiveComponentSize()
                         .testTag("calculate_button")
                 ) {
-                    Text("Calculate")
+                    Text(stringResource(R.string.action_calculate))
                 }
             }
             OutlinedButton(
@@ -303,7 +308,7 @@ fun CalculatorActionBar(
             ) {
                 Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
-                Text("Reset")
+                Text(stringResource(R.string.action_reset))
             }
         }
         FilledTonalButton(
@@ -316,19 +321,21 @@ fun CalculatorActionBar(
         ) {
             Icon(Icons.Filled.BookmarkAdd, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
-            Text("Save to History")
+            Text(stringResource(R.string.action_save_to_history))
         }
     }
 }
 
 @Composable
 fun ResultCard(
-    title: String = "Calculation Result",
+    title: String? = null,
     formulaText: String? = null,
     assumptionText: String? = null,
     showFormulaInitially: Boolean = true,
     content: @Composable ColumnScope.() -> Unit
 ) {
+    val locale = LocalAppLocale.current
+    val resolvedTitle = title ?: tr(locale, "Hasil Perhitungan", "Calculation Result")
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
@@ -343,7 +350,7 @@ fun ResultCard(
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Text(
-                text = title,
+                text = resolvedTitle,
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.primary
             )
@@ -357,7 +364,7 @@ fun ResultCard(
                 ) {
                     Column(modifier = Modifier.padding(10.dp)) {
                         Text(
-                            text = "Formula",
+                            text = tr(locale, "Rumus", "Formula"),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -373,7 +380,7 @@ fun ResultCard(
 
             if (!assumptionText.isNullOrBlank()) {
                 Text(
-                    text = "Notes & Assumptions: $assumptionText",
+                    text = "${tr(locale, "Catatan & Asumsi", "Notes & Assumptions")}: $assumptionText",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -442,7 +449,7 @@ fun EmptyStateView(
     ) {
         Image(
             painter = painterResource(id = R.drawable.img_empty_lab),
-            contentDescription = "Engineering workbench illustration",
+            contentDescription = stringResource(R.string.cd_empty_state),
             modifier = Modifier
                 .widthIn(max = 260.dp)
                 .fillMaxWidth(0.75f)

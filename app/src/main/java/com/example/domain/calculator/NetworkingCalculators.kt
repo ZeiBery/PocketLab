@@ -1,5 +1,7 @@
 package com.example.domain.calculator
 
+import com.example.core.localization.AppLocale
+import com.example.core.localization.tr
 import com.example.core.validation.DomainResult
 import com.example.core.validation.InputValidator
 
@@ -20,12 +22,16 @@ data class Ipv4SubnetOutput(
 )
 
 object Ipv4SubnetCalculator {
-    fun calculate(ipRaw: String, cidrRaw: String): DomainResult<Ipv4SubnetOutput> {
-        val octets = when (val r = InputValidator.parseIpv4Octets(ipRaw)) {
+    fun calculate(
+        ipRaw: String,
+        cidrRaw: String,
+        locale: AppLocale = AppLocale.EN
+    ): DomainResult<Ipv4SubnetOutput> {
+        val octets = when (val r = InputValidator.parseIpv4Octets(ipRaw, locale)) {
             is DomainResult.Error -> return r
             is DomainResult.Success -> r.data
         }
-        val cidr = when (val r = InputValidator.parseCidrPrefix(cidrRaw)) {
+        val cidr = when (val r = InputValidator.parseCidrPrefix(cidrRaw, locale)) {
             is DomainResult.Error -> return r
             is DomainResult.Success -> r.data
         }
@@ -47,13 +53,21 @@ object Ipv4SubnetCalculator {
                 usableHosts = 1L
                 firstHost = uInt32ToString(networkInt)
                 lastHost = uInt32ToString(networkInt)
-                specialNote = "/32 is a single-host route (RFC host address): Network, Broadcast, and Usable Host all refer to the same single IP."
+                specialNote = tr(
+                    locale,
+                    "/32 adalah rute host tunggal (RFC host address): Network, Broadcast, dan Host merujuk ke satu alamat IP yang sama.",
+                    "/32 is a single-host route (RFC host address): Network, Broadcast, and Usable Host all refer to the same single IP."
+                )
             }
             31 -> {
                 usableHosts = 2L
                 firstHost = uInt32ToString(networkInt)
                 lastHost = uInt32ToString(broadcastInt)
-                specialNote = "/31 Point-to-Point Link (RFC 3021): Both addresses are usable for router-to-router links with no separate network/broadcast address."
+                specialNote = tr(
+                    locale,
+                    "Tautan Point-to-Point /31 (RFC 3021): Kedua alamat dapat digunakan untuk tautan antar-router tanpa alamat network/broadcast terpisah.",
+                    "/31 Point-to-Point Link (RFC 3021): Both addresses are usable for router-to-router links with no separate network/broadcast address."
+                )
             }
             else -> {
                 usableHosts = (totalAddresses - 2L).coerceAtLeast(0L)
@@ -63,7 +77,7 @@ object Ipv4SubnetCalculator {
             }
         }
 
-        val scopeNote = classifyIpScope(octets)
+        val scopeNote = classifyIpScope(octets, locale)
 
         return DomainResult.Success(
             Ipv4SubnetOutput(
@@ -103,18 +117,18 @@ object Ipv4SubnetCalculator {
         return "$b0.$b1.$b2.$b3"
     }
 
-    private fun classifyIpScope(octets: IntArray): String {
+    private fun classifyIpScope(octets: IntArray, locale: AppLocale): String {
         val a = octets[0]
         val b = octets[1]
         return when {
-            a == 10 -> "Private (RFC 1918 Class A)"
-            a == 172 && b in 16..31 -> "Private (RFC 1918 Class B)"
-            a == 192 && b == 168 -> "Private (RFC 1918 Class C)"
+            a == 10 -> tr(locale, "Privat (RFC 1918 Kelas A)", "Private (RFC 1918 Class A)")
+            a == 172 && b in 16..31 -> tr(locale, "Privat (RFC 1918 Kelas B)", "Private (RFC 1918 Class B)")
+            a == 192 && b == 168 -> tr(locale, "Privat (RFC 1918 Kelas C)", "Private (RFC 1918 Class C)")
             a == 127 -> "Loopback (127.0.0.0/8)"
             a == 169 && b == 254 -> "Link-Local / APIPA (169.254.0.0/16)"
-            a in 224..239 -> "Multicast (Class D)"
-            a >= 240 -> "Reserved / Experimental (Class E)"
-            else -> "Public Routable IPv4"
+            a in 224..239 -> tr(locale, "Multicast (Kelas D)", "Multicast (Class D)")
+            a >= 240 -> tr(locale, "Cadangan / Eksperimental (Kelas E)", "Reserved / Experimental (Class E)")
+            else -> tr(locale, "IPv4 Publik Routable", "Public Routable IPv4")
         }
     }
 }
@@ -130,23 +144,29 @@ data class CidrConversionOutput(
 )
 
 object CidrConverter {
-    fun fromCidr(cidrRaw: String): DomainResult<CidrConversionOutput> {
-        val cidr = when (val r = InputValidator.parseCidrPrefix(cidrRaw)) {
+    fun fromCidr(cidrRaw: String, locale: AppLocale = AppLocale.EN): DomainResult<CidrConversionOutput> {
+        val cidr = when (val r = InputValidator.parseCidrPrefix(cidrRaw, locale)) {
             is DomainResult.Error -> return r
             is DomainResult.Success -> r.data
         }
         return DomainResult.Success(buildFromCidr(cidr))
     }
 
-    fun fromSubnetMask(maskRaw: String): DomainResult<CidrConversionOutput> {
-        val octets = when (val r = InputValidator.parseIpv4Octets(maskRaw)) {
+    fun fromSubnetMask(maskRaw: String, locale: AppLocale = AppLocale.EN): DomainResult<CidrConversionOutput> {
+        val octets = when (val r = InputValidator.parseIpv4Octets(maskRaw, locale)) {
             is DomainResult.Error -> return r
             is DomainResult.Success -> r.data
         }
         val maskInt = Ipv4SubnetCalculator.octetsToUInt32(octets)
         val binary32 = maskInt.toString(2).padStart(32, '0')
         if (!binary32.matches(Regex("^1*0*$"))) {
-            return DomainResult.Error("'$maskRaw' is not a contiguous IPv4 subnet mask (1-bits must be followed only by 0-bits).")
+            return DomainResult.Error(
+                tr(
+                    locale,
+                    "'$maskRaw' bukan subnet mask IPv4 yang berurutan (bit-1 harus diikuti bit-0 saja).",
+                    "'$maskRaw' is not a contiguous IPv4 subnet mask (1-bits must be followed only by 0-bits)."
+                )
+            )
         }
         val cidr = binary32.count { it == '1' }
         return DomainResult.Success(buildFromCidr(cidr))
@@ -188,8 +208,8 @@ data class BinaryNetworkingOutput(
 )
 
 object BinaryNetworkingHelper {
-    fun analyzeIpv4(ipRaw: String): DomainResult<BinaryNetworkingOutput> {
-        val octets = when (val r = InputValidator.parseIpv4Octets(ipRaw)) {
+    fun analyzeIpv4(ipRaw: String, locale: AppLocale = AppLocale.EN): DomainResult<BinaryNetworkingOutput> {
+        val octets = when (val r = InputValidator.parseIpv4Octets(ipRaw, locale)) {
             is DomainResult.Error -> return r
             is DomainResult.Success -> r.data
         }

@@ -23,7 +23,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.ElectricBolt
 import androidx.compose.material.icons.filled.Functions
@@ -57,11 +56,14 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
-import com.example.data.repository.FavoriteItemTypes
+import com.example.core.localization.AppLocale
+import com.example.core.localization.LocalAppLocale
+import com.example.core.localization.tr
 import com.example.domain.model.ToolCatalog
 import com.example.domain.model.ToolCategory
 import com.example.ui.ResolvedFavorite
@@ -79,17 +81,19 @@ fun DashboardScreen(
     onOpenFavoriteItem: (ResolvedFavorite) -> Unit,
     onOpenLibrary: () -> Unit
 ) {
+    val locale = LocalAppLocale.current
+
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
             title = {
                 Column {
                     Text(
-                        text = "PocketLab",
+                        text = stringResource(R.string.app_name),
                         style = MaterialTheme.typography.headlineMedium,
                         color = MaterialTheme.colorScheme.primary
                     )
                     Text(
-                        text = "Your Pocket Engineering Laboratory",
+                        text = stringResource(R.string.app_tagline),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -102,7 +106,7 @@ fun DashboardScreen(
                         .minimumInteractiveComponentSize()
                         .testTag("dashboard_search_icon")
                 ) {
-                    Icon(Icons.Filled.Search, contentDescription = "Global Search")
+                    Icon(Icons.Filled.Search, contentDescription = tr(locale, "Pencarian Global", "Global Search"))
                 }
                 IconButton(
                     onClick = onOpenSettings,
@@ -110,7 +114,7 @@ fun DashboardScreen(
                         .minimumInteractiveComponentSize()
                         .testTag("dashboard_settings_button")
                 ) {
-                    Icon(Icons.Filled.Settings, contentDescription = "Settings")
+                    Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.action_settings))
                 }
             },
             colors = TopAppBarDefaults.topAppBarColors(
@@ -154,7 +158,11 @@ fun DashboardScreen(
                                 tint = MaterialTheme.colorScheme.primary
                             )
                             Text(
-                                text = "Search tools, formulas, components, ports...",
+                                text = tr(
+                                    locale,
+                                    "Cari alat, rumus, komponen, port...",
+                                    "Search tools, formulas, components, ports..."
+                                ),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
@@ -178,7 +186,7 @@ fun DashboardScreen(
                         ) {
                             Image(
                                 painter = painterResource(id = R.drawable.img_dashboard_hero),
-                                contentDescription = "PocketLab engineering laboratory banner",
+                                contentDescription = stringResource(R.string.cd_hero_banner),
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier.fillMaxSize()
                             )
@@ -207,19 +215,31 @@ fun DashboardScreen(
                                         shape = RoundedCornerShape(6.dp)
                                     ) {
                                         Text(
-                                            text = "OFFLINE WORKBENCH • $historyCount SAVED",
+                                            text = tr(
+                                                locale,
+                                                "MEJA KERJA LURING • $historyCount TERSIMPAN",
+                                                "OFFLINE WORKBENCH • $historyCount SAVED"
+                                            ),
                                             style = MaterialTheme.typography.labelSmall,
                                             color = Color(0xFF80DEEA),
                                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                                         )
                                     }
                                     Text(
-                                        text = "Calculate. Understand. Learn.",
+                                        text = tr(
+                                            locale,
+                                            "Hitung. Pahami. Pelajari.",
+                                            "Calculate. Understand. Learn."
+                                        ),
                                         style = MaterialTheme.typography.headlineSmall,
                                         color = Color.White
                                     )
                                     Text(
-                                        text = "21 engineering tools & references ready anywhere.",
+                                        text = tr(
+                                            locale,
+                                            "21 alat & referensi teknik siap digunakan kapan saja.",
+                                            "21 engineering tools & references ready anywhere."
+                                        ),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = Color(0xFFCBD5E1)
                                     )
@@ -235,7 +255,7 @@ fun DashboardScreen(
                                             modifier = Modifier.size(18.dp)
                                         )
                                         Spacer(Modifier.width(6.dp))
-                                        Text("Ohm's Law")
+                                        Text(tr(locale, "Hukum Ohm", "Ohm's Law"))
                                     }
                                     FilledTonalButton(
                                         onClick = onOpenLibrary,
@@ -247,7 +267,7 @@ fun DashboardScreen(
                                             modifier = Modifier.size(18.dp)
                                         )
                                         Spacer(Modifier.width(6.dp))
-                                        Text("Study Library")
+                                        Text(tr(locale, "Pustaka Belajar", "Study Library"))
                                     }
                                 }
                             }
@@ -273,7 +293,7 @@ fun DashboardScreen(
                                 modifier = Modifier.size(20.dp)
                             )
                             Text(
-                                text = "Favorites",
+                                text = tr(locale, "Favorit", "Favorites"),
                                 style = MaterialTheme.typography.titleLarge
                             )
                         }
@@ -281,7 +301,7 @@ fun DashboardScreen(
                             onClick = onOpenFavorites,
                             modifier = Modifier.minimumInteractiveComponentSize()
                         ) {
-                            Text("View All")
+                            Text(tr(locale, "Lihat Semua", "View All"))
                         }
                     }
 
@@ -293,7 +313,11 @@ fun DashboardScreen(
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Text(
-                                text = "Star any calculator, formula, component, or learning module to pin it here for one-tap access.",
+                                text = tr(
+                                    locale,
+                                    "Tandai bintang pada kalkulator, rumus, komponen, atau modul belajar untuk akses cepat satu ketukan.",
+                                    "Star any calculator, formula, component, or learning module to pin it here for one-tap access."
+                                ),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(14.dp)
@@ -346,7 +370,7 @@ fun DashboardScreen(
                 // Toolbox Categories
                 item {
                     Text(
-                        text = "Toolboxes",
+                        text = tr(locale, "Kategori Alat", "Toolboxes"),
                         style = MaterialTheme.typography.titleLarge
                     )
                     Spacer(Modifier.height(8.dp))
@@ -360,6 +384,7 @@ fun DashboardScreen(
                                 rowCats.forEach { cat ->
                                     CategoryShortcutCard(
                                         category = cat,
+                                        locale = locale,
                                         toolCount = ToolCatalog.byCategory(cat).size,
                                         onClick = { onOpenCategory(cat) },
                                         modifier = Modifier.weight(1f)
@@ -376,7 +401,7 @@ fun DashboardScreen(
                 // Quick Recommended Tools
                 item {
                     Text(
-                        text = "Popular Engineering Workflows",
+                        text = tr(locale, "Alur Kerja Teknik Populer", "Popular Engineering Workflows"),
                         style = MaterialTheme.typography.titleLarge
                     )
                     Spacer(Modifier.height(8.dp))
@@ -411,16 +436,16 @@ fun DashboardScreen(
                                         verticalArrangement = Arrangement.spacedBy(2.dp)
                                     ) {
                                         Text(
-                                            text = tool.category.title.uppercase(),
+                                            text = tool.category.title(locale).uppercase(),
                                             style = MaterialTheme.typography.labelSmall,
                                             color = MaterialTheme.colorScheme.secondary
                                         )
                                         Text(
-                                            text = tool.title,
+                                            text = tool.title(locale),
                                             style = MaterialTheme.typography.titleMedium
                                         )
                                         Text(
-                                            text = tool.shortDescription,
+                                            text = tool.shortDescription(locale),
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             maxLines = 2,
@@ -430,7 +455,7 @@ fun DashboardScreen(
                                     Spacer(Modifier.width(8.dp))
                                     Icon(
                                         Icons.AutoMirrored.Filled.ArrowForward,
-                                        contentDescription = "Open ${tool.title}",
+                                        contentDescription = tr(locale, "Buka ${tool.title(locale)}", "Open ${tool.title(locale)}"),
                                         tint = MaterialTheme.colorScheme.primary
                                     )
                                 }
@@ -446,6 +471,7 @@ fun DashboardScreen(
 @Composable
 private fun CategoryShortcutCard(
     category: ToolCategory,
+    locale: AppLocale,
     toolCount: Int,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -488,20 +514,24 @@ private fun CategoryShortcutCard(
                     )
                 }
                 Text(
-                    text = if (category == ToolCategory.CONVERTER) "6 cats" else "$toolCount tools",
+                    text = if (category == ToolCategory.CONVERTER) {
+                        tr(locale, "6 kategori", "6 cats")
+                    } else {
+                        tr(locale, "$toolCount alat", "$toolCount tools")
+                    },
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary
                 )
             }
             Text(
-                text = category.title,
+                text = category.title(locale),
                 style = MaterialTheme.typography.titleMedium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
             Text(
-                text = category.subtitle,
+                text = category.subtitle(locale),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 2,

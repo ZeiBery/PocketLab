@@ -30,7 +30,6 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
@@ -45,6 +44,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import com.example.core.localization.LocalAppLocale
+import com.example.core.localization.tr
 import com.example.data.local.FavoriteEntity
 import com.example.data.models.ComponentItem
 import com.example.data.models.FormulaItem
@@ -58,6 +59,7 @@ import com.example.ui.components.FavoriteToggleButton
 import com.example.ui.components.PocketLabTopBar
 import com.example.ui.components.StatusBanner
 import com.example.ui.theme.MonoFormulaStyle
+import androidx.compose.material3.Surface
 
 @Composable
 fun LibraryScreen(
@@ -69,9 +71,15 @@ fun LibraryScreen(
     onOpenComponent: (String) -> Unit,
     onOpenModule: (String) -> Unit
 ) {
+    val locale = LocalAppLocale.current
     var selectedTab by remember { mutableIntStateOf(0) }
     var searchQuery by remember { mutableStateOf("") }
-    val tabs = listOf("Formulas", "Components", "Modules")
+    val tabs = listOf(
+        tr(locale, "Rumus", "Formulas"),
+        tr(locale, "Komponen", "Components"),
+        tr(locale, "Modul", "Modules")
+    )
+    val tabKeys = listOf("formulas", "components", "modules")
 
     val favSet = remember(favorites) {
         favorites.map { it.itemType to it.itemId }.toSet()
@@ -79,8 +87,8 @@ fun LibraryScreen(
 
     Column(modifier = Modifier.fillMaxSize()) {
         PocketLabTopBar(
-            title = "Engineering Library",
-            subtitle = "Offline formulas, components & study guides"
+            title = tr(locale, "Pustaka Teknik", "Engineering Library"),
+            subtitle = tr(locale, "Rumus, komponen & panduan belajar luring", "Offline formulas, components & study guides")
         )
 
         TabRow(selectedTabIndex = selectedTab) {
@@ -89,7 +97,7 @@ fun LibraryScreen(
                     selected = selectedTab == idx,
                     onClick = { selectedTab = idx },
                     text = { Text(title) },
-                    modifier = Modifier.testTag("library_tab_${title.lowercase()}")
+                    modifier = Modifier.testTag("library_tab_${tabKeys[idx]}")
                 )
             }
         }
@@ -102,9 +110,9 @@ fun LibraryScreen(
             }
             is ReferenceUiState.Error -> {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    StatusBanner(BannerTone.ERROR, "Unable to Load Library", referenceState.message)
+                    StatusBanner(BannerTone.ERROR, tr(locale, "Gagal Memuat Pustaka", "Unable to Load Library"), referenceState.message)
                     Button(onClick = onRetryLoad, modifier = Modifier.minimumInteractiveComponentSize()) {
-                        Text("Retry")
+                        Text(tr(locale, "Coba Lagi", "Retry"))
                     }
                 }
             }
@@ -115,7 +123,7 @@ fun LibraryScreen(
                 OutlinedTextField(
                     value = searchQuery,
                     onValueChange = { searchQuery = it },
-                    label = { Text("Filter ${tabs[selectedTab].lowercase()}") },
+                    label = { Text(tr(locale, "Saring ${tabs[selectedTab].lowercase()}", "Filter ${tabs[selectedTab].lowercase()}")) },
                     leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                     singleLine = true,
                     modifier = Modifier
@@ -131,14 +139,17 @@ fun LibraryScreen(
                     when (selectedTab) {
                         0 -> {
                             val filtered = content.formulas.filter {
-                                q.isEmpty() || it.title.lowercase().contains(q) ||
-                                    it.domain.lowercase().contains(q) ||
+                                q.isEmpty() ||
+                                    it.title_id.lowercase().contains(q) ||
+                                    it.title_en.lowercase().contains(q) ||
+                                    it.domain_id.lowercase().contains(q) ||
+                                    it.domain_en.lowercase().contains(q) ||
                                     it.expression.lowercase().contains(q)
                             }
                             if (filtered.isEmpty()) {
                                 EmptyStateView(
-                                    title = "No matching formulas",
-                                    description = "Try searching another keyword such as Ohm, Power, or IPv4."
+                                    title = tr(locale, "Rumus tidak ditemukan", "No matching formulas"),
+                                    description = tr(locale, "Coba kata kunci lain seperti Ohm, Daya, atau IPv4.", "Try searching another keyword such as Ohm, Power, or IPv4.")
                                 )
                             } else {
                                 LazyColumn(
@@ -161,8 +172,8 @@ fun LibraryScreen(
                                                 verticalAlignment = Alignment.CenterVertically
                                             ) {
                                                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                                    Text(item.domain.uppercase(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary)
-                                                    Text(item.title, style = MaterialTheme.typography.titleMedium)
+                                                    Text(item.domain(locale).uppercase(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary)
+                                                    Text(item.title(locale), style = MaterialTheme.typography.titleMedium)
                                                     Text(item.expression, style = MonoFormulaStyle, color = MaterialTheme.colorScheme.primary)
                                                 }
                                                 FavoriteToggleButton(
@@ -179,14 +190,18 @@ fun LibraryScreen(
 
                         1 -> {
                             val filtered = content.components.filter {
-                                q.isEmpty() || it.name.lowercase().contains(q) ||
-                                    it.category.lowercase().contains(q) ||
-                                    it.description.lowercase().contains(q)
+                                q.isEmpty() ||
+                                    it.name_id.lowercase().contains(q) ||
+                                    it.name_en.lowercase().contains(q) ||
+                                    it.category_id.lowercase().contains(q) ||
+                                    it.category_en.lowercase().contains(q) ||
+                                    it.description_id.lowercase().contains(q) ||
+                                    it.description_en.lowercase().contains(q)
                             }
                             if (filtered.isEmpty()) {
                                 EmptyStateView(
-                                    title = "No matching components",
-                                    description = "Try searching Resistor, Capacitor, Diode, or MOSFET."
+                                    title = tr(locale, "Komponen tidak ditemukan", "No matching components"),
+                                    description = tr(locale, "Coba cari Resistor, Kapasitor, Dioda, atau MOSFET.", "Try searching Resistor, Capacitor, Diode, or MOSFET.")
                                 )
                             } else {
                                 LazyColumn(
@@ -210,11 +225,11 @@ fun LibraryScreen(
                                             ) {
                                                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                                        Text(comp.category.uppercase(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary)
+                                                        Text(comp.category(locale).uppercase(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary)
                                                         Text(comp.symbolText, style = MonoFormulaStyle, color = MaterialTheme.colorScheme.primary)
                                                     }
-                                                    Text(comp.name, style = MaterialTheme.typography.titleMedium)
-                                                    Text(comp.description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                                    Text(comp.name(locale), style = MaterialTheme.typography.titleMedium)
+                                                    Text(comp.description(locale), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                                 }
                                                 FavoriteToggleButton(
                                                     isFavorite = isFav,
@@ -230,14 +245,18 @@ fun LibraryScreen(
 
                         else -> {
                             val filtered = content.learningModules.filter {
-                                q.isEmpty() || it.title.lowercase().contains(q) ||
-                                    it.domain.lowercase().contains(q) ||
-                                    it.summary.lowercase().contains(q)
+                                q.isEmpty() ||
+                                    it.title_id.lowercase().contains(q) ||
+                                    it.title_en.lowercase().contains(q) ||
+                                    it.domain_id.lowercase().contains(q) ||
+                                    it.domain_en.lowercase().contains(q) ||
+                                    it.summary_id.lowercase().contains(q) ||
+                                    it.summary_en.lowercase().contains(q)
                             }
                             if (filtered.isEmpty()) {
                                 EmptyStateView(
-                                    title = "No matching learning modules",
-                                    description = "Clear the filter to browse all offline engineering lessons."
+                                    title = tr(locale, "Modul belajar tidak ditemukan", "No matching learning modules"),
+                                    description = tr(locale, "Hapus penyaring untuk melihat semua materi belajar luring.", "Clear the filter to browse all offline engineering lessons.")
                                 )
                             } else {
                                 LazyColumn(
@@ -260,9 +279,17 @@ fun LibraryScreen(
                                                 verticalAlignment = Alignment.CenterVertically
                                             ) {
                                                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                                    Text("${mod.domain.uppercase()} • ${mod.sections.size} SECTIONS", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary)
-                                                    Text(mod.title, style = MaterialTheme.typography.titleMedium)
-                                                    Text(mod.summary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                                    Text(
+                                                        tr(
+                                                            locale,
+                                                            "${mod.domain(locale).uppercase()} • ${mod.sections.size} BAGIAN",
+                                                            "${mod.domain(locale).uppercase()} • ${mod.sections.size} SECTIONS"
+                                                        ),
+                                                        style = MaterialTheme.typography.labelSmall,
+                                                        color = MaterialTheme.colorScheme.secondary
+                                                    )
+                                                    Text(mod.title(locale), style = MaterialTheme.typography.titleMedium)
+                                                    Text(mod.summary(locale), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                                 }
                                                 FavoriteToggleButton(
                                                     isFavorite = isFav,
@@ -290,15 +317,19 @@ fun FormulaDetailScreen(
     onOpenTool: (String) -> Unit,
     onNavigateBack: () -> Unit
 ) {
+    val locale = LocalAppLocale.current
     Column(modifier = Modifier.fillMaxSize()) {
         PocketLabTopBar(
-            title = formula?.title ?: "Formula",
-            subtitle = formula?.domain,
+            title = formula?.title(locale) ?: tr(locale, "Rumus", "Formula"),
+            subtitle = formula?.domain(locale),
             onNavigateBack = onNavigateBack,
             actions = { FavoriteToggleButton(isFavorite, onToggleFavorite) }
         )
         if (formula == null) {
-            EmptyStateView("Formula not found", "Return to the library to browse formulas.")
+            EmptyStateView(
+                tr(locale, "Rumus tidak ditemukan", "Formula not found"),
+                tr(locale, "Kembali ke pustaka untuk menelusuri rumus.", "Return to the library to browse formulas.")
+            )
         } else {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                 Column(
@@ -321,10 +352,10 @@ fun FormulaDetailScreen(
                             modifier = Modifier.padding(18.dp)
                         )
                     }
-                    Text("Explanation", style = MaterialTheme.typography.titleMedium)
-                    Text(formula.explanation, style = MaterialTheme.typography.bodyMedium)
+                    Text(tr(locale, "Penjelasan", "Explanation"), style = MaterialTheme.typography.titleMedium)
+                    Text(formula.explanation(locale), style = MaterialTheme.typography.bodyMedium)
 
-                    Text("Variable Definitions", style = MaterialTheme.typography.titleMedium)
+                    Text(tr(locale, "Definisi Variabel", "Variable Definitions"), style = MaterialTheme.typography.titleMedium)
                     formula.variables.forEach { v ->
                         Surface(
                             color = MaterialTheme.colorScheme.surface,
@@ -338,8 +369,8 @@ fun FormulaDetailScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
-                                    Text("${v.symbol} — ${v.name}", style = MaterialTheme.typography.titleSmall)
-                                    Text("Unit: ${v.unit}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Text("${v.symbol} — ${v.name(locale)}", style = MaterialTheme.typography.titleSmall)
+                                    Text("${tr(locale, "Satuan", "Unit")}: ${v.unit}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                             }
                         }
@@ -353,7 +384,7 @@ fun FormulaDetailScreen(
                         ) {
                             Icon(Icons.Filled.Calculate, contentDescription = null)
                             Spacer(Modifier.width(8.dp))
-                            Text("Open ${tool.title}")
+                            Text(tr(locale, "Buka ${tool.title(locale)}", "Open ${tool.title(locale)}"))
                         }
                     }
                 }
@@ -370,15 +401,19 @@ fun ComponentDetailScreen(
     onOpenTool: (String) -> Unit,
     onNavigateBack: () -> Unit
 ) {
+    val locale = LocalAppLocale.current
     Column(modifier = Modifier.fillMaxSize()) {
         PocketLabTopBar(
-            title = component?.name ?: "Component",
-            subtitle = component?.category,
+            title = component?.name(locale) ?: tr(locale, "Komponen", "Component"),
+            subtitle = component?.category(locale),
             onNavigateBack = onNavigateBack,
             actions = { FavoriteToggleButton(isFavorite, onToggleFavorite) }
         )
         if (component == null) {
-            EmptyStateView("Component not found", "Return to the library to browse components.")
+            EmptyStateView(
+                tr(locale, "Komponen tidak ditemukan", "Component not found"),
+                tr(locale, "Kembali ke pustaka untuk melihat komponen.", "Return to the library to browse components.")
+            )
         } else {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                 Column(
@@ -395,26 +430,26 @@ fun ComponentDetailScreen(
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text("Schematic Symbol", style = MaterialTheme.typography.labelSmall)
+                            Text(tr(locale, "Simbol Skematik", "Schematic Symbol"), style = MaterialTheme.typography.labelSmall)
                             Text(component.symbolText, style = MonoFormulaStyle, color = MaterialTheme.colorScheme.onSecondaryContainer)
                         }
                     }
-                    Text("Function", style = MaterialTheme.typography.titleMedium)
-                    Text(component.description, style = MaterialTheme.typography.bodyMedium)
+                    Text(tr(locale, "Fungsi", "Function"), style = MaterialTheme.typography.titleMedium)
+                    Text(component.description(locale), style = MaterialTheme.typography.bodyMedium)
 
-                    Text("Key Parameters", style = MaterialTheme.typography.titleMedium)
-                    component.keyParameters.forEach { param ->
+                    Text(tr(locale, "Parameter Utama", "Key Parameters"), style = MaterialTheme.typography.titleMedium)
+                    component.keyParameters(locale).forEach { param ->
                         Text("• $param", style = MaterialTheme.typography.bodyMedium)
                     }
 
-                    Text("Practical Usage Notes", style = MaterialTheme.typography.titleMedium)
+                    Text(tr(locale, "Catatan Penggunaan Praktis", "Practical Usage Notes"), style = MaterialTheme.typography.titleMedium)
                     Surface(
                         color = MaterialTheme.colorScheme.surface,
                         shape = MaterialTheme.shapes.medium,
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text(component.usageNotes, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(14.dp))
+                        Text(component.usageNotes(locale), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(14.dp))
                     }
 
                     val tool = component.relatedToolId?.let { ToolCatalog.findById(it) }
@@ -425,7 +460,7 @@ fun ComponentDetailScreen(
                         ) {
                             Icon(Icons.Filled.Calculate, contentDescription = null)
                             Spacer(Modifier.width(8.dp))
-                            Text("Open ${tool.title}")
+                            Text(tr(locale, "Buka ${tool.title(locale)}", "Open ${tool.title(locale)}"))
                         }
                     }
                 }
@@ -443,15 +478,19 @@ fun LearningModuleDetailScreen(
     onOpenFormula: (String) -> Unit,
     onNavigateBack: () -> Unit
 ) {
+    val locale = LocalAppLocale.current
     Column(modifier = Modifier.fillMaxSize()) {
         PocketLabTopBar(
-            title = module?.title ?: "Learning Module",
-            subtitle = module?.domain,
+            title = module?.title(locale) ?: tr(locale, "Modul Belajar", "Learning Module"),
+            subtitle = module?.domain(locale),
             onNavigateBack = onNavigateBack,
             actions = { FavoriteToggleButton(isFavorite, onToggleFavorite) }
         )
         if (module == null) {
-            EmptyStateView("Module not found", "Return to the library to browse learning modules.")
+            EmptyStateView(
+                tr(locale, "Modul tidak ditemukan", "Module not found"),
+                tr(locale, "Kembali ke pustaka untuk membaca modul belajar.", "Return to the library to browse learning modules.")
+            )
         } else {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                 Column(
@@ -462,7 +501,7 @@ fun LearningModuleDetailScreen(
                         .padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
-                    Text(module.summary, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary)
+                    Text(module.summary(locale), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary)
                     module.sections.forEach { section ->
                         Card(
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -470,14 +509,14 @@ fun LearningModuleDetailScreen(
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                Text(section.heading, style = MaterialTheme.typography.titleMedium)
-                                Text(section.body, style = MaterialTheme.typography.bodyMedium)
+                                Text(section.heading(locale), style = MaterialTheme.typography.titleMedium)
+                                Text(section.body(locale), style = MaterialTheme.typography.bodyMedium)
                             }
                         }
                     }
 
                     if (module.relatedToolIds.isNotEmpty()) {
-                        Text("Practice with Calculators", style = MaterialTheme.typography.titleMedium)
+                        Text(tr(locale, "Latihan dengan Kalkulator", "Practice with Calculators"), style = MaterialTheme.typography.titleMedium)
                         module.relatedToolIds.mapNotNull { ToolCatalog.findById(it) }.forEach { tool ->
                             FilledTonalButton(
                                 onClick = { onOpenTool(tool.id) },
@@ -485,20 +524,20 @@ fun LearningModuleDetailScreen(
                             ) {
                                 Icon(Icons.Filled.Calculate, contentDescription = null)
                                 Spacer(Modifier.width(8.dp))
-                                Text(tool.title)
+                                Text(tool.title(locale))
                             }
                         }
                     }
 
                     if (module.relatedFormulaIds.isNotEmpty()) {
                         Spacer(Modifier.height(4.dp))
-                        Text("Related Formulas", style = MaterialTheme.typography.titleMedium)
+                        Text(tr(locale, "Rumus Terkait", "Related Formulas"), style = MaterialTheme.typography.titleMedium)
                         module.relatedFormulaIds.forEach { formulaId ->
                             FilledTonalButton(
                                 onClick = { onOpenFormula(formulaId) },
                                 modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize()
                             ) {
-                                Text("View Formula: $formulaId")
+                                Text(tr(locale, "Lihat Rumus: $formulaId", "View Formula: $formulaId"))
                             }
                         }
                     }

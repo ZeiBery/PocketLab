@@ -44,10 +44,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.BuildConfig
+import com.example.core.localization.AppLanguage
+import com.example.core.localization.AppLocale
+import com.example.core.localization.tr
 import com.example.data.local.PocketLabDatabase
 import com.example.ui.BackupUiState
 import com.example.ui.components.BannerTone
@@ -58,11 +60,14 @@ import com.example.ui.theme.ThemeMode
 @Composable
 fun SettingsScreen(
     themeMode: ThemeMode,
+    appLanguage: AppLanguage,
+    activeLocale: AppLocale,
     showFormulasExpanded: Boolean,
     historyCount: Int,
     favoritesCount: Int,
     backupState: BackupUiState,
     onSetThemeMode: (ThemeMode) -> Unit,
+    onSetAppLanguage: (AppLanguage) -> Unit,
     onSetShowFormulasExpanded: (Boolean) -> Unit,
     onClearAllHistory: () -> Unit,
     onExportBackupUri: (Uri) -> Unit,
@@ -71,7 +76,7 @@ fun SettingsScreen(
     onDismissBackupState: () -> Unit,
     onNavigateBack: () -> Unit
 ) {
-    val context = LocalContext.current
+    val locale = activeLocale
     var showClearDialog by remember { mutableStateOf(false) }
 
     val exportLauncher = rememberLauncherForActivityResult(
@@ -92,8 +97,8 @@ fun SettingsScreen(
 
     Column(modifier = Modifier.fillMaxSize()) {
         PocketLabTopBar(
-            title = "Settings & Backup",
-            subtitle = "Theme, local data & JSON backup",
+            title = tr(locale, "Pengaturan & Cadangan", "Settings & Backup"),
+            subtitle = tr(locale, "Bahasa, tema, data lokal & cadangan JSON", "Language, theme, local data & JSON backup"),
             onNavigateBack = onNavigateBack
         )
 
@@ -106,15 +111,48 @@ fun SettingsScreen(
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                // Appearance
+                // Language & Appearance
                 Card(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Text("Appearance & Preferences", style = MaterialTheme.typography.titleMedium)
-                        Text("App Theme", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(tr(locale, "Tampilan & Preferensi", "Appearance & Preferences"), style = MaterialTheme.typography.titleMedium)
+
+                        Text(
+                            text = tr(locale, "Bahasa Aplikasi / Language", "Language / Bahasa Aplikasi"),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                            AppLanguage.entries.forEachIndexed { idx, lang ->
+                                val label = when (lang) {
+                                    AppLanguage.SYSTEM -> tr(locale, "Sistem", "System")
+                                    AppLanguage.INDONESIAN -> "Indonesia"
+                                    AppLanguage.ENGLISH -> "English"
+                                }
+                                SegmentedButton(
+                                    selected = appLanguage == lang,
+                                    onClick = { onSetAppLanguage(lang) },
+                                    shape = SegmentedButtonDefaults.itemShape(idx, AppLanguage.entries.size),
+                                    modifier = Modifier.testTag("lang_option_${lang.name.lowercase()}")
+                                ) {
+                                    Text(label, maxLines = 1)
+                                }
+                            }
+                        }
+                        Text(
+                            text = tr(
+                                locale,
+                                "Bahasa aktif: ${if (locale == AppLocale.ID) "Bahasa Indonesia" else "English"}. Bahasa perangkat lain otomatis memakai Bahasa Indonesia.",
+                                "Active language: ${if (locale == AppLocale.ID) "Bahasa Indonesia" else "English"}. Unsupported device locales fall back to Bahasa Indonesia."
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+
+                        Text(tr(locale, "Tema Aplikasi", "App Theme"), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                             ThemeMode.entries.forEachIndexed { idx, mode ->
                                 SegmentedButton(
@@ -123,7 +161,7 @@ fun SettingsScreen(
                                     shape = SegmentedButtonDefaults.itemShape(idx, ThemeMode.entries.size),
                                     modifier = Modifier.testTag("theme_option_${mode.name.lowercase()}")
                                 ) {
-                                    Text(mode.label)
+                                    Text(mode.label(locale))
                                 }
                             }
                         }
@@ -134,9 +172,16 @@ fun SettingsScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
-                                Text("Show Formula & Notes in Results", style = MaterialTheme.typography.bodyMedium)
                                 Text(
-                                    text = "Display underlying formulas below calculation results.",
+                                    text = tr(locale, "Tampilkan Rumus & Catatan di Hasil", "Show Formula & Notes in Results"),
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+                                Text(
+                                    text = tr(
+                                        locale,
+                                        "Tampilkan rumus di bawah hasil perhitungan kalkulator.",
+                                        "Display underlying formulas below calculation results."
+                                    ),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -156,9 +201,13 @@ fun SettingsScreen(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Text("Full Backup & Restore", style = MaterialTheme.typography.titleMedium)
+                        Text(tr(locale, "Cadangan & Pemulihan Lengkap", "Full Backup & Restore"), style = MaterialTheme.typography.titleMedium)
                         Text(
-                            text = "Export all saved history ($historyCount) and favorites ($favoritesCount) to a structured UTF-8 JSON file (max 5 MB, schemaVersion = 1). Store your backup file securely.",
+                            text = tr(
+                                locale,
+                                "Ekspor semua riwayat tersimpan ($historyCount) dan favorit ($favoritesCount) ke berkas JSON UTF-8 terstruktur (maks 5 MB, schemaVersion = 1). Simpan berkas cadangan di lokasi aman.",
+                                "Export all saved history ($historyCount) and favorites ($favoritesCount) to a structured UTF-8 JSON file (max 5 MB, schemaVersion = 1). Store your backup file securely."
+                            ),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -167,10 +216,18 @@ fun SettingsScreen(
                             LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
                         }
                         if (backupState is BackupUiState.Success) {
-                            StatusBanner(BannerTone.SUCCESS, "Backup Operation Complete", backupState.message)
+                            StatusBanner(
+                                BannerTone.SUCCESS,
+                                tr(locale, "Operasi Cadangan Berhasil", "Backup Operation Complete"),
+                                backupState.message
+                            )
                         }
                         if (backupState is BackupUiState.Error) {
-                            StatusBanner(BannerTone.ERROR, "Backup Operation Failed", backupState.message)
+                            StatusBanner(
+                                BannerTone.ERROR,
+                                tr(locale, "Operasi Cadangan Gagal", "Backup Operation Failed"),
+                                backupState.message
+                            )
                         }
 
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -185,7 +242,7 @@ fun SettingsScreen(
                             ) {
                                 Icon(Icons.Filled.CloudDownload, contentDescription = null)
                                 Spacer(Modifier.width(6.dp))
-                                Text("Full Backup")
+                                Text(tr(locale, "Cadangkan", "Full Backup"))
                             }
                             FilledTonalButton(
                                 onClick = {
@@ -198,7 +255,7 @@ fun SettingsScreen(
                             ) {
                                 Icon(Icons.Filled.Restore, contentDescription = null)
                                 Spacer(Modifier.width(6.dp))
-                                Text("Restore")
+                                Text(tr(locale, "Pulihkan", "Restore"))
                             }
                         }
                     }
@@ -211,9 +268,13 @@ fun SettingsScreen(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Text("Local Data Storage", style = MaterialTheme.typography.titleMedium)
+                        Text(tr(locale, "Penyimpanan Data Lokal", "Local Data Storage"), style = MaterialTheme.typography.titleMedium)
                         Text(
-                            text = "Saved History: $historyCount / ${PocketLabDatabase.MAX_HISTORY_ENTRIES} (FIFO)\nPinned Favorites: $favoritesCount\nHistory is only saved manually via 'Save to History'.",
+                            text = tr(
+                                locale,
+                                "Riwayat Tersimpan: $historyCount / ${PocketLabDatabase.MAX_HISTORY_ENTRIES} (FIFO)\nFavorit Tersemat: $favoritesCount\nRiwayat hanya disimpan manual melalui 'Simpan ke Riwayat'.",
+                                "Saved History: $historyCount / ${PocketLabDatabase.MAX_HISTORY_ENTRIES} (FIFO)\nPinned Favorites: $favoritesCount\nHistory is only saved manually via 'Save to History'."
+                            ),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -227,7 +288,7 @@ fun SettingsScreen(
                         ) {
                             Icon(Icons.Filled.DeleteSweep, contentDescription = null)
                             Spacer(Modifier.width(8.dp))
-                            Text("Clear All History")
+                            Text(tr(locale, "Hapus Semua Riwayat", "Clear All History"))
                         }
                     }
                 }
@@ -239,10 +300,21 @@ fun SettingsScreen(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text("About PocketLab", style = MaterialTheme.typography.titleMedium)
-                        Text("Version ${BuildConfig.VERSION_NAME} (Offline-First MVP)", style = MaterialTheme.typography.bodyMedium)
+                        Text(tr(locale, "Tentang PocketLab", "About PocketLab"), style = MaterialTheme.typography.titleMedium)
                         Text(
-                            text = "Your Pocket Engineering Laboratory — Calculate. Understand. Learn. Anywhere. All calculations and reference datasets run 100% locally without accounts or internet.",
+                            text = tr(
+                                locale,
+                                "Versi ${BuildConfig.VERSION_NAME} (Offline-First Dwibahasa ID/EN)",
+                                "Version ${BuildConfig.VERSION_NAME} (Offline-First Bilingual ID/EN)"
+                            ),
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                        Text(
+                            text = tr(
+                                locale,
+                                "Laboratorium Teknik di Saku Anda — Hitung. Pahami. Pelajari. Di Mana Saja. Semua perhitungan dan data referensi berjalan 100% lokal tanpa akun atau internet.",
+                                "Your Pocket Engineering Laboratory — Calculate. Understand. Learn. Anywhere. All calculations and reference datasets run 100% locally without accounts or internet."
+                            ),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -255,9 +327,15 @@ fun SettingsScreen(
     if (showClearDialog) {
         AlertDialog(
             onDismissRequest = { showClearDialog = false },
-            title = { Text("Clear All History?") },
+            title = { Text(tr(locale, "Hapus Semua Riwayat?", "Clear All History?")) },
             text = {
-                Text("This will permanently remove all $historyCount calculation entries stored locally.")
+                Text(
+                    tr(
+                        locale,
+                        "Tindakan ini akan menghapus permanen seluruh $historyCount entri perhitungan yang tersimpan di perangkat ini.",
+                        "This will permanently remove all $historyCount calculation entries stored locally."
+                    )
+                )
             },
             confirmButton = {
                 Button(
@@ -267,11 +345,13 @@ fun SettingsScreen(
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
                 ) {
-                    Text("Clear All")
+                    Text(tr(locale, "Hapus Semua", "Clear All"))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showClearDialog = false }) { Text("Cancel") }
+                TextButton(onClick = { showClearDialog = false }) {
+                    Text(tr(locale, "Batal", "Cancel"))
+                }
             }
         )
     }
@@ -280,16 +360,24 @@ fun SettingsScreen(
         val preview = backupState.preview
         AlertDialog(
             onDismissRequest = onDismissBackupState,
-            title = { Text("Replace Local Data with Backup?") },
+            title = { Text(tr(locale, "Ganti Data Lokal dengan Cadangan?", "Replace Local Data with Backup?")) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     StatusBanner(
                         tone = BannerTone.WARNING,
-                        title = "Warning: Replace Strategy",
-                        message = "All current local history ($historyCount) and favorites ($favoritesCount) will be replaced atomically."
+                        title = tr(locale, "Peringatan: Strategi Penggantian", "Warning: Replace Strategy"),
+                        message = tr(
+                            locale,
+                            "Seluruh riwayat ($historyCount) dan favorit ($favoritesCount) lokal saat ini akan diganti secara atomik.",
+                            "All current local history ($historyCount) and favorites ($favoritesCount) will be replaced atomically."
+                        )
                     )
                     Text(
-                        text = "Backup Summary:\n• History entries: ${preview.historyCount}\n• Favorites: ${preview.favoritesCount}\n• Exported at: ${preview.exportedAt}\n• App version: ${preview.appVersion}",
+                        text = tr(
+                            locale,
+                            "Ringkasan Cadangan:\n• Entri riwayat: ${preview.historyCount}\n• Favorit: ${preview.favoritesCount}\n• Diekspor pada: ${preview.exportedAt}\n• Versi aplikasi: ${preview.appVersion}",
+                            "Backup Summary:\n• History entries: ${preview.historyCount}\n• Favorites: ${preview.favoritesCount}\n• Exported at: ${preview.exportedAt}\n• App version: ${preview.appVersion}"
+                        ),
                         style = MaterialTheme.typography.bodySmall
                     )
                 }
@@ -300,11 +388,13 @@ fun SettingsScreen(
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                     modifier = Modifier.testTag("confirm_restore_button")
                 ) {
-                    Text("Replace & Restore")
+                    Text(tr(locale, "Ganti & Pulihkan", "Replace & Restore"))
                 }
             },
             dismissButton = {
-                TextButton(onClick = onDismissBackupState) { Text("Cancel") }
+                TextButton(onClick = onDismissBackupState) {
+                    Text(tr(locale, "Batal", "Cancel"))
+                }
             }
         )
     }

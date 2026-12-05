@@ -34,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -44,6 +45,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.example.R
+import com.example.core.localization.LocalAppLocale
 import com.example.data.repository.FavoriteItemTypes
 import com.example.navigation.PocketLabRoutes
 import com.example.ui.dashboard.DashboardScreen
@@ -60,25 +63,27 @@ import com.example.ui.tools.ToolsScreen
 
 private data class BottomNavDest(
     val route: String,
-    val label: String,
+    val labelResId: Int,
     val selectedIcon: ImageVector,
     val unselectedIcon: ImageVector
 )
 
 private val topLevelDestinations = listOf(
-    BottomNavDest(PocketLabRoutes.ROUTE_DASHBOARD, "Dashboard", Icons.Filled.Home, Icons.Outlined.Home),
-    BottomNavDest(PocketLabRoutes.ROUTE_TOOLS, "Tools", Icons.Filled.Build, Icons.Outlined.Build),
-    BottomNavDest(PocketLabRoutes.ROUTE_LIBRARY, "Library", Icons.Filled.MenuBook, Icons.Outlined.MenuBook),
-    BottomNavDest(PocketLabRoutes.ROUTE_HISTORY, "History", Icons.Filled.History, Icons.Outlined.History)
+    BottomNavDest(PocketLabRoutes.ROUTE_DASHBOARD, R.string.nav_dashboard, Icons.Filled.Home, Icons.Outlined.Home),
+    BottomNavDest(PocketLabRoutes.ROUTE_TOOLS, R.string.nav_tools, Icons.Filled.Build, Icons.Outlined.Build),
+    BottomNavDest(PocketLabRoutes.ROUTE_LIBRARY, R.string.nav_library, Icons.Filled.MenuBook, Icons.Outlined.MenuBook),
+    BottomNavDest(PocketLabRoutes.ROUTE_HISTORY, R.string.nav_history, Icons.Filled.History, Icons.Outlined.History)
 )
 
 @Composable
 fun PocketLabApp(viewModel: PocketLabViewModel) {
     val navController = rememberNavController()
     val context = LocalContext.current
+    val locale = LocalAppLocale.current
     val snackbarHostState = remember { SnackbarHostState() }
 
     val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
+    val appLanguage by viewModel.appLanguage.collectAsStateWithLifecycle()
     val showFormulasExpanded by viewModel.showFormulasExpanded.collectAsStateWithLifecycle()
     val historyItems by viewModel.historyItems.collectAsStateWithLifecycle()
     val favorites by viewModel.favorites.collectAsStateWithLifecycle()
@@ -94,8 +99,8 @@ fun PocketLabApp(viewModel: PocketLabViewModel) {
     }
 
     val referenceContent = (referenceState as? ReferenceUiState.Success)?.content
-    val resolvedFavorites = remember(favorites, referenceContent) {
-        viewModel.resolveFavorites(favorites, referenceContent)
+    val resolvedFavorites = remember(favorites, referenceContent, locale) {
+        viewModel.resolveFavorites(favorites, referenceContent, locale)
     }
 
     val navBackStackEntry by navController.currentBackStackEntryAsState()
@@ -134,16 +139,17 @@ fun PocketLabApp(viewModel: PocketLabViewModel) {
                     NavigationBar {
                         topLevelDestinations.forEach { dest ->
                             val selected = currentDestination?.hierarchy?.any { it.route == dest.route } == true
+                            val label = stringResource(dest.labelResId)
                             NavigationBarItem(
                                 selected = selected,
                                 onClick = { navigateTopLevel(dest.route) },
                                 icon = {
                                     Icon(
                                         imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
-                                        contentDescription = dest.label
+                                        contentDescription = label
                                     )
                                 },
-                                label = { Text(dest.label) },
+                                label = { Text(label) },
                                 modifier = Modifier.testTag("nav_${dest.route}")
                             )
                         }
@@ -160,16 +166,17 @@ fun PocketLabApp(viewModel: PocketLabViewModel) {
                     NavigationRail(modifier = Modifier.fillMaxHeight()) {
                         topLevelDestinations.forEach { dest ->
                             val selected = currentDestination?.hierarchy?.any { it.route == dest.route } == true
+                            val label = stringResource(dest.labelResId)
                             NavigationRailItem(
                                 selected = selected,
                                 onClick = { navigateTopLevel(dest.route) },
                                 icon = {
                                     Icon(
                                         imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
-                                        contentDescription = dest.label
+                                        contentDescription = label
                                     )
                                 },
-                                label = { Text(dest.label) },
+                                label = { Text(label) },
                                 modifier = Modifier.testTag("nav_rail_${dest.route}")
                             )
                         }
@@ -346,11 +353,14 @@ fun PocketLabApp(viewModel: PocketLabViewModel) {
                         composable(PocketLabRoutes.ROUTE_SETTINGS) {
                             SettingsScreen(
                                 themeMode = themeMode,
+                                appLanguage = appLanguage,
+                                activeLocale = locale,
                                 showFormulasExpanded = showFormulasExpanded,
                                 historyCount = historyItems.size,
                                 favoritesCount = favorites.size,
                                 backupState = backupState,
                                 onSetThemeMode = { viewModel.setThemeMode(it) },
+                                onSetAppLanguage = { viewModel.setAppLanguage(it) },
                                 onSetShowFormulasExpanded = { viewModel.setShowFormulasExpanded(it) },
                                 onClearAllHistory = { viewModel.clearAllHistory() },
                                 onExportBackupUri = { uri -> viewModel.exportBackup(context.contentResolver, uri) },

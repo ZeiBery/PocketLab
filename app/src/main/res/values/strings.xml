@@ -14,6 +14,9 @@
     <string name="action_clear_all_history">Clear All History</string>
     <string name="action_full_backup">Full Backup (JSON)</string>
     <string name="action_restore_backup">Restore Backup</string>
+    <string name="action_navigate_back">Navigate back</string>
+    <string name="action_add_favorite">Add to favorites</string>
+    <string name="action_remove_favorite">Remove from favorites</string>
     <string name="cd_hero_banner">PocketLab engineering circuit banner</string>
     <string name="cd_empty_state">Engineering workbench illustration</string>
 </resources>

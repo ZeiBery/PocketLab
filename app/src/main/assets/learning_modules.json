@@ -1,21 +1,30 @@
 [
   {
     "id": "mod_dc_basics",
-    "title": "DC Circuit Fundamentals",
-    "domain": "Electronics",
-    "summary": "Understand Voltage, Current, Resistance, and Power using intuitive physical analogies.",
+    "title_id": "Dasar Rangkaian DC",
+    "title_en": "DC Circuit Fundamentals",
+    "domain_id": "Elektronika",
+    "domain_en": "Electronics",
+    "summary_id": "Pahami Tegangan, Arus, Resistansi, dan Daya dengan analogi fisik yang mudah dipahami.",
+    "summary_en": "Understand Voltage, Current, Resistance, and Power using intuitive physical analogies.",
     "sections": [
       {
-        "heading": "1. Voltage, Current, and Resistance",
-        "body": "Voltage (V) is electrical pressure pushing charge between two points. Current (I) is the rate of charge flow measured in Amperes (1 A = 1 Coulomb/sec). Resistance (R) opposes that flow and converts electrical energy into heat."
+        "heading_id": "1. Tegangan, Arus, dan Resistansi",
+        "heading_en": "1. Voltage, Current, and Resistance",
+        "body_id": "Tegangan (V) adalah tekanan listrik yang mendorong muatan di antara dua titik. Arus (I) adalah laju aliran muatan dalam satuan Ampere (1 A = 1 Coulomb/detik). Resistansi (R) menghambat aliran tersebut dan mengubah energi listrik menjadi panas.",
+        "body_en": "Voltage (V) is electrical pressure pushing charge between two points. Current (I) is the rate of charge flow measured in Amperes (1 A = 1 Coulomb/sec). Resistance (R) opposes that flow and converts electrical energy into heat."
       },
       {
-        "heading": "2. How Ohm's Law Connects Them",
-        "body": "For any ideal resistor, V = I × R. Doubling the voltage across a fixed resistor doubles the current. Doubling the resistance for the same voltage cuts the current in half."
+        "heading_id": "2. Hubungan dalam Hukum Ohm",
+        "heading_en": "2. How Ohm's Law Connects Them",
+        "body_id": "Untuk resistor ideal, V = I × R. Menggandakan tegangan pada resistor tetap akan menggandakan arus. Menggandakan resistansi pada tegangan yang sama akan memangkas arus menjadi setengahnya.",
+        "body_en": "For any ideal resistor, V = I × R. Doubling the voltage across a fixed resistor doubles the current. Doubling the resistance for the same voltage cuts the current in half."
       },
       {
-        "heading": "3. Don't Forget Power Dissipation",
-        "body": "Power P = V × I = I² × R tells you how much heat a component must shed. A 1/4 W (0.25 W) resistor dissipating 0.4 W will overheat quickly—always check wattage margins."
+        "heading_id": "3. Jangan Lupakan Disipasi Daya",
+        "heading_en": "3. Don't Forget Power Dissipation",
+        "body_id": "Daya P = V × I = I² × R menunjukkan seberapa besar panas yang harus dilepas komponen. Resistor 1/4 W (0,25 W) yang membuang 0,4 W akan cepat panas dan rusak—selalu periksa margin watt.",
+        "body_en": "Power P = V × I = I² × R tells you how much heat a component must shed. A 1/4 W (0.25 W) resistor dissipating 0.4 W will overheat quickly—always check wattage margins."
       }
     ],
     "relatedToolIds": ["calc_ohms_law", "calc_power"],
@@ -23,21 +32,30 @@
   },
   {
     "id": "mod_resistor_networks",
-    "title": "Series, Parallel & Voltage Dividers",
-    "domain": "Electronics",
-    "summary": "Learn how combining resistors changes total resistance and creates reference voltages.",
+    "title_id": "Seri, Paralel & Pembagi Tegangan",
+    "title_en": "Series, Parallel & Voltage Dividers",
+    "domain_id": "Elektronika",
+    "domain_en": "Electronics",
+    "summary_id": "Pelajari bagaimana penggabungan resistor mengubah resistansi total dan menghasilkan tegangan referensi.",
+    "summary_en": "Learn how combining resistors changes total resistance and creates reference voltages.",
     "sections": [
       {
-        "heading": "1. Series Chains Add Up",
-        "body": "Resistors connected end-to-end share the exact same current. Total resistance is simply R1 + R2 + ... + Rn, which is always larger than the largest single resistor."
+        "heading_id": "1. Rangkaian Seri Dijumlahkan",
+        "heading_en": "1. Series Chains Add Up",
+        "body_id": "Resistor yang disambung berurutan mengalirkan arus yang sama persis. Resistansi total adalah R1 + R2 + ... + Rn, dan nilainya selalu lebih besar dari resistor tunggal terbesar.",
+        "body_en": "Resistors connected end-to-end share the exact same current. Total resistance is simply R1 + R2 + ... + Rn, which is always larger than the largest single resistor."
       },
       {
-        "heading": "2. Parallel Branches Share Voltage",
-        "body": "Connecting resistors across the same two nodes opens extra paths for current. Conductances add (1/R_total = 1/R1 + 1/R2), so R_total is always smaller than the smallest branch."
+        "heading_id": "2. Cabang Paralel Membagi Arus",
+        "heading_en": "2. Parallel Branches Share Voltage",
+        "body_id": "Menghubungkan resistor di antara dua titik yang sama membuka jalur tambahan bagi arus. Konduktansinya dijumlahkan (1/R_total = 1/R1 + 1/R2), sehingga R_total selalu lebih kecil dari cabang terkecil.",
+        "body_en": "Connecting resistors across the same two nodes opens extra paths for current. Conductances add (1/R_total = 1/R1 + 1/R2), so R_total is always smaller than the smallest branch."
       },
       {
-        "heading": "3. Practical Voltage Dividers",
-        "body": "Two series resistors form a voltage divider: Vout = Vin × R2/(R1+R2). Use dividers for ADC sensing or reference levels, not for powering heavy loads—any load current pulls Vout downward."
+        "heading_id": "3. Penggunaan Pembagi Tegangan",
+        "heading_en": "3. Practical Voltage Dividers",
+        "body_id": "Dua resistor seri membentuk pembagi tegangan: Vout = Vin × R2/(R1+R2). Gunakan untuk pembacaan sensor ADC atau level referensi, bukan untuk mencatu beban berat karena arus beban akan menurunkan Vout.",
+        "body_en": "Two series resistors form a voltage divider: Vout = Vin × R2/(R1+R2). Use dividers for ADC sensing or reference levels, not for powering heavy loads—any load current pulls Vout downward."
       }
     ],
     "relatedToolIds": ["calc_resistor_network", "calc_voltage_divider"],
@@ -45,21 +63,30 @@
   },
   {
     "id": "mod_reading_resistors",
-    "title": "Reading Color Codes & SMD Markings",
-    "domain": "Electronics",
-    "summary": "Decode 4-band axial stripes, 5-band precision stripes, and SMD 3/4-digit & R-codes.",
+    "title_id": "Membaca Kode Warna & Kode SMD",
+    "title_en": "Reading Color Codes & SMD Markings",
+    "domain_id": "Elektronika",
+    "domain_en": "Electronics",
+    "summary_id": "Dekode pita warna resistor aksial 4-band, 5-band presisi, serta kode SMD 3/4-digit dan notasi R.",
+    "summary_en": "Decode 4-band axial stripes, 5-band precision stripes, and SMD 3/4-digit & R-codes.",
     "sections": [
       {
-        "heading": "1. Axial 4-Band vs 5-Band Resistors",
-        "body": "On a 4-band resistor, bands 1–2 give digits, band 3 is the power-of-10 multiplier, and band 4 (usually Gold ±5% or Silver ±10%) is tolerance. On 5-band precision resistors (±1% Brown), bands 1–3 give three significant digits."
+        "heading_id": "1. Resistor Aksial 4-Band vs 5-Band",
+        "heading_en": "1. Axial 4-Band vs 5-Band Resistors",
+        "body_id": "Pada resistor 4-band, pita 1–2 adalah angka signifikan, pita 3 adalah pengali pangkat 10, dan pita 4 (umumnya Emas ±5% atau Perak ±10%) adalah toleransi. Pada 5-band presisi (±1% Coklat), pita 1–3 menjadi 3 angka signifikan.",
+        "body_en": "On a 4-band resistor, bands 1–2 give digits, band 3 is the power-of-10 multiplier, and band 4 (usually Gold ±5% or Silver ±10%) is tolerance. On 5-band precision resistors (±1% Brown), bands 1–3 give three significant digits."
       },
       {
-        "heading": "2. SMD 3-Digit and 4-Digit Codes",
-        "body": "In 3-digit SMD markings (e.g., 472), the first two digits (47) are multiplied by 10^2 = 4,700 Ω (4.7 kΩ). 4-digit codes (e.g., 1002 = 100 × 10^2 = 10 kΩ) indicate tighter ±1% tolerance."
+        "heading_id": "2. Kode SMD 3-Digit dan 4-Digit",
+        "heading_en": "2. SMD 3-Digit and 4-Digit Codes",
+        "body_id": "Pada penandaan SMD 3-digit (mis. 472), dua digit pertama (47) dikalikan 10^2 = 4.700 Ω (4,7 kΩ). Kode 4-digit (mis. 1002 = 100 × 10^2 = 10 kΩ) menandakan toleransi presisi ±1%.",
+        "body_en": "In 3-digit SMD markings (e.g., 472), the first two digits (47) are multiplied by 10^2 = 4,700 Ω (4.7 kΩ). 4-digit codes (e.g., 1002 = 100 × 10^2 = 10 kΩ) indicate tighter ±1% tolerance."
       },
       {
-        "heading": "3. R-Notation for Low Ohms",
-        "body": "Values below 10 Ω replace the decimal point with 'R': 4R7 means 4.7 Ω, 0R22 means 0.22 Ω, and R47 means 0.47 Ω."
+        "heading_id": "3. Notasi R untuk Nilai Kecil",
+        "heading_en": "3. R-Notation for Low Ohms",
+        "body_id": "Nilai di bawah 10 Ω menggantikan tanda koma desimal dengan huruf 'R': 4R7 berarti 4,7 Ω, 0R22 berarti 0,22 Ω, dan R47 berarti 0,47 Ω.",
+        "body_en": "Values below 10 Ω replace the decimal point with 'R': 4R7 means 4.7 Ω, 0R22 means 0.22 Ω, and R47 means 0.47 Ω."
       }
     ],
     "relatedToolIds": ["calc_resistor_color", "calc_smd_resistor"],
@@ -67,21 +94,30 @@
   },
   {
     "id": "mod_power_wiring",
-    "title": "Energy, Battery Runtime & Cable Drop",
-    "domain": "Electrical",
-    "summary": "Size batteries and DC wiring safely by accounting for real-world losses and wire resistance.",
+    "title_id": "Energi, Durasi Baterai & Jatuh Tegangan",
+    "title_en": "Energy, Battery Runtime & Cable Drop",
+    "domain_id": "Listrik",
+    "domain_en": "Electrical",
+    "summary_id": "Hitung kapasitas baterai dan ukuran kabel DC secara aman dengan memperhitungkan rugi daya dan resistansi kawat.",
+    "summary_en": "Size batteries and DC wiring safely by accounting for real-world losses and wire resistance.",
     "sections": [
       {
-        "heading": "1. Watts vs Watt-Hours",
-        "body": "Power (W) is instantaneous rate; Energy (Wh or kWh) is power accumulated over time. A 50 W router running 24 hours consumes 50 × 24 = 1,200 Wh = 1.2 kWh."
+        "heading_id": "1. Watt vs Watt-Hour (Wh)",
+        "heading_en": "1. Watts vs Watt-Hours",
+        "body_id": "Daya (W) adalah laju sesaat; Energi (Wh atau kWh) adalah daya yang terakumulasi selama waktu tertentu. Router 50 W yang menyala 24 jam mengonsumsi 50 × 24 = 1.200 Wh = 1,2 kWh.",
+        "body_en": "Power (W) is instantaneous rate; Energy (Wh or kWh) is power accumulated over time. A 50 W router running 24 hours consumes 50 × 24 = 1,200 Wh = 1.2 kWh."
       },
       {
-        "heading": "2. Why Ideal Battery Math Overestimates",
-        "body": "Dividing mAh by load mA gives an ideal ceiling. Real packs lose energy in boost/buck regulators, internal resistance, and low-voltage cutoff, so applying an 80–85% efficiency factor gives safer estimates."
+        "heading_id": "2. Mengapa Hitungan Ideal Baterai Terlalu Optimis",
+        "heading_en": "2. Why Ideal Battery Math Overestimates",
+        "body_id": "Membagi mAh dengan arus mA hanya memberi batas ideal. Baterai nyata kehilangan energi di regulator buck/boost, resistansi dalam, dan batas cutoff tegangan rendah, sehingga faktor efisiensi 80–85% lebih realistis.",
+        "body_en": "Dividing mAh by load mA gives an ideal ceiling. Real packs lose energy in boost/buck regulators, internal resistance, and low-voltage cutoff, so applying an 80–85% efficiency factor gives safer estimates."
       },
       {
-        "heading": "3. Accounting for Both Wires in DC Drop",
-        "body": "Current travels out through the positive conductor and returns through ground, so total wire length is 2 × one-way distance. Keep drop under 3% for sensitive electronics."
+        "heading_id": "3. Jalur Pergi-Pulang pada Kabel DC",
+        "heading_en": "3. Accounting for Both Wires in DC Drop",
+        "body_id": "Arus mengalir lewat kabel positif dan kembali melalui kabel negatif/ground, sehingga panjang loop total adalah 2 × jarak satu arah. Usahakan jatuh tegangan ≤ 3% untuk perangkat elektronik sensitif.",
+        "body_en": "Current travels out through the positive conductor and returns through ground, so total wire length is 2 × one-way distance. Keep drop under 3% for sensitive electronics."
       }
     ],
     "relatedToolIds": ["calc_energy", "calc_battery_runtime", "calc_voltage_drop"],
@@ -89,21 +125,30 @@
   },
   {
     "id": "mod_ipv4_subnetting",
-    "title": "IPv4 Addressing & Subnetting",
-    "domain": "Networking",
-    "summary": "Master CIDR notation, subnet masks, network/broadcast boundaries, and /31 /32 edge cases.",
+    "title_id": "Pengalamatan IPv4 & Subnetting",
+    "title_en": "IPv4 Addressing & Subnetting",
+    "domain_id": "Jaringan",
+    "domain_en": "Networking",
+    "summary_id": "Kuasai notasi CIDR, subnet mask, batas network/broadcast, serta kasus khusus /31 dan /32.",
+    "summary_en": "Master CIDR notation, subnet masks, network/broadcast boundaries, and /31 /32 edge cases.",
     "sections": [
       {
-        "heading": "1. Network Bits vs Host Bits",
-        "body": "An IPv4 address has 32 bits (4 octets of 8 bits). A CIDR prefix like /24 means the first 24 bits identify the network (mask 255.255.255.0) and the remaining 8 bits identify hosts."
+        "heading_id": "1. Bit Network vs Bit Host",
+        "heading_en": "1. Network Bits vs Host Bits",
+        "body_id": "Alamat IPv4 terdiri dari 32 bit (4 oktet masing-masing 8 bit). Prefix CIDR seperti /24 berarti 24 bit pertama adalah identitas jaringan (mask 255.255.255.0) dan 8 bit sisanya untuk host.",
+        "body_en": "An IPv4 address has 32 bits (4 octets of 8 bits). A CIDR prefix like /24 means the first 24 bits identify the network (mask 255.255.255.0) and the remaining 8 bits identify hosts."
       },
       {
-        "heading": "2. Network, Broadcast, and Usable Range",
-        "body": "All host bits set to 0 gives the Network Address; all host bits set to 1 gives the Broadcast Address. Standard subnets reserve those two addresses, leaving 2^(32−prefix) − 2 usable hosts."
+        "heading_id": "2. Network, Broadcast, dan Rentang Host",
+        "heading_en": "2. Network, Broadcast, and Usable Range",
+        "body_id": "Semua bit host bernilai 0 menghasilkan Network Address; semua bit host bernilai 1 menghasilkan Broadcast Address. Subnet standar mencadangkan kedua alamat tersebut, menyisakan 2^(32−prefix) − 2 host yang dapat dipakai.",
+        "body_en": "All host bits set to 0 gives the Network Address; all host bits set to 1 gives the Broadcast Address. Standard subnets reserve those two addresses, leaving 2^(32−prefix) − 2 usable hosts."
       },
       {
-        "heading": "3. Special /31 and /32 Subnets",
-        "body": "/32 denotes a single host route (used in loopback interfaces and firewall rules). /31 (RFC 3021) allows both addresses to be used on point-to-point router links without wasting 4 addresses in a /30."
+        "heading_id": "3. Subnet Khusus /31 dan /32",
+        "heading_en": "3. Special /31 and /32 Subnets",
+        "body_id": "/32 menandakan rute host tunggal (dipakai untuk antarmuka loopback dan aturan firewall). /31 (RFC 3021) memungkinkan kedua alamat dipakai pada tautan point-to-point antar-router tanpa membuang alamat seperti /30.",
+        "body_en": "/32 denotes a single host route (used in loopback interfaces and firewall rules). /31 (RFC 3021) allows both addresses to be used on point-to-point router links without wasting 4 addresses in a /30."
       }
     ],
     "relatedToolIds": ["calc_ipv4_subnet", "calc_cidr_converter", "calc_binary_net_helper"],
@@ -111,21 +156,30 @@
   },
   {
     "id": "mod_osi_troubleshooting",
-    "title": "OSI Model & Practical Troubleshooting",
-    "domain": "Networking",
-    "summary": "Use the 7-layer OSI model systematically to isolate cable, switching, routing, and service issues.",
+    "title_id": "Model OSI & Troubleshooting Jaringan",
+    "title_en": "OSI Model & Practical Troubleshooting",
+    "domain_id": "Jaringan",
+    "domain_en": "Networking",
+    "summary_id": "Gunakan model OSI 7-lapis secara sistematis untuk mengisolasi gangguan kabel, switching, routing, dan layanan.",
+    "summary_en": "Use the 7-layer OSI model systematically to isolate cable, switching, routing, and service issues.",
     "sections": [
       {
-        "heading": "1. Bottom-Up Diagnostics (Layers 1 → 3)",
-        "body": "Start at Layer 1 (Physical): check link LEDs and cables. Layer 2 (Data Link): check VLANs and ARP/MAC tables. Layer 3 (Network): verify IP address, subnet mask, and default gateway via ping/traceroute."
+        "heading_id": "1. Diagnostik dari Bawah ke Atas (Layer 1 → 3)",
+        "heading_en": "1. Bottom-Up Diagnostics (Layers 1 → 3)",
+        "body_id": "Mulai dari Layer 1 (Fisik): periksa lampu link dan kabel. Layer 2 (Data Link): cek VLAN serta tabel ARP/MAC. Layer 3 (Network): pastikan IP, subnet mask, dan default gateway dengan ping/traceroute.",
+        "body_en": "Start at Layer 1 (Physical): check link LEDs and cables. Layer 2 (Data Link): check VLANs and ARP/MAC tables. Layer 3 (Network): verify IP address, subnet mask, and default gateway via ping/traceroute."
       },
       {
-        "heading": "2. Transport & Ports (Layer 4)",
-        "body": "TCP provides reliable ordered delivery (SSH 22, HTTP 80, HTTPS 443), whereas UDP is lightweight and connectionless (DNS 53, DHCP 67/68, NTP 123). Firewalls commonly filter at Layer 4."
+        "heading_id": "2. Lapisan Transport & Port (Layer 4)",
+        "heading_en": "2. Transport & Ports (Layer 4)",
+        "body_id": "TCP menyediakan pengiriman terurut yang andal (SSH 22, HTTP 80, HTTPS 443), sedangkan UDP ringan dan connectionless (DNS 53, DHCP 67/68, NTP 123). Firewall umumnya memfilter pada Layer 4.",
+        "body_en": "TCP provides reliable ordered delivery (SSH 22, HTTP 80, HTTPS 443), whereas UDP is lightweight and connectionless (DNS 53, DHCP 67/68, NTP 123). Firewalls commonly filter at Layer 4."
       },
       {
-        "heading": "3. Application Layer Checks (Layers 5–7)",
-        "body": "Once TCP connectivity succeeds, verify DNS resolution, TLS certificates, and application-level credentials or HTTP status codes."
+        "heading_id": "3. Pemeriksaan Lapisan Aplikasi (Layer 5–7)",
+        "heading_en": "3. Application Layer Checks (Layers 5–7)",
+        "body_id": "Setelah konektivitas TCP berhasil, periksa resolusi DNS, sertifikat TLS, serta kredensial atau kode status HTTP pada aplikasi.",
+        "body_en": "Once TCP connectivity succeeds, verify DNS resolution, TLS certificates, and application-level credentials or HTTP status codes."
       }
     ],
     "relatedToolIds": ["ref_osi_model", "ref_common_ports"],

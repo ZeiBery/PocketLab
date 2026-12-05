@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Remove
@@ -25,6 +24,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.core.localization.LocalAppLocale
+import com.example.core.localization.tr
 import com.example.core.units.CurrentUnit
 import com.example.core.units.NumberFormatter
 import com.example.core.units.ResistanceUnit
@@ -59,6 +60,7 @@ fun OhmsLawScreen(
     showFormulaInitially: Boolean,
     onSaveHistory: SaveHistoryCallback
 ) {
+    val locale = LocalAppLocale.current
     var voltage by remember { mutableStateOf("") }
     var voltageUnit by remember { mutableStateOf(VoltageUnit.VOLT) }
     var current by remember { mutableStateOf("") }
@@ -69,7 +71,11 @@ fun OhmsLawScreen(
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
-            text = "Enter any two known values and leave the unknown field blank.",
+            text = tr(
+                locale,
+                "Masukkan dua nilai yang diketahui dan kosongkan satu kolom yang ingin dihitung.",
+                "Enter any two known values and leave the unknown field blank."
+            ),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -80,10 +86,10 @@ fun OhmsLawScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             LabeledNumberField(
-                label = "Voltage (V)",
+                label = tr(locale, "Tegangan (V)", "Voltage (V)"),
                 value = voltage,
                 onValueChange = { voltage = it },
-                placeholder = "e.g. 12",
+                placeholder = tr(locale, "mis. 12", "e.g. 12"),
                 testTag = "ohm_voltage_input",
                 modifier = Modifier.weight(1f)
             )
@@ -102,10 +108,10 @@ fun OhmsLawScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             LabeledNumberField(
-                label = "Current (I)",
+                label = tr(locale, "Arus (I)", "Current (I)"),
                 value = current,
                 onValueChange = { current = it },
-                placeholder = "e.g. 2",
+                placeholder = tr(locale, "mis. 2", "e.g. 2"),
                 testTag = "ohm_current_input",
                 modifier = Modifier.weight(1f)
             )
@@ -124,10 +130,10 @@ fun OhmsLawScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             LabeledNumberField(
-                label = "Resistance (R)",
+                label = tr(locale, "Resistansi (R)", "Resistance (R)"),
                 value = resistance,
                 onValueChange = { resistance = it },
-                placeholder = "e.g. 5",
+                placeholder = tr(locale, "mis. 5", "e.g. 5"),
                 testTag = "ohm_resistance_input",
                 modifier = Modifier.weight(1f)
             )
@@ -145,7 +151,7 @@ fun OhmsLawScreen(
         CalculatorActionBar(
             onCalculate = {
                 resultState = OhmsLawCalculator.calculate(
-                    voltage, voltageUnit, current, currentUnit, resistance, resistanceUnit
+                    voltage, voltageUnit, current, currentUnit, resistance, resistanceUnit, locale
                 )
             },
             onReset = {
@@ -158,41 +164,56 @@ fun OhmsLawScreen(
             onSaveToHistory = {
                 currentSuccess?.let { out ->
                     val inputs = buildList {
-                        if (voltage.isNotBlank()) add(CalculationFieldItem("Voltage (V)", voltage.trim(), voltageUnit.symbol))
-                        if (current.isNotBlank()) add(CalculationFieldItem("Current (I)", current.trim(), currentUnit.symbol))
-                        if (resistance.isNotBlank()) add(CalculationFieldItem("Resistance (R)", resistance.trim(), resistanceUnit.symbol))
+                        if (voltage.isNotBlank()) add(CalculationFieldItem(tr(locale, "Tegangan (V)", "Voltage (V)"), voltage.trim(), voltageUnit.symbol))
+                        if (current.isNotBlank()) add(CalculationFieldItem(tr(locale, "Arus (I)", "Current (I)"), current.trim(), currentUnit.symbol))
+                        if (resistance.isNotBlank()) add(CalculationFieldItem(tr(locale, "Resistansi (R)", "Resistance (R)"), resistance.trim(), resistanceUnit.symbol))
                     }
-                    val (rFormatted, rUnit) = NumberFormatter.formatResistance(out.resistanceOhms)
-                    val (iFormatted, iUnit) = NumberFormatter.formatCurrent(out.currentAmps)
+                    val (rFormatted, rUnit) = NumberFormatter.formatResistance(out.resistanceOhms, locale)
+                    val (iFormatted, iUnit) = NumberFormatter.formatCurrent(out.currentAmps, locale)
                     val results = listOf(
-                        CalculationFieldItem("Voltage (V)", NumberFormatter.formatGeneral(out.voltageVolts), "V"),
-                        CalculationFieldItem("Current (I)", iFormatted, iUnit),
-                        CalculationFieldItem("Resistance (R)", rFormatted, rUnit),
-                        CalculationFieldItem("Power (P)", NumberFormatter.formatGeneral(out.powerWatts), "W")
+                        CalculationFieldItem(tr(locale, "Tegangan (V)", "Voltage (V)"), NumberFormatter.formatGeneral(out.voltageVolts, locale), "V"),
+                        CalculationFieldItem(tr(locale, "Arus (I)", "Current (I)"), iFormatted, iUnit),
+                        CalculationFieldItem(tr(locale, "Resistansi (R)", "Resistance (R)"), rFormatted, rUnit),
+                        CalculationFieldItem(tr(locale, "Daya (P)", "Power (P)"), NumberFormatter.formatGeneral(out.powerWatts, locale), "W")
                     )
-                    onSaveHistory(inputs, results, "Solved: ${out.solvedTarget}")
+                    onSaveHistory(inputs, results, "${tr(locale, "Hasil", "Solved")}: ${out.solvedTarget}")
                 }
             }
         )
 
         when (val state = resultState) {
             is DomainResult.Error -> {
-                StatusBanner(BannerTone.ERROR, "Invalid Input", state.message)
+                StatusBanner(BannerTone.ERROR, tr(locale, "Masukan Tidak Valid", "Invalid Input"), state.message)
             }
             is DomainResult.Success -> {
                 val out = state.data
-                val (rStr, rUnit) = NumberFormatter.formatResistance(out.resistanceOhms)
-                val (iStr, iUnit) = NumberFormatter.formatCurrent(out.currentAmps)
+                val (rStr, rUnit) = NumberFormatter.formatResistance(out.resistanceOhms, locale)
+                val (iStr, iUnit) = NumberFormatter.formatCurrent(out.currentAmps, locale)
                 ResultCard(
-                    title = "Solved: ${out.solvedTarget}",
+                    title = "${tr(locale, "Terhitung", "Solved")}: ${out.solvedTarget}",
                     formulaText = out.formulaUsed,
                     assumptionText = out.explanation,
                     showFormulaInitially = showFormulaInitially
                 ) {
-                    ResultMetricRow("Voltage (V)", NumberFormatter.formatGeneral(out.voltageVolts), "V", highlight = out.solvedTarget.startsWith("Voltage"))
-                    ResultMetricRow("Current (I)", iStr, iUnit, highlight = out.solvedTarget.startsWith("Current"))
-                    ResultMetricRow("Resistance (R)", rStr, rUnit, highlight = out.solvedTarget.startsWith("Resistance"))
-                    ResultMetricRow("Power (P)", NumberFormatter.formatGeneral(out.powerWatts), "W")
+                    ResultMetricRow(
+                        tr(locale, "Tegangan (V)", "Voltage (V)"),
+                        NumberFormatter.formatGeneral(out.voltageVolts, locale),
+                        "V",
+                        highlight = out.solvedTarget.startsWith("Voltage") || out.solvedTarget.startsWith("Tegangan")
+                    )
+                    ResultMetricRow(
+                        tr(locale, "Arus (I)", "Current (I)"),
+                        iStr,
+                        iUnit,
+                        highlight = out.solvedTarget.startsWith("Current") || out.solvedTarget.startsWith("Arus")
+                    )
+                    ResultMetricRow(
+                        tr(locale, "Resistansi (R)", "Resistance (R)"),
+                        rStr,
+                        rUnit,
+                        highlight = out.solvedTarget.startsWith("Resistance") || out.solvedTarget.startsWith("Resistansi")
+                    )
+                    ResultMetricRow(tr(locale, "Daya (P)", "Power (P)"), NumberFormatter.formatGeneral(out.powerWatts, locale), "W")
                 }
             }
             null -> Unit
@@ -205,6 +226,7 @@ fun ElectricalPowerScreen(
     showFormulaInitially: Boolean,
     onSaveHistory: SaveHistoryCallback
 ) {
+    val locale = LocalAppLocale.current
     var power by remember { mutableStateOf("") }
     var voltage by remember { mutableStateOf("") }
     var current by remember { mutableStateOf("") }
@@ -213,19 +235,19 @@ fun ElectricalPowerScreen(
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
-            text = "Enter any two known DC quantities to solve the remaining two.",
+            text = tr(locale, "Masukkan dua besaran DC yang diketahui untuk menghitung dua lainnya.", "Enter any two known DC quantities to solve the remaining two."),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
-        LabeledNumberField("Power (P)", power, { power = it }, "e.g. 24", "W", testTag = "pwr_p_input")
-        LabeledNumberField("Voltage (V)", voltage, { voltage = it }, "e.g. 12", "V", testTag = "pwr_v_input")
-        LabeledNumberField("Current (I)", current, { current = it }, "e.g. 2", "A", testTag = "pwr_i_input")
-        LabeledNumberField("Resistance (R)", resistance, { resistance = it }, "e.g. 6", "Ω", testTag = "pwr_r_input")
+        LabeledNumberField(tr(locale, "Daya (P)", "Power (P)"), power, { power = it }, tr(locale, "mis. 24", "e.g. 24"), "W", testTag = "pwr_p_input")
+        LabeledNumberField(tr(locale, "Tegangan (V)", "Voltage (V)"), voltage, { voltage = it }, tr(locale, "mis. 12", "e.g. 12"), "V", testTag = "pwr_v_input")
+        LabeledNumberField(tr(locale, "Arus (I)", "Current (I)"), current, { current = it }, tr(locale, "mis. 2", "e.g. 2"), "A", testTag = "pwr_i_input")
+        LabeledNumberField(tr(locale, "Resistansi (R)", "Resistance (R)"), resistance, { resistance = it }, tr(locale, "mis. 6", "e.g. 6"), "Ω", testTag = "pwr_r_input")
 
         val success = (resultState as? DomainResult.Success)?.data
         CalculatorActionBar(
             onCalculate = {
-                resultState = ElectricalPowerCalculator.calculate(power, voltage, current, resistance)
+                resultState = ElectricalPowerCalculator.calculate(power, voltage, current, resistance, locale)
             },
             onReset = {
                 power = ""; voltage = ""; current = ""; resistance = ""; resultState = null
@@ -234,16 +256,16 @@ fun ElectricalPowerScreen(
             onSaveToHistory = {
                 success?.let { out ->
                     val inputs = buildList {
-                        if (power.isNotBlank()) add(CalculationFieldItem("Power (P)", power.trim(), "W"))
-                        if (voltage.isNotBlank()) add(CalculationFieldItem("Voltage (V)", voltage.trim(), "V"))
-                        if (current.isNotBlank()) add(CalculationFieldItem("Current (I)", current.trim(), "A"))
-                        if (resistance.isNotBlank()) add(CalculationFieldItem("Resistance (R)", resistance.trim(), "Ω"))
+                        if (power.isNotBlank()) add(CalculationFieldItem(tr(locale, "Daya (P)", "Power (P)"), power.trim(), "W"))
+                        if (voltage.isNotBlank()) add(CalculationFieldItem(tr(locale, "Tegangan (V)", "Voltage (V)"), voltage.trim(), "V"))
+                        if (current.isNotBlank()) add(CalculationFieldItem(tr(locale, "Arus (I)", "Current (I)"), current.trim(), "A"))
+                        if (resistance.isNotBlank()) add(CalculationFieldItem(tr(locale, "Resistansi (R)", "Resistance (R)"), resistance.trim(), "Ω"))
                     }
                     val results = listOf(
-                        CalculationFieldItem("Power (P)", NumberFormatter.formatGeneral(out.powerWatts), "W"),
-                        CalculationFieldItem("Voltage (V)", NumberFormatter.formatGeneral(out.voltageVolts), "V"),
-                        CalculationFieldItem("Current (I)", NumberFormatter.formatGeneral(out.currentAmps), "A"),
-                        CalculationFieldItem("Resistance (R)", NumberFormatter.formatGeneral(out.resistanceOhms), "Ω")
+                        CalculationFieldItem(tr(locale, "Daya (P)", "Power (P)"), NumberFormatter.formatGeneral(out.powerWatts, locale), "W"),
+                        CalculationFieldItem(tr(locale, "Tegangan (V)", "Voltage (V)"), NumberFormatter.formatGeneral(out.voltageVolts, locale), "V"),
+                        CalculationFieldItem(tr(locale, "Arus (I)", "Current (I)"), NumberFormatter.formatGeneral(out.currentAmps, locale), "A"),
+                        CalculationFieldItem(tr(locale, "Resistansi (R)", "Resistance (R)"), NumberFormatter.formatGeneral(out.resistanceOhms, locale), "Ω")
                     )
                     onSaveHistory(inputs, results, null)
                 }
@@ -251,19 +273,19 @@ fun ElectricalPowerScreen(
         )
 
         when (val state = resultState) {
-            is DomainResult.Error -> StatusBanner(BannerTone.ERROR, "Invalid Input", state.message)
+            is DomainResult.Error -> StatusBanner(BannerTone.ERROR, tr(locale, "Masukan Tidak Valid", "Invalid Input"), state.message)
             is DomainResult.Success -> {
                 val out = state.data
                 ResultCard(
-                    title = "DC Power & Circuit Parameters",
+                    title = tr(locale, "Parameter Daya & Rangkaian DC", "DC Power & Circuit Parameters"),
                     formulaText = out.formulaUsed,
                     assumptionText = out.explanation,
                     showFormulaInitially = showFormulaInitially
                 ) {
-                    ResultMetricRow("Power (P)", NumberFormatter.formatGeneral(out.powerWatts), "W", highlight = true)
-                    ResultMetricRow("Voltage (V)", NumberFormatter.formatGeneral(out.voltageVolts), "V")
-                    ResultMetricRow("Current (I)", NumberFormatter.formatGeneral(out.currentAmps), "A")
-                    ResultMetricRow("Resistance (R)", NumberFormatter.formatGeneral(out.resistanceOhms), "Ω")
+                    ResultMetricRow(tr(locale, "Daya (P)", "Power (P)"), NumberFormatter.formatGeneral(out.powerWatts, locale), "W", highlight = true)
+                    ResultMetricRow(tr(locale, "Tegangan (V)", "Voltage (V)"), NumberFormatter.formatGeneral(out.voltageVolts, locale), "V")
+                    ResultMetricRow(tr(locale, "Arus (I)", "Current (I)"), NumberFormatter.formatGeneral(out.currentAmps, locale), "A")
+                    ResultMetricRow(tr(locale, "Resistansi (R)", "Resistance (R)"), NumberFormatter.formatGeneral(out.resistanceOhms, locale), "Ω")
                 }
             }
             null -> Unit
@@ -276,6 +298,7 @@ fun VoltageDividerScreen(
     showFormulaInitially: Boolean,
     onSaveHistory: SaveHistoryCallback
 ) {
+    val locale = LocalAppLocale.current
     var vIn by remember { mutableStateOf("") }
     var r1 by remember { mutableStateOf("") }
     var r1Unit by remember { mutableStateOf(ResistanceUnit.KILOOHM) }
@@ -285,18 +308,18 @@ fun VoltageDividerScreen(
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
-            text = "Compute output voltage Vout across bottom resistor R2.",
+            text = tr(locale, "Hitung tegangan keluaran Vout pada resistor bawah R2.", "Compute output voltage Vout across bottom resistor R2."),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
-        LabeledNumberField("Input Voltage (Vin)", vIn, { vIn = it }, "e.g. 5", "V", testTag = "vd_vin_input")
+        LabeledNumberField(tr(locale, "Tegangan Masukan (Vin)", "Input Voltage (Vin)"), vIn, { vIn = it }, tr(locale, "mis. 5", "e.g. 5"), "V", testTag = "vd_vin_input")
 
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            LabeledNumberField("Top Resistor (R1)", r1, { r1 = it }, "e.g. 10", testTag = "vd_r1_input", modifier = Modifier.weight(1f))
+            LabeledNumberField(tr(locale, "Resistor Atas (R1)", "Top Resistor (R1)"), r1, { r1 = it }, tr(locale, "mis. 10", "e.g. 10"), testTag = "vd_r1_input", modifier = Modifier.weight(1f))
             UnitDropdownChip(r1Unit, ResistanceUnit.entries, { it.symbol }, { r1Unit = it })
         }
 
@@ -305,14 +328,14 @@ fun VoltageDividerScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            LabeledNumberField("Bottom Resistor (R2)", r2, { r2 = it }, "e.g. 10", testTag = "vd_r2_input", modifier = Modifier.weight(1f))
+            LabeledNumberField(tr(locale, "Resistor Bawah (R2)", "Bottom Resistor (R2)"), r2, { r2 = it }, tr(locale, "mis. 10", "e.g. 10"), testTag = "vd_r2_input", modifier = Modifier.weight(1f))
             UnitDropdownChip(r2Unit, ResistanceUnit.entries, { it.symbol }, { r2Unit = it })
         }
 
         val success = (resultState as? DomainResult.Success)?.data
         CalculatorActionBar(
             onCalculate = {
-                resultState = VoltageDividerCalculator.calculate(vIn, r1, r1Unit, r2, r2Unit)
+                resultState = VoltageDividerCalculator.calculate(vIn, r1, r1Unit, r2, r2Unit, locale)
             },
             onReset = {
                 vIn = ""; r1 = ""; r2 = ""; resultState = null
@@ -325,11 +348,11 @@ fun VoltageDividerScreen(
                         CalculationFieldItem("R1", r1.trim(), r1Unit.symbol),
                         CalculationFieldItem("R2", r2.trim(), r2Unit.symbol)
                     )
-                    val (iVal, iUnit) = NumberFormatter.formatCurrent(out.totalCurrentAmps)
+                    val (iVal, iUnit) = NumberFormatter.formatCurrent(out.totalCurrentAmps, locale)
                     val results = listOf(
-                        CalculationFieldItem("Vout", NumberFormatter.formatGeneral(out.vOutVolts), "V"),
-                        CalculationFieldItem("Divider Current", iVal, iUnit),
-                        CalculationFieldItem("Ratio (Vout/Vin)", NumberFormatter.formatGeneral(out.attenuationRatio), "x")
+                        CalculationFieldItem("Vout", NumberFormatter.formatGeneral(out.vOutVolts, locale), "V"),
+                        CalculationFieldItem(tr(locale, "Arus Pembagi", "Divider Current"), iVal, iUnit),
+                        CalculationFieldItem(tr(locale, "Rasio (Vout/Vin)", "Ratio (Vout/Vin)"), NumberFormatter.formatGeneral(out.attenuationRatio, locale), "×")
                     )
                     onSaveHistory(inputs, results, null)
                 }
@@ -337,20 +360,24 @@ fun VoltageDividerScreen(
         )
 
         when (val state = resultState) {
-            is DomainResult.Error -> StatusBanner(BannerTone.ERROR, "Invalid Input", state.message)
+            is DomainResult.Error -> StatusBanner(BannerTone.ERROR, tr(locale, "Masukan Tidak Valid", "Invalid Input"), state.message)
             is DomainResult.Success -> {
                 val out = state.data
-                val (iVal, iUnit) = NumberFormatter.formatCurrent(out.totalCurrentAmps)
+                val (iVal, iUnit) = NumberFormatter.formatCurrent(out.totalCurrentAmps, locale)
                 ResultCard(
-                    title = "Divider Output",
+                    title = tr(locale, "Keluaran Pembagi Tegangan", "Divider Output"),
                     formulaText = "Vout = Vin × R2 / (R1 + R2)",
-                    assumptionText = "Ideal unloaded output assumed. Connecting a low-impedance load in parallel with R2 will lower Vout.",
+                    assumptionText = tr(
+                        locale,
+                        "Mengasumsikan keluaran ideal tanpa beban. Menghubungkan beban impedansi rendah paralel terhadap R2 akan menurunkan Vout.",
+                        "Ideal unloaded output assumed. Connecting a low-impedance load in parallel with R2 will lower Vout."
+                    ),
                     showFormulaInitially = showFormulaInitially
                 ) {
-                    ResultMetricRow("Output Voltage (Vout)", NumberFormatter.formatGeneral(out.vOutVolts), "V", highlight = true)
-                    ResultMetricRow("Divider Current", iVal, iUnit)
-                    ResultMetricRow("Attenuation Ratio", NumberFormatter.formatGeneral(out.attenuationRatio), "×")
-                    ResultMetricRow("Power in R1 / R2", "${NumberFormatter.formatGeneral(out.powerR1Watts * 1000)} / ${NumberFormatter.formatGeneral(out.powerR2Watts * 1000)}", "mW")
+                    ResultMetricRow(tr(locale, "Tegangan Keluaran (Vout)", "Output Voltage (Vout)"), NumberFormatter.formatGeneral(out.vOutVolts, locale), "V", highlight = true)
+                    ResultMetricRow(tr(locale, "Arus Pembagi", "Divider Current"), iVal, iUnit)
+                    ResultMetricRow(tr(locale, "Rasio Atenuasi", "Attenuation Ratio"), NumberFormatter.formatGeneral(out.attenuationRatio, locale), "×")
+                    ResultMetricRow(tr(locale, "Daya pada R1 / R2", "Power in R1 / R2"), "${NumberFormatter.formatGeneral(out.powerR1Watts * 1000, locale)} / ${NumberFormatter.formatGeneral(out.powerR2Watts * 1000, locale)}", "mW")
                 }
             }
             null -> Unit
@@ -363,6 +390,7 @@ fun ResistorNetworkScreen(
     showFormulaInitially: Boolean,
     onSaveHistory: SaveHistoryCallback
 ) {
+    val locale = LocalAppLocale.current
     var mode by remember { mutableStateOf(ResistorNetworkMode.SERIES) }
     val values = remember { mutableStateListOf("", "") }
     val units = remember { mutableStateListOf(ResistanceUnit.OHM, ResistanceUnit.OHM) }
@@ -376,7 +404,10 @@ fun ResistorNetworkScreen(
                     onClick = { mode = entry },
                     shape = SegmentedButtonDefaults.itemShape(idx, ResistorNetworkMode.entries.size)
                 ) {
-                    Text(if (entry == ResistorNetworkMode.SERIES) "Series" else "Parallel")
+                    Text(
+                        if (entry == ResistorNetworkMode.SERIES) tr(locale, "Seri", "Series")
+                        else tr(locale, "Paralel", "Parallel")
+                    )
                 }
             }
         }
@@ -391,7 +422,7 @@ fun ResistorNetworkScreen(
                     label = "R${idx + 1}",
                     value = text,
                     onValueChange = { values[idx] = it },
-                    placeholder = "e.g. 100",
+                    placeholder = tr(locale, "mis. 100", "e.g. 100"),
                     testTag = "rnet_input_$idx",
                     modifier = Modifier.weight(1f)
                 )
@@ -403,7 +434,7 @@ fun ResistorNetworkScreen(
                             units.removeAt(idx)
                         }
                     ) {
-                        Icon(Icons.Filled.Remove, contentDescription = "Remove R${idx + 1}")
+                        Icon(Icons.Filled.Remove, contentDescription = tr(locale, "Hapus R${idx + 1}", "Remove R${idx + 1}"))
                     }
                 }
             }
@@ -422,10 +453,10 @@ fun ResistorNetworkScreen(
                 },
                 enabled = values.size < 10
             ) {
-                Icon(Icons.Filled.Add, contentDescription = "Add resistor")
+                Icon(Icons.Filled.Add, contentDescription = tr(locale, "Tambah resistor", "Add resistor"))
             }
             Text(
-                text = "Add resistor (${values.size}/10)",
+                text = tr(locale, "Tambah resistor (${values.size}/10)", "Add resistor (${values.size}/10)"),
                 style = MaterialTheme.typography.labelMedium,
                 modifier = Modifier
                     .align(Alignment.CenterVertically)
@@ -436,7 +467,7 @@ fun ResistorNetworkScreen(
         val success = (resultState as? DomainResult.Success)?.data
         CalculatorActionBar(
             onCalculate = {
-                resultState = ResistorNetworkCalculator.calculate(mode, values.zip(units))
+                resultState = ResistorNetworkCalculator.calculate(mode, values.zip(units), locale)
             },
             onReset = {
                 values.clear(); values.addAll(listOf("", ""))
@@ -449,9 +480,10 @@ fun ResistorNetworkScreen(
                     val inputs = values.mapIndexed { idx, v ->
                         CalculationFieldItem("R${idx + 1}", v.trim(), units[idx].symbol)
                     }
-                    val (fmt, u) = NumberFormatter.formatResistance(out.totalOhms)
+                    val (fmt, u) = NumberFormatter.formatResistance(out.totalOhms, locale)
+                    val modeText = if (out.mode == ResistorNetworkMode.SERIES) tr(locale, "Seri", "Series") else tr(locale, "Paralel", "Parallel")
                     val results = listOf(
-                        CalculationFieldItem("Total Resistance (${out.mode.name})", fmt, u)
+                        CalculationFieldItem(tr(locale, "Resistansi Total ($modeText)", "Total Resistance ($modeText)"), fmt, u)
                     )
                     onSaveHistory(inputs, results, null)
                 }
@@ -459,18 +491,19 @@ fun ResistorNetworkScreen(
         )
 
         when (val state = resultState) {
-            is DomainResult.Error -> StatusBanner(BannerTone.ERROR, "Invalid Input", state.message)
+            is DomainResult.Error -> StatusBanner(BannerTone.ERROR, tr(locale, "Masukan Tidak Valid", "Invalid Input"), state.message)
             is DomainResult.Success -> {
                 val out = state.data
-                val (fmt, u) = NumberFormatter.formatResistance(out.totalOhms)
+                val (fmt, u) = NumberFormatter.formatResistance(out.totalOhms, locale)
+                val modeText = if (out.mode == ResistorNetworkMode.SERIES) tr(locale, "Seri", "Series") else tr(locale, "Paralel", "Parallel")
                 ResultCard(
-                    title = "Equivalent Resistance (${out.mode.name.lowercase().replaceFirstChar { it.uppercase() }})",
+                    title = tr(locale, "Resistansi Ekuivalen ($modeText)", "Equivalent Resistance ($modeText)"),
                     formulaText = out.formulaUsed,
-                    assumptionText = "Ideal linear resistors at uniform temperature.",
+                    assumptionText = tr(locale, "Resistor linear ideal pada suhu seragam.", "Ideal linear resistors at uniform temperature."),
                     showFormulaInitially = showFormulaInitially
                 ) {
                     ResultMetricRow("R_total", fmt, u, highlight = true)
-                    ResultMetricRow("In Base Ohms", NumberFormatter.formatGeneral(out.totalOhms), "Ω")
+                    ResultMetricRow(tr(locale, "Dalam Satuan Ohm", "In Base Ohms"), NumberFormatter.formatGeneral(out.totalOhms, locale), "Ω")
                 }
             }
             null -> Unit

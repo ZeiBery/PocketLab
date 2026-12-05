@@ -23,6 +23,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.example.core.localization.LocalAppLocale
+import com.example.core.localization.tr
 import com.example.core.units.NumberFormatter
 import com.example.core.validation.DomainResult
 import com.example.data.models.CalculationFieldItem
@@ -49,6 +51,7 @@ fun ScientificCalculatorScreen(
     showFormulaInitially: Boolean,
     onSaveHistory: SaveHistoryCallback
 ) {
+    val locale = LocalAppLocale.current
     var expression by remember { mutableStateOf("") }
     var angleUnit by remember { mutableStateOf(AngleUnit.DEG) }
     var resultState by remember { mutableStateOf<DomainResult<ScientificOutput>?>(null) }
@@ -72,7 +75,7 @@ fun ScientificCalculatorScreen(
                     onClick = { angleUnit = unit },
                     shape = SegmentedButtonDefaults.itemShape(idx, AngleUnit.entries.size)
                 ) {
-                    Text("Angles: ${unit.label}")
+                    Text("${tr(locale, "Sudut", "Angles")}: ${unit.label}")
                 }
             }
         }
@@ -80,8 +83,8 @@ fun ScientificCalculatorScreen(
         OutlinedTextField(
             value = expression,
             onValueChange = { expression = it },
-            label = { Text("Expression") },
-            placeholder = { Text("e.g. 2 * sin(30) + √(16)") },
+            label = { Text(tr(locale, "Ekspresi", "Expression")) },
+            placeholder = { Text(tr(locale, "mis. 2 * sin(30) + √(16)", "e.g. 2 * sin(30) + √(16)")) },
             textStyle = MonoFormulaStyle,
             singleLine = false,
             maxLines = 3,
@@ -110,7 +113,7 @@ fun ScientificCalculatorScreen(
                                         if (expression.isNotEmpty()) expression = expression.dropLast(1)
                                     }
                                     "=" -> {
-                                        resultState = ScientificCalculator.evaluate(expression, angleUnit)
+                                        resultState = ScientificCalculator.evaluate(expression, angleUnit, locale)
                                     }
                                     else -> expression += key
                                 }
@@ -140,14 +143,14 @@ fun ScientificCalculatorScreen(
 
         val success = (resultState as? DomainResult.Success)?.data
         CalculatorActionBar(
-            onCalculate = { resultState = ScientificCalculator.evaluate(expression, angleUnit) },
+            onCalculate = { resultState = ScientificCalculator.evaluate(expression, angleUnit, locale) },
             onReset = { expression = ""; resultState = null },
             canSave = success != null,
             onSaveToHistory = {
                 success?.let { out ->
                     onSaveHistory(
-                        listOf(CalculationFieldItem("Expression (${out.angleUnit.label})", out.expression, "")),
-                        listOf(CalculationFieldItem("Result", NumberFormatter.formatGeneral(out.result), "")),
+                        listOf(CalculationFieldItem("${tr(locale, "Ekspresi", "Expression")} (${out.angleUnit.label})", out.expression, "")),
+                        listOf(CalculationFieldItem(tr(locale, "Hasil", "Result"), NumberFormatter.formatGeneral(out.result, locale), "")),
                         null
                     )
                 }
@@ -155,15 +158,15 @@ fun ScientificCalculatorScreen(
         )
 
         when (val state = resultState) {
-            is DomainResult.Error -> StatusBanner(BannerTone.ERROR, "Evaluation Error", state.message)
+            is DomainResult.Error -> StatusBanner(BannerTone.ERROR, tr(locale, "Kesalahan Evaluasi", "Evaluation Error"), state.message)
             is DomainResult.Success -> {
                 val out = state.data
                 ResultCard(
-                    title = "Evaluated Result (${out.angleUnit.label})",
+                    title = tr(locale, "Hasil Evaluasi (${out.angleUnit.label})", "Evaluated Result (${out.angleUnit.label})"),
                     formulaText = out.expression,
                     showFormulaInitially = showFormulaInitially
                 ) {
-                    ResultMetricRow("Result", NumberFormatter.formatGeneral(out.result), "", highlight = true)
+                    ResultMetricRow(tr(locale, "Hasil", "Result"), NumberFormatter.formatGeneral(out.result, locale), "", highlight = true)
                 }
             }
             null -> Unit
@@ -176,32 +179,33 @@ fun BaseConverterScreen(
     showFormulaInitially: Boolean,
     onSaveHistory: SaveHistoryCallback
 ) {
+    val locale = LocalAppLocale.current
     var rawInput by remember { mutableStateOf("") }
     var sourceBase by remember { mutableStateOf(NumberBase.DECIMAL) }
     var resultState by remember { mutableStateOf<DomainResult<BaseConversionOutput>?>(null) }
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
-            text = "Convert non-negative integers across Binary, Octal, Decimal, and Hexadecimal.",
+            text = tr(locale, "Konversi bilangan bulat non-negatif antara Biner, Oktal, Desimal, dan Heksadesimal.", "Convert non-negative integers across Binary, Octal, Decimal, and Hexadecimal."),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         UnitDropdownChip(
             selected = sourceBase,
             options = NumberBase.entries,
-            labelProvider = { "From: ${it.label}" },
+            labelProvider = { "${tr(locale, "Dari", "From")}: ${it.label(locale)}" },
             onSelected = { sourceBase = it },
             testTag = "base_source_selector"
         )
         LabeledNumberField(
-            label = "Input (${sourceBase.label})",
+            label = "${tr(locale, "Masukan", "Input")} (${sourceBase.label(locale)})",
             value = rawInput,
             onValueChange = { rawInput = it },
             placeholder = when (sourceBase) {
-                NumberBase.BINARY -> "e.g. 11111111"
-                NumberBase.OCTAL -> "e.g. 377"
-                NumberBase.DECIMAL -> "e.g. 255"
-                NumberBase.HEX -> "e.g. FF"
+                NumberBase.BINARY -> tr(locale, "mis. 11111111", "e.g. 11111111")
+                NumberBase.OCTAL -> tr(locale, "mis. 377", "e.g. 377")
+                NumberBase.DECIMAL -> tr(locale, "mis. 255", "e.g. 255")
+                NumberBase.HEX -> tr(locale, "mis. FF", "e.g. FF")
             },
             keyboardType = if (sourceBase == NumberBase.HEX) KeyboardType.Ascii else KeyboardType.Number,
             testTag = "base_value_input"
@@ -209,18 +213,18 @@ fun BaseConverterScreen(
 
         val success = (resultState as? DomainResult.Success)?.data
         CalculatorActionBar(
-            onCalculate = { resultState = BaseConverter.convert(rawInput, sourceBase) },
+            onCalculate = { resultState = BaseConverter.convert(rawInput, sourceBase, locale) },
             onReset = { rawInput = ""; resultState = null },
             canSave = success != null,
             onSaveToHistory = {
                 success?.let { out ->
                     onSaveHistory(
-                        listOf(CalculationFieldItem(sourceBase.label, rawInput.trim(), "")),
+                        listOf(CalculationFieldItem(sourceBase.label(locale), rawInput.trim(), "")),
                         listOf(
-                            CalculationFieldItem("Binary", out.binary, "base 2"),
-                            CalculationFieldItem("Octal", out.octal, "base 8"),
-                            CalculationFieldItem("Decimal", out.decimal, "base 10"),
-                            CalculationFieldItem("Hexadecimal", out.hex, "base 16")
+                            CalculationFieldItem(tr(locale, "Biner", "Binary"), out.binary, tr(locale, "basis 2", "base 2")),
+                            CalculationFieldItem(tr(locale, "Oktal", "Octal"), out.octal, tr(locale, "basis 8", "base 8")),
+                            CalculationFieldItem(tr(locale, "Desimal", "Decimal"), out.decimal, tr(locale, "basis 10", "base 10")),
+                            CalculationFieldItem(tr(locale, "Heksadesimal", "Hexadecimal"), out.hex, tr(locale, "basis 16", "base 16"))
                         ),
                         null
                     )
@@ -229,18 +233,18 @@ fun BaseConverterScreen(
         )
 
         when (val state = resultState) {
-            is DomainResult.Error -> StatusBanner(BannerTone.ERROR, "Invalid Number", state.message)
+            is DomainResult.Error -> StatusBanner(BannerTone.ERROR, tr(locale, "Bilangan Tidak Valid", "Invalid Number"), state.message)
             is DomainResult.Success -> {
                 val out = state.data
                 ResultCard(
-                    title = "Base Conversion Results",
-                    formulaText = "64-bit unsigned-safe integer radix conversion",
+                    title = tr(locale, "Hasil Konversi Basis", "Base Conversion Results"),
+                    formulaText = tr(locale, "Konversi radiks bilangan bulat 64-bit aman tanpa tanda", "64-bit unsigned-safe integer radix conversion"),
                     showFormulaInitially = showFormulaInitially
                 ) {
-                    ResultMetricRow("Decimal (10)", out.decimal, "", highlight = sourceBase != NumberBase.DECIMAL)
-                    ResultMetricRow("Hexadecimal (16)", "0x${out.hex}", "", highlight = sourceBase != NumberBase.HEX)
-                    ResultMetricRow("Binary (2)", out.binary, "", highlight = sourceBase != NumberBase.BINARY)
-                    ResultMetricRow("Octal (8)", "0o${out.octal}", "")
+                    ResultMetricRow(tr(locale, "Desimal (10)", "Decimal (10)"), out.decimal, "", highlight = sourceBase != NumberBase.DECIMAL)
+                    ResultMetricRow(tr(locale, "Heksadesimal (16)", "Hexadecimal (16)"), "0x${out.hex}", "", highlight = sourceBase != NumberBase.HEX)
+                    ResultMetricRow(tr(locale, "Biner (2)", "Binary (2)"), out.binary, "", highlight = sourceBase != NumberBase.BINARY)
+                    ResultMetricRow(tr(locale, "Oktal (8)", "Octal (8)"), "0o${out.octal}", "")
                 }
             }
             null -> Unit
@@ -253,6 +257,7 @@ fun PercentageCalculatorScreen(
     showFormulaInitially: Boolean,
     onSaveHistory: SaveHistoryCallback
 ) {
+    val locale = LocalAppLocale.current
     var mode by remember { mutableStateOf(PercentageMode.PERCENT_OF) }
     var xRaw by remember { mutableStateOf("") }
     var yRaw by remember { mutableStateOf("") }
@@ -262,7 +267,7 @@ fun PercentageCalculatorScreen(
         UnitDropdownChip(
             selected = mode,
             options = PercentageMode.entries,
-            labelProvider = { it.label },
+            labelProvider = { it.label(locale) },
             onSelected = {
                 mode = it
                 resultState = null
@@ -275,31 +280,31 @@ fun PercentageCalculatorScreen(
             color = MaterialTheme.colorScheme.primary
         )
         LabeledNumberField(
-            label = if (mode == PercentageMode.PERCENT_OF) "Percentage X (%)" else "Value X",
+            label = if (mode == PercentageMode.PERCENT_OF) tr(locale, "Persentase X (%)", "Percentage X (%)") else tr(locale, "Nilai X", "Value X"),
             value = xRaw,
             onValueChange = { xRaw = it },
-            placeholder = "e.g. 15",
+            placeholder = tr(locale, "mis. 15", "e.g. 15"),
             testTag = "pct_x_input"
         )
         LabeledNumberField(
-            label = "Value Y",
+            label = tr(locale, "Nilai Y", "Value Y"),
             value = yRaw,
             onValueChange = { yRaw = it },
-            placeholder = "e.g. 200",
+            placeholder = tr(locale, "mis. 200", "e.g. 200"),
             testTag = "pct_y_input"
         )
 
         val success = (resultState as? DomainResult.Success)?.data
         CalculatorActionBar(
-            onCalculate = { resultState = PercentageCalculator.calculate(mode, xRaw, yRaw) },
+            onCalculate = { resultState = PercentageCalculator.calculate(mode, xRaw, yRaw, locale) },
             onReset = { xRaw = ""; yRaw = ""; resultState = null },
             canSave = success != null,
             onSaveToHistory = {
                 success?.let { out ->
                     val formatted = if (out.isPercentageResult) {
-                        NumberFormatter.formatTwoDecimals(out.resultValue)
+                        NumberFormatter.formatTwoDecimals(out.resultValue, locale = locale)
                     } else {
-                        NumberFormatter.formatGeneral(out.resultValue)
+                        NumberFormatter.formatGeneral(out.resultValue, locale)
                     }
                     onSaveHistory(
                         listOf(
@@ -307,7 +312,7 @@ fun PercentageCalculatorScreen(
                             CalculationFieldItem("Y", yRaw.trim(), "")
                         ),
                         listOf(
-                            CalculationFieldItem(out.mode.label, formatted, if (out.isPercentageResult) "%" else "")
+                            CalculationFieldItem(out.mode.label(locale), formatted, if (out.isPercentageResult) "%" else "")
                         ),
                         null
                     )
@@ -316,21 +321,21 @@ fun PercentageCalculatorScreen(
         )
 
         when (val state = resultState) {
-            is DomainResult.Error -> StatusBanner(BannerTone.ERROR, "Invalid Input", state.message)
+            is DomainResult.Error -> StatusBanner(BannerTone.ERROR, tr(locale, "Masukan Tidak Valid", "Invalid Input"), state.message)
             is DomainResult.Success -> {
                 val out = state.data
                 val formatted = if (out.isPercentageResult) {
-                    NumberFormatter.formatTwoDecimals(out.resultValue)
+                    NumberFormatter.formatTwoDecimals(out.resultValue, locale = locale)
                 } else {
-                    NumberFormatter.formatGeneral(out.resultValue)
+                    NumberFormatter.formatGeneral(out.resultValue, locale)
                 }
                 ResultCard(
-                    title = out.mode.label,
+                    title = out.mode.label(locale),
                     formulaText = out.mode.formulaHint,
                     assumptionText = out.explanation,
                     showFormulaInitially = showFormulaInitially
                 ) {
-                    ResultMetricRow("Result", formatted, if (out.isPercentageResult) "%" else "", highlight = true)
+                    ResultMetricRow(tr(locale, "Hasil", "Result"), formatted, if (out.isPercentageResult) "%" else "", highlight = true)
                 }
             }
             null -> Unit

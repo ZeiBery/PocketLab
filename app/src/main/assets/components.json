@@ -1,144 +1,236 @@
 [
   {
     "id": "comp_resistor",
-    "name": "Resistor",
-    "category": "Passive",
+    "name_id": "Resistor",
+    "name_en": "Resistor",
+    "category_id": "Pasif",
+    "category_en": "Passive",
     "symbolText": "—[ R ]—",
-    "description": "Two-terminal passive component that opposes electric current flow and drops voltage according to Ohm's Law.",
-    "keyParameters": [
+    "description_id": "Komponen pasif dua terminal yang menghambat aliran arus listrik dan menurunkan tegangan sesuai Hukum Ohm.",
+    "description_en": "Two-terminal passive component that opposes electric current flow and drops voltage according to Ohm's Law.",
+    "keyParameters_id": [
+      "Resistansi (Ω, kΩ, MΩ)",
+      "Rating Daya (1/8 W, 1/4 W, 1/2 W, 1 W+)",
+      "Toleransi (±1%, ±5%)",
+      "Koefisien Suhu (ppm/°C)"
+    ],
+    "keyParameters_en": [
       "Resistance (Ω, kΩ, MΩ)",
       "Power Rating (1/8 W, 1/4 W, 1/2 W, 1 W+)",
       "Tolerance (±1%, ±5%)",
       "Temperature Coefficient (ppm/°C)"
     ],
-    "usageNotes": "Used for current limiting (LEDs), voltage dividers, pull-up/pull-down logic inputs, and RC timing networks. Always verify power dissipation P = I²R stays well below the rated wattage.",
+    "usageNotes_id": "Digunakan sebagai pembatas arus (LED), pembagi tegangan, pull-up/pull-down pin logika, dan jaringan pewaktu RC. Pastikan disipasi daya P = I²R tetap jauh di bawah rating watt resistor.",
+    "usageNotes_en": "Used for current limiting (LEDs), voltage dividers, pull-up/pull-down logic inputs, and RC timing networks. Always verify power dissipation P = I²R stays well below the rated wattage.",
     "relatedToolId": "calc_resistor_color"
   },
   {
     "id": "comp_capacitor",
-    "name": "Capacitor",
-    "category": "Passive",
+    "name_id": "Kapasitor",
+    "name_en": "Capacitor",
+    "category_id": "Pasif",
+    "category_en": "Passive",
     "symbolText": "—| |—",
-    "description": "Stores energy in an electrostatic field between two conductive plates separated by a dielectric insulator.",
-    "keyParameters": [
+    "description_id": "Menyimpan energi dalam medan elektrostatis di antara dua pelat konduktif yang dipisahkan isolator dielektrik.",
+    "description_en": "Stores energy in an electrostatic field between two conductive plates separated by a dielectric insulator.",
+    "keyParameters_id": [
+      "Kapasitansi (pF, nF, µF, mF)",
+      "Tegangan Kerja Maksimum (V_DC)",
+      "Jenis Dielektrik (Keramik, Elektrolitik, Film)",
+      "ESR (Equivalent Series Resistance)"
+    ],
+    "keyParameters_en": [
       "Capacitance (pF, nF, µF, mF)",
       "Max Rated Voltage (V_DC)",
       "Dielectric Type (Ceramic, Electrolytic, Film)",
       "ESR (Equivalent Series Resistance)"
     ],
-    "usageNotes": "Blocks steady-state DC while passing AC signals. Electrolytic capacitors are polarized (+ and −) and must never be reverse-biased. Ceramic capacitors (e.g., 100 nF) are standard for IC decoupling.",
+    "usageNotes_id": "Menahan arus DC tunak namun meloloskan sinyal AC. Kapasitor elektrolitik bersifat terpolarisasi (+ dan −) dan tidak boleh dipasang terbalik. Kapasitor keramik 100 nF umum dipakai untuk decoupling IC.",
+    "usageNotes_en": "Blocks steady-state DC while passing AC signals. Electrolytic capacitors are polarized (+ and −) and must never be reverse-biased. Ceramic capacitors (e.g., 100 nF) are standard for IC decoupling.",
     "relatedToolId": "calc_unit_converter"
   },
   {
     "id": "comp_inductor",
-    "name": "Inductor",
-    "category": "Passive",
+    "name_id": "Induktor",
+    "name_en": "Inductor",
+    "category_id": "Pasif",
+    "category_en": "Passive",
     "symbolText": "—(((—",
-    "description": "Coil of wire that stores energy in a magnetic field and opposes rapid changes in current.",
-    "keyParameters": [
+    "description_id": "Kumparan kawat yang menyimpan energi dalam medan magnet dan menahan perubahan arus yang cepat.",
+    "description_en": "Coil of wire that stores energy in a magnetic field and opposes rapid changes in current.",
+    "keyParameters_id": [
+      "Induktansi (µH, mH, H)",
+      "Arus Saturasi (I_sat)",
+      "Resistansi Lilitan DC (DCR)"
+    ],
+    "keyParameters_en": [
       "Inductance (µH, mH, H)",
       "Saturation Current (I_sat)",
       "DC Winding Resistance (DCR)"
     ],
-    "usageNotes": "Common in buck/boost switching regulators, LC filters, and EMI chokes. Switching off current abruptly creates high voltage spikes (flyback), requiring a flyback diode.",
+    "usageNotes_id": "Umum digunakan pada regulator switching buck/boost, filter LC, dan peredam EMI. Memutus arus induktor secara mendadak memicu lonjakan tegangan (flyback), sehingga butuh dioda flyback.",
+    "usageNotes_en": "Common in buck/boost switching regulators, LC filters, and EMI chokes. Switching off current abruptly creates high voltage spikes (flyback), requiring a flyback diode.",
     "relatedToolId": "calc_unit_converter"
   },
   {
     "id": "comp_diode",
-    "name": "Rectifier Diode",
-    "category": "Semiconductor",
+    "name_id": "Dioda Penyearah",
+    "name_en": "Rectifier Diode",
+    "category_id": "Semikonduktor",
+    "category_en": "Semiconductor",
     "symbolText": "—|>|—",
-    "description": "Allows electric current to flow primarily in one direction (Anode to Cathode) once forward threshold voltage is reached.",
-    "keyParameters": [
+    "description_id": "Mengalirkan arus listrik terutama satu arah (Anoda ke Katoda) setelah melampaui tegangan ambang maju.",
+    "description_en": "Allows electric current to flow primarily in one direction (Anode to Cathode) once forward threshold voltage is reached.",
+    "keyParameters_id": [
+      "Jatuh Tegangan Maju (Vf ≈ 0,7 V Silikon, 0,3 V Schottky)",
+      "Arus Maju Rata-rata Maksimum (If)",
+      "Tegangan Balik Puncak (PIV / VRRM)"
+    ],
+    "keyParameters_en": [
       "Forward Voltage Drop (Vf ≈ 0.7 V Si, 0.3 V Schottky)",
       "Max Average Forward Current (If)",
       "Peak Inverse Voltage (PIV / VRRM)"
     ],
-    "usageNotes": "Used in AC-to-DC bridge rectifiers, reverse-polarity protection, and flyback protection across inductive loads like relays and motors.",
+    "usageNotes_id": "Dipakai pada penyearah jembatan AC ke DC, proteksi polaritas terbalik, dan pengaman flyback pada beban induktif seperti relay dan motor.",
+    "usageNotes_en": "Used in AC-to-DC bridge rectifiers, reverse-polarity protection, and flyback protection across inductive loads like relays and motors.",
     "relatedToolId": "calc_ohms_law"
   },
   {
     "id": "comp_zener",
-    "name": "Zener Diode",
-    "category": "Semiconductor",
+    "name_id": "Dioda Zener",
+    "name_en": "Zener Diode",
+    "category_id": "Semikonduktor",
+    "category_en": "Semiconductor",
     "symbolText": "—|>z—",
-    "description": "Specialized diode engineered to conduct reliably in reverse breakdown at a precise Zener voltage (Vz).",
-    "keyParameters": [
+    "description_id": "Dioda khusus yang dirancang untuk menghantar secara andal pada kondisi reverse breakdown di tegangan Zener tertentu (Vz).",
+    "description_en": "Specialized diode engineered to conduct reliably in reverse breakdown at a precise Zener voltage (Vz).",
+    "keyParameters_id": [
+      "Tegangan Zener (Vz, mis. 3,3 V, 5,1 V, 12 V)",
+      "Rating Disipasi Daya (mis. 500 mW, 1 W)",
+      "Arus Uji (Izt)"
+    ],
+    "keyParameters_en": [
       "Zener Voltage (Vz, e.g. 3.3 V, 5.1 V, 12 V)",
       "Power Dissipation Rating (e.g. 500 mW, 1 W)",
       "Test Current (Izt)"
     ],
-    "usageNotes": "Always pair with a series current-limiting resistor when creating simple voltage references or clamping overvoltage transients.",
+    "usageNotes_id": "Selalu pasangkan dengan resistor pembatas arus seri saat membuat referensi tegangan sederhana atau pembatas lonjakan tegangan.",
+    "usageNotes_en": "Always pair with a series current-limiting resistor when creating simple voltage references or clamping overvoltage transients.",
     "relatedToolId": "calc_ohms_law"
   },
   {
     "id": "comp_led",
-    "name": "Light-Emitting Diode (LED)",
-    "category": "Optoelectronics",
+    "name_id": "LED (Light-Emitting Diode)",
+    "name_en": "Light-Emitting Diode (LED)",
+    "category_id": "Optoelektronika",
+    "category_en": "Optoelectronics",
     "symbolText": "—|>|— ↗↗",
-    "description": "Semiconductor light source that emits photons when forward-biased above its bandgap forward voltage.",
-    "keyParameters": [
+    "description_id": "Sumber cahaya semikonduktor yang memancarkan foton saat diberi bias maju di atas tegangan ambangnya.",
+    "description_en": "Semiconductor light source that emits photons when forward-biased above its bandgap forward voltage.",
+    "keyParameters_id": [
+      "Tegangan Maju (Vf: Merah ~1,8–2,1 V, Hijau/Biru/Putih ~3,0–3,3 V)",
+      "Arus Maju Umum (5–20 mA untuk LED indikator)",
+      "Polaritas (Kaki panjang = Anoda +, Sisi rata = Katoda −)"
+    ],
+    "keyParameters_en": [
       "Forward Voltage (Vf: Red ~1.8–2.1 V, Green/Blue/White ~3.0–3.3 V)",
       "Typical Forward Current (5–20 mA for indicator LEDs)",
       "Polarity (Longer leg = Anode +, Flat edge = Cathode −)"
     ],
-    "usageNotes": "Never connect an LED directly to a voltage source without current limiting—current increases exponentially above Vf and will burn out the junction.",
+    "usageNotes_id": "Jangan pernah menghubungkan LED langsung ke sumber tegangan tanpa pembatas arus—arus melonjak eksponensial di atas Vf dan akan merusak LED.",
+    "usageNotes_en": "Never connect an LED directly to a voltage source without current limiting—current increases exponentially above Vf and will burn out the junction.",
     "relatedToolId": "calc_led_resistor"
   },
   {
     "id": "comp_bjt",
-    "name": "BJT Transistor (NPN / PNP)",
-    "category": "Semiconductor",
+    "name_id": "Transistor BJT (NPN / PNP)",
+    "name_en": "BJT Transistor (NPN / PNP)",
+    "category_id": "Semikonduktor",
+    "category_en": "Semiconductor",
     "symbolText": "B ─┤ C/E",
-    "description": "Current-controlled three-terminal semiconductor device (Base, Collector, Emitter) used for switching and linear amplification.",
-    "keyParameters": [
+    "description_id": "Komponen semikonduktor tiga kaki (Basis, Kolektor, Emitor) yang dikendalikan arus untuk saklar dan penguatan sinyal.",
+    "description_en": "Current-controlled three-terminal semiconductor device (Base, Collector, Emitter) used for switching and linear amplification.",
+    "keyParameters_id": [
+      "Penguatan Arus DC (hFE / β)",
+      "Arus Kolektor Maksimum (Ic)",
+      "Tegangan Saturasi Basis-Emitor (Vbe ≈ 0,7 V)"
+    ],
+    "keyParameters_en": [
       "DC Current Gain (hFE / β)",
       "Max Collector Current (Ic)",
       "Base-Emitter Saturation Voltage (Vbe ≈ 0.7 V)"
     ],
-    "usageNotes": "Always include a Base resistor to limit Base-Emitter current from a microcontroller GPIO pin. For saturation switching, provide sufficient base current (Ib ≈ Ic / 10).",
+    "usageNotes_id": "Selalu pasang resistor Basis untuk membatasi arus dari pin GPIO mikrokontroler. Untuk saklar saturasi, berikan arus basis yang cukup (Ib ≈ Ic / 10).",
+    "usageNotes_en": "Always include a Base resistor to limit Base-Emitter current from a microcontroller GPIO pin. For saturation switching, provide sufficient base current (Ib ≈ Ic / 10).",
     "relatedToolId": "calc_ohms_law"
   },
   {
     "id": "comp_mosfet",
-    "name": "MOSFET (N-Channel / P-Channel)",
-    "category": "Semiconductor",
+    "name_id": "MOSFET (N-Channel / P-Channel)",
+    "name_en": "MOSFET (N-Channel / P-Channel)",
+    "category_id": "Semikonduktor",
+    "category_en": "Semiconductor",
     "symbolText": "G ─|| D/S",
-    "description": "Voltage-controlled power switch (Gate, Drain, Source) with very low on-resistance and negligible steady-state gate current.",
-    "keyParameters": [
+    "description_id": "Saklar daya yang dikendalikan tegangan (Gate, Drain, Source) dengan resistansi nyala sangat rendah dan arus Gate tunak nyaris nol.",
+    "description_en": "Voltage-controlled power switch (Gate, Drain, Source) with very low on-resistance and negligible steady-state gate current.",
+    "keyParameters_id": [
+      "Tegangan Ambang Gate (Vgs(th))",
+      "Resistansi Nyala (Rds(on) dalam mΩ)",
+      "Tegangan & Arus Drain-Source Maksimum (Vds, Id)"
+    ],
+    "keyParameters_en": [
       "Gate Threshold Voltage (Vgs(th))",
       "On-Resistance (Rds(on) in mΩ)",
       "Max Drain-Source Voltage (Vds) & Current (Id)"
     ],
-    "usageNotes": "Use logic-level MOSFETs when driving from 3.3 V or 5 V microcontrollers. Add a 10 kΩ pull-down resistor on the Gate so it stays off during MCU boot.",
+    "usageNotes_id": "Gunakan MOSFET logic-level saat dikendalikan mikrokontroler 3,3 V atau 5 V. Tambahkan resistor pull-down 10 kΩ pada Gate agar tetap mati saat MCU booting.",
+    "usageNotes_en": "Use logic-level MOSFETs when driving from 3.3 V or 5 V microcontrollers. Add a 10 kΩ pull-down resistor on the Gate so it stays off during MCU boot.",
     "relatedToolId": "calc_power"
   },
   {
     "id": "comp_regulator",
-    "name": "Linear Voltage Regulator (e.g. 7805 / AMS1117)",
-    "category": "Power IC",
+    "name_id": "Regulator Tegangan Linear (mis. 7805 / AMS1117)",
+    "name_en": "Linear Voltage Regulator (e.g. 7805 / AMS1117)",
+    "category_id": "IC Daya",
+    "category_en": "Power IC",
     "symbolText": "[IN | GND | OUT]",
-    "description": "Produces a stable fixed or adjustable DC output voltage by dissipating excess input voltage as heat.",
-    "keyParameters": [
+    "description_id": "Menghasilkan tegangan keluaran DC tetap atau teratur yang stabil dengan membuang selisih tegangan masukan sebagai panas.",
+    "description_en": "Produces a stable fixed or adjustable DC output voltage by dissipating excess input voltage as heat.",
+    "keyParameters_id": [
+      "Tegangan Keluaran (3,3 V, 5 V, 12 V)",
+      "Tegangan Dropout (Vdo)",
+      "Arus Keluaran Maksimum & Disipasi Termal"
+    ],
+    "keyParameters_en": [
       "Fixed/Adjustable Output Voltage (3.3 V, 5 V, 12 V)",
       "Dropout Voltage (Vdo)",
       "Max Output Current & Thermal Dissipation"
     ],
-    "usageNotes": "Power wasted as heat is P_heat = (Vin − Vout) × I_load. Place recommended input and output decoupling capacitors close to the pins to prevent oscillation.",
+    "usageNotes_id": "Daya panas yang terbuang adalah P_panas = (Vin − Vout) × I_beban. Pasang kapasitor decoupling dekat pin masukan dan keluaran untuk mencegah osilasi.",
+    "usageNotes_en": "Power wasted as heat is P_heat = (Vin − Vout) × I_load. Place recommended input and output decoupling capacitors close to the pins to prevent oscillation.",
     "relatedToolId": "calc_power"
   },
   {
     "id": "comp_fuse",
-    "name": "Fuse (Fast-Blow / Slow-Blow / PTC)",
-    "category": "Protection",
+    "name_id": "Sekering / Fuse (Fast-Blow / Slow-Blow / PTC)",
+    "name_en": "Fuse (Fast-Blow / Slow-Blow / PTC)",
+    "category_id": "Proteksi",
+    "category_en": "Protection",
     "symbolText": "—( ~ )—",
-    "description": "Overcurrent protection device that interrupts a circuit when sustained current exceeds its safe threshold.",
-    "keyParameters": [
+    "description_id": "Komponen pengaman arus lebih yang memutus rangkaian ketika arus berkelanjutan melewati batas aman.",
+    "description_en": "Overcurrent protection device that interrupts a circuit when sustained current exceeds its safe threshold.",
+    "keyParameters_id": [
+      "Arus Pengenal (A atau mA)",
+      "Tegangan Putus Maksimum (V)",
+      "Kecepatan Putus (Fast-acting vs Time-delay)"
+    ],
+    "keyParameters_en": [
       "Rated Current (A or mA)",
       "Max Breaking Voltage (V)",
       "Trip Speed (Fast-acting vs Time-delay)"
     ],
-    "usageNotes": "Select a fuse rating slightly above normal operating current (typically 125%–150%) and below the safe current limit of the wiring or PCB traces.",
+    "usageNotes_id": "Pilih rating fuse sedikit di atas arus operasi normal (umumnya 125%–150%) dan masih di bawah batas aman kabel atau jalur PCB.",
+    "usageNotes_en": "Select a fuse rating slightly above normal operating current (typically 125%–150%) and below the safe current limit of the wiring or PCB traces.",
     "relatedToolId": "calc_power"
   }
 ]

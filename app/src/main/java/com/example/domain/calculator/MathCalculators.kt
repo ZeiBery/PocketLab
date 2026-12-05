@@ -1,5 +1,8 @@
 package com.example.domain.calculator
 
+import com.example.core.localization.AppLocale
+import com.example.core.localization.tr
+import com.example.core.units.NumberFormatter
 import com.example.core.validation.DomainResult
 import com.example.core.validation.InputValidator
 import kotlin.math.PI
@@ -23,32 +26,41 @@ data class ScientificOutput(
 
 object ScientificCalculator {
 
-    fun evaluate(rawExpression: String, angleUnit: AngleUnit): DomainResult<ScientificOutput> {
+    fun evaluate(
+        rawExpression: String,
+        angleUnit: AngleUnit,
+        locale: AppLocale = AppLocale.EN
+    ): DomainResult<ScientificOutput> {
         val cleaned = rawExpression
             .replace("×", "*")
             .replace("÷", "/")
             .replace("−", "-")
             .replace("√", "sqrt")
             .replace("π", "pi")
+            .replace(",", ".")
             .trim()
         if (cleaned.isEmpty()) {
-            return DomainResult.Error("Enter a mathematical expression.")
+            return DomainResult.Error(tr(locale, "Masukkan ekspresi matematika.", "Enter a mathematical expression."))
         }
 
         return try {
-            val parser = ExpressionParser(cleaned, angleUnit)
+            val parser = ExpressionParser(cleaned, angleUnit, locale)
             val result = parser.parse()
             if (!result.isFinite()) {
-                DomainResult.Error("Result is undefined or non-finite.")
+                DomainResult.Error(tr(locale, "Hasil tidak terdefinisi atau tidak berhingga.", "Result is undefined or non-finite."))
             } else {
                 DomainResult.Success(ScientificOutput(rawExpression, result, angleUnit))
             }
         } catch (e: IllegalArgumentException) {
-            DomainResult.Error(e.message ?: "Invalid mathematical expression.")
+            DomainResult.Error(e.message ?: tr(locale, "Ekspresi matematika tidak valid.", "Invalid mathematical expression."))
         }
     }
 
-    private class ExpressionParser(private val input: String, private val angleUnit: AngleUnit) {
+    private class ExpressionParser(
+        private val input: String,
+        private val angleUnit: AngleUnit,
+        private val locale: AppLocale
+    ) {
         private var pos = -1
         private var ch = 0
 
@@ -70,7 +82,13 @@ object ScientificCalculator {
             val x = parseExpression()
             while (ch == ' '.code) nextChar()
             if (pos < input.length) {
-                throw IllegalArgumentException("Unexpected character '${ch.toChar()}' in expression.")
+                throw IllegalArgumentException(
+                    tr(
+                        locale,
+                        "Karakter tidak terduga '${ch.toChar()}' dalam ekspresi.",
+                        "Unexpected character '${ch.toChar()}' in expression."
+                    )
+                )
             }
             return x
         }
@@ -94,14 +112,14 @@ object ScientificCalculator {
                     eat('/'.code) -> {
                         val divisor = parsePower()
                         if (abs(divisor) < 1e-15) {
-                            throw IllegalArgumentException("Division by zero is not allowed.")
+                            throw IllegalArgumentException(tr(locale, "Pembagian dengan nol tidak diizinkan.", "Division by zero is not allowed."))
                         }
                         x /= divisor
                     }
                     eat('%'.code) -> {
                         val divisor = parsePower()
                         if (abs(divisor) < 1e-15) {
-                            throw IllegalArgumentException("Modulo by zero is not allowed.")
+                            throw IllegalArgumentException(tr(locale, "Modulo dengan nol tidak diizinkan.", "Modulo by zero is not allowed."))
                         }
                         x %= divisor
                     }
@@ -115,7 +133,7 @@ object ScientificCalculator {
             return if (eat('^'.code)) {
                 val exp = parsePower()
                 val res = base.pow(exp)
-                if (!res.isFinite()) throw IllegalArgumentException("Power operation produced a non-finite result.")
+                if (!res.isFinite()) throw IllegalArgumentException(tr(locale, "Operasi pangkat menghasilkan nilai tak terhingga.", "Power operation produced a non-finite result."))
                 res
             } else {
                 base
@@ -130,12 +148,12 @@ object ScientificCalculator {
             val x: Double
             if (eat('('.code)) {
                 x = parseExpression()
-                if (!eat(')'.code)) throw IllegalArgumentException("Missing closing parenthesis ')'.")
+                if (!eat(')'.code)) throw IllegalArgumentException(tr(locale, "Tanda kurung tutup ')' hilang.", "Missing closing parenthesis ')'."))
             } else if ((ch in '0'.code..'9'.code) || ch == '.'.code) {
                 while ((ch in '0'.code..'9'.code) || ch == '.'.code) nextChar()
                 val token = input.substring(startPos, pos)
                 x = token.toDoubleOrNull()
-                    ?: throw IllegalArgumentException("Invalid number '$token'.")
+                    ?: throw IllegalArgumentException(tr(locale, "Angka tidak valid '$token'.", "Invalid number '$token'."))
             } else if (ch in 'a'.code..'z'.code || ch in 'A'.code..'Z'.code) {
                 while (ch in 'a'.code..'z'.code || ch in 'A'.code..'Z'.code) nextChar()
                 val name = input.substring(startPos, pos).lowercase()
@@ -145,7 +163,7 @@ object ScientificCalculator {
                     else -> {
                         val arg = if (eat('('.code)) {
                             val inside = parseExpression()
-                            if (!eat(')'.code)) throw IllegalArgumentException("Missing ')' after $name.")
+                            if (!eat(')'.code)) throw IllegalArgumentException(tr(locale, "Kurung tutup ')' hilang setelah $name.", "Missing ')' after $name."))
                             inside
                         } else {
                             parseFactor()
@@ -154,7 +172,13 @@ object ScientificCalculator {
                     }
                 }
             } else {
-                throw IllegalArgumentException("Unexpected token near '${if (ch == -1) "end" else ch.toChar()}'.")
+                throw IllegalArgumentException(
+                    tr(
+                        locale,
+                        "Token tidak dikenal di dekat '${if (ch == -1) "akhir" else ch.toChar()}'.",
+                        "Unexpected token near '${if (ch == -1) "end" else ch.toChar()}'."
+                    )
+                )
             }
             return x
         }
@@ -163,7 +187,7 @@ object ScientificCalculator {
             val rad = if (angleUnit == AngleUnit.DEG) Math.toRadians(arg) else arg
             return when (name) {
                 "sqrt" -> {
-                    if (arg < 0.0) throw IllegalArgumentException("Square root of negative number is undefined in real domain.")
+                    if (arg < 0.0) throw IllegalArgumentException(tr(locale, "Akar kuadrat dari bilangan negatif tidak terdefinisi pada bilangan real.", "Square root of negative number is undefined in real domain."))
                     sqrt(arg)
                 }
                 "abs" -> abs(arg)
@@ -171,29 +195,31 @@ object ScientificCalculator {
                 "cos" -> cos(rad)
                 "tan" -> {
                     val c = cos(rad)
-                    if (abs(c) < 1e-12) throw IllegalArgumentException("Tangent is undefined at this angle.")
+                    if (abs(c) < 1e-12) throw IllegalArgumentException(tr(locale, "Tangen tidak terdefinisi pada sudut ini.", "Tangent is undefined at this angle."))
                     tan(rad)
                 }
                 "log" -> {
-                    if (arg <= 0.0) throw IllegalArgumentException("Logarithm base 10 requires a positive input.")
+                    if (arg <= 0.0) throw IllegalArgumentException(tr(locale, "Logaritma basis 10 memerlukan masukan positif.", "Logarithm base 10 requires a positive input."))
                     log10(arg)
                 }
                 "ln" -> {
-                    if (arg <= 0.0) throw IllegalArgumentException("Natural logarithm requires a positive input.")
+                    if (arg <= 0.0) throw IllegalArgumentException(tr(locale, "Logaritma natural memerlukan masukan positif.", "Natural logarithm requires a positive input."))
                     ln(arg)
                 }
-                else -> throw IllegalArgumentException("Unknown function '$name'.")
+                else -> throw IllegalArgumentException(tr(locale, "Fungsi tidak dikenal '$name'.", "Unknown function '$name'."))
             }
         }
     }
 }
 
 // 2. Number Base Converter
-enum class NumberBase(val label: String, val radix: Int, val prefix: String) {
-    BINARY("Binary (Base 2)", 2, "0b"),
-    OCTAL("Octal (Base 8)", 8, "0o"),
-    DECIMAL("Decimal (Base 10)", 10, ""),
-    HEX("Hexadecimal (Base 16)", 16, "0x")
+enum class NumberBase(val labelId: String, val labelEn: String, val radix: Int, val prefix: String) {
+    BINARY("Biner (Basis 2)", "Binary (Base 2)", 2, "0b"),
+    OCTAL("Oktal (Basis 8)", "Octal (Base 8)", 8, "0o"),
+    DECIMAL("Desimal (Basis 10)", "Decimal (Base 10)", 10, ""),
+    HEX("Heksadesimal (Basis 16)", "Hexadecimal (Base 16)", 16, "0x");
+
+    fun label(locale: AppLocale = AppLocale.EN): String = tr(locale, labelId, labelEn)
 }
 
 data class BaseConversionOutput(
@@ -205,19 +231,35 @@ data class BaseConversionOutput(
 )
 
 object BaseConverter {
-    fun convert(rawInput: String, sourceBase: NumberBase): DomainResult<BaseConversionOutput> {
+    fun convert(
+        rawInput: String,
+        sourceBase: NumberBase,
+        locale: AppLocale = AppLocale.EN
+    ): DomainResult<BaseConversionOutput> {
         val cleaned = rawInput.trim()
             .removePrefix("0b").removePrefix("0B")
             .removePrefix("0o").removePrefix("0O")
             .removePrefix("0x").removePrefix("0X")
             .replace(" ", "")
         if (cleaned.isEmpty()) {
-            return DomainResult.Error("Enter an integer in ${sourceBase.label}.")
+            return DomainResult.Error(
+                tr(
+                    locale,
+                    "Masukkan bilangan bulat dalam ${sourceBase.label(locale)}.",
+                    "Enter an integer in ${sourceBase.label(locale)}."
+                )
+            )
         }
         val parsed = cleaned.toLongOrNull(sourceBase.radix)
-            ?: return DomainResult.Error("'$rawInput' is not a valid ${sourceBase.label} integer (or exceeds 64-bit range).")
+            ?: return DomainResult.Error(
+                tr(
+                    locale,
+                    "'$rawInput' bukan bilangan bulat ${sourceBase.label(locale)} yang valid (atau melebihi 64-bit).",
+                    "'$rawInput' is not a valid ${sourceBase.label(locale)} integer (or exceeds 64-bit range)."
+                )
+            )
         if (parsed < 0) {
-            return DomainResult.Error("Enter a non-negative integer for base conversion.")
+            return DomainResult.Error(tr(locale, "Masukkan bilangan bulat non-negatif untuk konversi basis.", "Enter a non-negative integer for base conversion."))
         }
 
         val binRaw = parsed.toString(2)
@@ -236,10 +278,12 @@ object BaseConverter {
 }
 
 // 3. Percentage Calculator
-enum class PercentageMode(val label: String, val formulaHint: String) {
-    PERCENT_OF("X% of Y", "Result = (X / 100) × Y"),
-    IS_WHAT_PERCENT("X is what % of Y", "Result = (X / Y) × 100%"),
-    PERCENT_CHANGE("% Change from X to Y", "Result = ((Y − X) / X) × 100%")
+enum class PercentageMode(val labelId: String, val labelEn: String, val formulaHint: String) {
+    PERCENT_OF("X% dari Y", "X% of Y", "Result = (X / 100) × Y"),
+    IS_WHAT_PERCENT("X berapa % dari Y", "X is what % of Y", "Result = (X / Y) × 100%"),
+    PERCENT_CHANGE("% Perubahan X ke Y", "% Change from X to Y", "Result = ((Y − X) / |X|) × 100%");
+
+    fun label(locale: AppLocale = AppLocale.EN): String = tr(locale, labelId, labelEn)
 }
 
 data class PercentageOutput(
@@ -253,13 +297,14 @@ object PercentageCalculator {
     fun calculate(
         mode: PercentageMode,
         xRaw: String,
-        yRaw: String
+        yRaw: String,
+        locale: AppLocale = AppLocale.EN
     ): DomainResult<PercentageOutput> {
-        val x = when (val r = InputValidator.parseFiniteDouble(xRaw, "Value X")) {
+        val x = when (val r = InputValidator.parseFiniteDouble(xRaw, tr(locale, "Nilai X", "Value X"), locale)) {
             is DomainResult.Error -> return r
             is DomainResult.Success -> r.data
         }
-        val y = when (val r = InputValidator.parseFiniteDouble(yRaw, "Value Y")) {
+        val y = when (val r = InputValidator.parseFiniteDouble(yRaw, tr(locale, "Nilai Y", "Value Y"), locale)) {
             is DomainResult.Error -> return r
             is DomainResult.Success -> r.data
         }
@@ -267,18 +312,51 @@ object PercentageCalculator {
         return when (mode) {
             PercentageMode.PERCENT_OF -> {
                 val res = (x / 100.0) * y
-                DomainResult.Success(PercentageOutput(mode, res, false, "$x% of $y = $res"))
+                DomainResult.Success(
+                    PercentageOutput(
+                        mode,
+                        res,
+                        false,
+                        tr(
+                            locale,
+                            "${NumberFormatter.formatGeneral(x, locale)}% dari ${NumberFormatter.formatGeneral(y, locale)} = ${NumberFormatter.formatGeneral(res, locale)}",
+                            "${NumberFormatter.formatGeneral(x, locale)}% of ${NumberFormatter.formatGeneral(y, locale)} = ${NumberFormatter.formatGeneral(res, locale)}"
+                        )
+                    )
+                )
             }
             PercentageMode.IS_WHAT_PERCENT -> {
-                if (abs(y) < 1e-15) return DomainResult.Error("Value Y cannot be zero when computing percentage ratio.")
+                if (abs(y) < 1e-15) return DomainResult.Error(tr(locale, "Nilai Y tidak boleh nol saat menghitung rasio persentase.", "Value Y cannot be zero when computing percentage ratio."))
                 val res = (x / y) * 100.0
-                DomainResult.Success(PercentageOutput(mode, res, true, "$x is ${com.example.core.units.NumberFormatter.formatTwoDecimals(res)}% of $y"))
+                DomainResult.Success(
+                    PercentageOutput(
+                        mode,
+                        res,
+                        true,
+                        tr(
+                            locale,
+                            "${NumberFormatter.formatGeneral(x, locale)} adalah ${NumberFormatter.formatTwoDecimals(res, locale = locale)}% dari ${NumberFormatter.formatGeneral(y, locale)}",
+                            "${NumberFormatter.formatGeneral(x, locale)} is ${NumberFormatter.formatTwoDecimals(res, locale = locale)}% of ${NumberFormatter.formatGeneral(y, locale)}"
+                        )
+                    )
+                )
             }
             PercentageMode.PERCENT_CHANGE -> {
-                if (abs(x) < 1e-15) return DomainResult.Error("Initial value X cannot be zero when computing percentage change.")
+                if (abs(x) < 1e-15) return DomainResult.Error(tr(locale, "Nilai awal X tidak boleh nol saat menghitung persentase perubahan.", "Initial value X cannot be zero when computing percentage change."))
                 val res = ((y - x) / abs(x)) * 100.0
-                val direction = if (res >= 0) "increase" else "decrease"
-                DomainResult.Success(PercentageOutput(mode, res, true, "Change from $x to $y is ${com.example.core.units.NumberFormatter.formatTwoDecimals(res)}% ($direction)."))
+                val direction = if (res >= 0) tr(locale, "kenaikan", "increase") else tr(locale, "penurunan", "decrease")
+                DomainResult.Success(
+                    PercentageOutput(
+                        mode,
+                        res,
+                        true,
+                        tr(
+                            locale,
+                            "Perubahan dari ${NumberFormatter.formatGeneral(x, locale)} ke ${NumberFormatter.formatGeneral(y, locale)} adalah ${NumberFormatter.formatTwoDecimals(res, locale = locale)}% ($direction).",
+                            "Change from ${NumberFormatter.formatGeneral(x, locale)} to ${NumberFormatter.formatGeneral(y, locale)} is ${NumberFormatter.formatTwoDecimals(res, locale = locale)}% ($direction)."
+                        )
+                    )
+                )
             }
         }
     }

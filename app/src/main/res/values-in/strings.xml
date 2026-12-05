@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">PocketLab</string>
+    <string name="app_tagline">Laboratorium Teknik di Saku Anda</string>
+    <string name="app_core_value">Hitung. Pahami. Pelajari. Di Mana Saja.</string>
+    <string name="nav_dashboard">Beranda</string>
+    <string name="nav_tools">Alat</string>
+    <string name="nav_library">Pustaka</string>
+    <string name="nav_history">Riwayat</string>
+    <string name="action_settings">Pengaturan</string>
+    <string name="action_search">Cari</string>
+    <string name="action_save_to_history">Simpan ke Riwayat</string>
+    <string name="action_reset">Atur Ulang</string>
+    <string name="action_calculate">Hitung</string>
+    <string name="action_clear_all_history">Hapus Semua Riwayat</string>
+    <string name="action_full_backup">Cadangkan Lengkap (JSON)</string>
+    <string name="action_restore_backup">Pulihkan Cadangan</string>
+    <string name="action_navigate_back">Kembali</string>
+    <string name="action_add_favorite">Tambah ke favorit</string>
+    <string name="action_remove_favorite">Hapus dari favorit</string>
+    <string name="cd_hero_banner">Banner sirkuit teknik PocketLab</string>
+    <string name="cd_empty_state">Ilustrasi meja kerja teknik</string>
+</resources>

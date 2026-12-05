@@ -7,6 +7,10 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.BuildConfig
 import com.example.PocketLabApplication
+import com.example.core.localization.AppLanguage
+import com.example.core.localization.AppLocale
+import com.example.core.localization.LocaleResolver
+import com.example.core.localization.tr
 import com.example.data.local.CalculationHistoryEntity
 import com.example.data.local.FavoriteEntity
 import com.example.data.models.CalculationFieldItem
@@ -23,8 +27,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.util.Locale
 
 sealed class ReferenceUiState {
     data object Loading : ReferenceUiState()
@@ -61,6 +67,20 @@ class PocketLabViewModel(application: Application) : AndroidViewModel(applicatio
         ThemeMode.SYSTEM
     )
 
+    val appLanguage: StateFlow<AppLanguage> = prefs.appLanguage.stateIn(
+        viewModelScope,
+        SharingStarted.WhileSubscribed(5000),
+        AppLanguage.SYSTEM
+    )
+
+    val activeLocale: StateFlow<AppLocale> = appLanguage
+        .map { pref -> LocaleResolver.resolve(pref, Locale.getDefault()) }
+        .stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(5000),
+            LocaleResolver.resolve(AppLanguage.SYSTEM, Locale.getDefault())
+        )
+
     val showFormulasExpanded: StateFlow<Boolean> = prefs.showFormulasExpanded.stateIn(
         viewModelScope,
         SharingStarted.WhileSubscribed(5000),
@@ -93,13 +113,14 @@ class PocketLabViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     fun loadReferences() {
+        val locale = activeLocale.value
         viewModelScope.launch {
             _referenceState.value = ReferenceUiState.Loading
             referenceRepo.loadAll()
                 .onSuccess { _referenceState.value = ReferenceUiState.Success(it) }
                 .onFailure {
                     _referenceState.value = ReferenceUiState.Error(
-                        it.message ?: "Failed to load offline reference data."
+                        it.message ?: tr(locale, "Gagal memuat data referensi luring.", "Failed to load offline reference data.")
                     )
                 }
         }
@@ -107,6 +128,12 @@ class PocketLabViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun setThemeMode(mode: ThemeMode) {
         viewModelScope.launch { prefs.setThemeMode(mode) }
+    }
+
+    fun setAppLanguage(language: AppLanguage) {
+        viewModelScope.launch {
+            prefs.setAppLanguage(language)
+        }
     }
 
     fun setShowFormulasExpanded(expanded: Boolean) {
@@ -120,23 +147,26 @@ class PocketLabViewModel(application: Application) : AndroidViewModel(applicatio
         results: List<CalculationFieldItem>,
         notes: String? = null
     ) {
+        val locale = activeLocale.value
         viewModelScope.launch {
             historyRepo.saveCalculation(toolId, toolName, inputs, results, notes)
-            _snackbarMessage.value = "Saved to Calculation History"
+            _snackbarMessage.value = tr(locale, "Disimpan ke Riwayat Perhitungan", "Saved to Calculation History")
         }
     }
 
     fun deleteHistoryItem(id: Long) {
+        val locale = activeLocale.value
         viewModelScope.launch {
             historyRepo.deleteById(id)
-            _snackbarMessage.value = "History entry deleted"
+            _snackbarMessage.value = tr(locale, "Entri riwayat dihapus", "History entry deleted")
         }
     }
 
     fun clearAllHistory() {
+        val locale = activeLocale.value
         viewModelScope.launch {
             historyRepo.clearAll()
-            _snackbarMessage.value = "All calculation history cleared"
+            _snackbarMessage.value = tr(locale, "Semua riwayat perhitungan dihapus", "All calculation history cleared")
         }
     }
 
@@ -151,32 +181,38 @@ class PocketLabViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     fun exportBackup(contentResolver: ContentResolver, uri: Uri) {
+        val locale = activeLocale.value
         viewModelScope.launch {
             _backupState.value = BackupUiState.Processing
-            backupRepo.exportToUri(contentResolver, uri, BuildConfig.VERSION_NAME)
+            backupRepo.exportToUri(contentResolver, uri, BuildConfig.VERSION_NAME, locale)
                 .onSuccess {
                     _backupState.value = BackupUiState.Success(
-                        "Backup exported successfully (JSON UTF-8, schemaVersion = 1). Store this file securely."
+                        tr(
+                            locale,
+                            "Cadangan berhasil diekspor (JSON UTF-8, schemaVersion = 1). Simpan berkas ini di lokasi aman.",
+                            "Backup exported successfully (JSON UTF-8, schemaVersion = 1). Store this file securely."
+                        )
                     )
                 }
                 .onFailure {
                     _backupState.value = BackupUiState.Error(
-                        it.message ?: "Failed to export backup file."
+                        it.message ?: tr(locale, "Gagal mengekspor berkas cadangan.", "Failed to export backup file.")
                     )
                 }
         }
     }
 
     fun prepareRestore(contentResolver: ContentResolver, uri: Uri) {
+        val locale = activeLocale.value
         viewModelScope.launch {
             _backupState.value = BackupUiState.Processing
-            backupRepo.readAndValidateFromUri(contentResolver, uri)
+            backupRepo.readAndValidateFromUri(contentResolver, uri, locale)
                 .onSuccess { preview ->
                     _backupState.value = BackupUiState.ConfirmRestore(preview)
                 }
                 .onFailure {
                     _backupState.value = BackupUiState.Error(
-                        it.message ?: "Backup validation failed."
+                        it.message ?: tr(locale, "Validasi cadangan gagal.", "Backup validation failed.")
                     )
                 }
         }
@@ -185,17 +221,26 @@ class PocketLabViewModel(application: Application) : AndroidViewModel(applicatio
     fun confirmRestore() {
         val current = _backupState.value
         if (current !is BackupUiState.ConfirmRestore) return
+        val locale = activeLocale.value
         viewModelScope.launch {
             _backupState.value = BackupUiState.Processing
             backupRepo.restoreAtomically(current.preview)
                 .onSuccess {
                     _backupState.value = BackupUiState.Success(
-                        "Restore complete: ${current.preview.historyCount} history entries and ${current.preview.favoritesCount} favorites restored."
+                        tr(
+                            locale,
+                            "Pemulihan selesai: ${current.preview.historyCount} entri riwayat dan ${current.preview.favoritesCount} favorit dipulihkan.",
+                            "Restore complete: ${current.preview.historyCount} history entries and ${current.preview.favoritesCount} favorites restored."
+                        )
                     )
                 }
                 .onFailure {
                     _backupState.value = BackupUiState.Error(
-                        "Restore failed and local data was preserved: ${it.message}"
+                        tr(
+                            locale,
+                            "Pemulihan gagal dan data lokal tetap aman: ${it.message}",
+                            "Restore failed and local data was preserved: ${it.message}"
+                        )
                     )
                 }
         }
@@ -207,25 +252,26 @@ class PocketLabViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun resolveFavorites(
         favoriteList: List<FavoriteEntity>,
-        content: ReferenceContent?
+        content: ReferenceContent?,
+        locale: AppLocale
     ): List<ResolvedFavorite> {
         return favoriteList.mapNotNull { fav ->
             when (fav.itemType) {
                 FavoriteItemTypes.TOOL -> {
                     val tool: ToolDescriptor = ToolCatalog.findById(fav.itemId) ?: return@mapNotNull null
-                    ResolvedFavorite(fav, tool.title, tool.category.title, "Tool")
+                    ResolvedFavorite(fav, tool.title(locale), tool.category.title(locale), tr(locale, "Alat", "Tool"))
                 }
                 FavoriteItemTypes.FORMULA -> {
                     val formula: FormulaItem = content?.formulas?.find { it.id == fav.itemId } ?: return@mapNotNull null
-                    ResolvedFavorite(fav, formula.title, formula.expression, "Formula")
+                    ResolvedFavorite(fav, formula.title(locale), formula.expression, tr(locale, "Rumus", "Formula"))
                 }
                 FavoriteItemTypes.COMPONENT -> {
                     val comp: ComponentItem = content?.components?.find { it.id == fav.itemId } ?: return@mapNotNull null
-                    ResolvedFavorite(fav, comp.name, comp.category, "Component")
+                    ResolvedFavorite(fav, comp.name(locale), comp.category(locale), tr(locale, "Komponen", "Component"))
                 }
                 FavoriteItemTypes.MODULE -> {
                     val mod: LearningModuleItem = content?.learningModules?.find { it.id == fav.itemId } ?: return@mapNotNull null
-                    ResolvedFavorite(fav, mod.title, mod.domain, "Module")
+                    ResolvedFavorite(fav, mod.title(locale), mod.domain(locale), tr(locale, "Modul", "Module"))
                 }
                 else -> null
             }

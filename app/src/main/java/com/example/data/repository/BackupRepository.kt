@@ -2,6 +2,8 @@ package com.example.data.repository
 
 import android.content.ContentResolver
 import android.net.Uri
+import com.example.core.localization.AppLocale
+import com.example.core.localization.tr
 import com.example.data.local.CalculationHistoryEntity
 import com.example.data.local.FavoriteEntity
 import com.example.data.local.PocketLabDatabase
@@ -37,7 +39,10 @@ class BackupRepository(
         Types.newParameterizedType(List::class.java, CalculationFieldItem::class.java)
     )
 
-    suspend fun buildBackupJson(appVersion: String): Result<String> = withContext(Dispatchers.IO) {
+    suspend fun buildBackupJson(
+        appVersion: String,
+        locale: AppLocale = AppLocale.EN
+    ): Result<String> = withContext(Dispatchers.IO) {
         runCatching {
             val historyEntities = database.historyDao().getAllOnce()
             val favoriteEntities = database.favoriteDao().getAllOnce()
@@ -70,7 +75,13 @@ class BackupRepository(
             val json = payloadAdapter.toJson(payload)
             val byteSize = json.toByteArray(StandardCharsets.UTF_8).size
             if (byteSize > MAX_BACKUP_BYTES) {
-                throw IllegalStateException("Backup file exceeds the 5 MB maximum limit.")
+                throw IllegalStateException(
+                    tr(
+                        locale,
+                        "Ukuran berkas backup melebihi batas maksimum 5 MB.",
+                        "Backup file exceeds the 5 MB maximum limit."
+                    )
+                )
             }
             json
         }
@@ -79,11 +90,18 @@ class BackupRepository(
     suspend fun exportToUri(
         contentResolver: ContentResolver,
         uri: Uri,
-        appVersion: String
+        appVersion: String,
+        locale: AppLocale = AppLocale.EN
     ): Result<String> = withContext(Dispatchers.IO) {
-        buildBackupJson(appVersion).mapCatching { json ->
+        buildBackupJson(appVersion, locale).mapCatching { json ->
             val outputStream = contentResolver.openOutputStream(uri)
-                ?: throw IllegalStateException("Unable to open destination file for writing.")
+                ?: throw IllegalStateException(
+                    tr(
+                        locale,
+                        "Tidak dapat membuka berkas tujuan untuk menyimpan backup.",
+                        "Unable to open destination file for writing."
+                    )
+                )
             outputStream.use { stream ->
                 stream.write(json.toByteArray(StandardCharsets.UTF_8))
                 stream.flush()
@@ -94,7 +112,8 @@ class BackupRepository(
 
     suspend fun readAndValidateFromUri(
         contentResolver: ContentResolver,
-        uri: Uri
+        uri: Uri,
+        locale: AppLocale = AppLocale.EN
     ): Result<BackupPreview> = withContext(Dispatchers.IO) {
         runCatching {
             val bytes = contentResolver.openInputStream(uri)?.use { input ->
@@ -107,49 +126,96 @@ class BackupRepository(
                     total += read
                     if (total > MAX_BACKUP_BYTES) {
                         throw IllegalArgumentException(
-                            "Backup file exceeds the 5 MB limit and cannot be restored."
+                            tr(
+                                locale,
+                                "Ukuran berkas backup melebihi batas 5 MB dan tidak dapat dipulihkan.",
+                                "Backup file exceeds the 5 MB limit and cannot be restored."
+                            )
                         )
                     }
                     buffer.write(chunk, 0, read)
                 }
                 buffer.toByteArray()
-            } ?: throw IllegalStateException("Unable to read the selected backup file.")
+            } ?: throw IllegalStateException(
+                tr(
+                    locale,
+                    "Tidak dapat membaca berkas backup yang dipilih.",
+                    "Unable to read the selected backup file."
+                )
+            )
 
-            parseAndValidateBackupBytes(bytes).getOrThrow()
+            parseAndValidateBackupBytes(bytes, locale).getOrThrow()
         }
     }
 
-    fun parseAndValidateBackupBytes(bytes: ByteArray): Result<BackupPreview> {
+    fun parseAndValidateBackupBytes(
+        bytes: ByteArray,
+        locale: AppLocale = AppLocale.EN
+    ): Result<BackupPreview> {
         return runCatching {
             if (bytes.size > MAX_BACKUP_BYTES) {
                 throw IllegalArgumentException(
-                    "Backup file exceeds the 5 MB limit (${bytes.size} bytes)."
+                    tr(
+                        locale,
+                        "Berkas backup melebihi batas 5 MB (${bytes.size} byte).",
+                        "Backup file exceeds the 5 MB limit (${bytes.size} bytes)."
+                    )
                 )
             }
             if (bytes.isEmpty()) {
-                throw IllegalArgumentException("Backup file is empty.")
+                throw IllegalArgumentException(
+                    tr(locale, "Berkas backup kosong.", "Backup file is empty.")
+                )
             }
 
             val jsonText = bytes.toString(StandardCharsets.UTF_8)
             val payload = runCatching { payloadAdapter.fromJson(jsonText) }
-                .getOrElse { throw IllegalArgumentException("Invalid JSON format: ${it.message}") }
-                ?: throw IllegalArgumentException("Backup JSON could not be parsed.")
+                .getOrElse {
+                    throw IllegalArgumentException(
+                        tr(
+                            locale,
+                            "Format JSON tidak valid: ${it.message}",
+                            "Invalid JSON format: ${it.message}"
+                        )
+                    )
+                }
+                ?: throw IllegalArgumentException(
+                    tr(
+                        locale,
+                        "Data JSON backup tidak dapat dibaca.",
+                        "Backup JSON could not be parsed."
+                    )
+                )
 
             if (payload.schemaVersion != SUPPORTED_SCHEMA_VERSION) {
                 throw IllegalArgumentException(
-                    "Unsupported backup schemaVersion (${payload.schemaVersion}). Expected $SUPPORTED_SCHEMA_VERSION."
+                    tr(
+                        locale,
+                        "Versi skema backup (${payload.schemaVersion}) tidak didukung. Diharapkan versi $SUPPORTED_SCHEMA_VERSION.",
+                        "Unsupported backup schemaVersion (${payload.schemaVersion}). Expected $SUPPORTED_SCHEMA_VERSION."
+                    )
                 )
             }
 
             payload.history.forEachIndexed { index, item ->
                 if (item.toolId.isBlank() || item.toolName.isBlank()) {
-                    throw IllegalArgumentException("History entry #${index + 1} is missing toolId or toolName.")
+                    throw IllegalArgumentException(
+                        tr(
+                            locale,
+                            "Entri riwayat #${index + 1} tidak memiliki toolId atau toolName.",
+                            "History entry #${index + 1} is missing toolId or toolName."
+                        )
+                    )
                 }
                 val parsedInputs = runCatching { fieldListAdapter.fromJson(item.inputData) }.getOrNull()
                 val parsedResults = runCatching { fieldListAdapter.fromJson(item.resultData) }.getOrNull()
                 if (parsedInputs == null || parsedResults == null) {
                     throw IllegalArgumentException(
-                        "History entry #${index + 1} has malformed inputData or resultData JSON."
+                        tr(
+                            locale,
+                            "Entri riwayat #${index + 1} memiliki format JSON inputData atau resultData yang rusak.",
+                            "History entry #${index + 1} has malformed inputData or resultData JSON."
+                        )
                     )
                 }
             }
@@ -157,7 +223,11 @@ class BackupRepository(
             payload.favorites.forEachIndexed { index, fav ->
                 if (fav.itemType !in FavoriteItemTypes.ALL || fav.itemId.isBlank()) {
                     throw IllegalArgumentException(
-                        "Favorite entry #${index + 1} has invalid itemType or empty itemId."
+                        tr(
+                            locale,
+                            "Entri favorit #${index + 1} memiliki itemType tidak valid atau itemId kosong.",
+                            "Favorite entry #${index + 1} has invalid itemType or empty itemId."
+                        )
                     )
                 }
             }
