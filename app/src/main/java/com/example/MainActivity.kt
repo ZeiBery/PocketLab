@@ -1,8 +1,14 @@
 package com.example
 
+import android.content.Context
+import android.content.ContextWrapper
+import android.content.res.AssetManager
 import android.content.res.Configuration
+import android.content.res.Resources
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.LocalActivityResultRegistryOwner
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
@@ -15,6 +21,14 @@ import com.example.core.localization.LocalAppLocale
 import com.example.ui.PocketLabApp
 import com.example.ui.PocketLabViewModel
 import com.example.ui.theme.PocketLabTheme
+
+private class LocalizedActivityContextWrapper(
+    base: Context,
+    private val localizedResources: Resources
+) : ContextWrapper(base) {
+    override fun getResources(): Resources = localizedResources
+    override fun getAssets(): AssetManager = localizedResources.assets
+}
 
 class MainActivity : ComponentActivity() {
     private val viewModel: PocketLabViewModel by viewModels()
@@ -29,11 +43,14 @@ class MainActivity : ComponentActivity() {
             val localizedContext = remember(baseContext, activeLocale) {
                 val config = Configuration(baseContext.resources.configuration)
                 config.setLocale(activeLocale.toJavaLocale())
-                baseContext.createConfigurationContext(config)
+                val configContext = baseContext.createConfigurationContext(config)
+                LocalizedActivityContextWrapper(baseContext, configContext.resources)
             }
             CompositionLocalProvider(
                 LocalAppLocale provides activeLocale,
-                LocalContext provides localizedContext
+                LocalContext provides localizedContext,
+                LocalActivityResultRegistryOwner provides this@MainActivity,
+                LocalOnBackPressedDispatcherOwner provides this@MainActivity
             ) {
                 PocketLabTheme(themeMode = themeMode) {
                     PocketLabApp(viewModel = viewModel)
