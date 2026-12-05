@@ -1,0 +1,6 @@
+{
+  "name": "PocketLab",
+  "description": "Your Pocket Engineering Laboratory — offline-first engineering calculators, unit converters, and reference library.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

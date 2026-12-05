@@ -1,0 +1,187 @@
+[
+  {
+    "id": "form_ohms_law",
+    "title": "Ohm's Law",
+    "domain": "Electronics",
+    "expression": "V = I × R",
+    "variables": [
+      { "symbol": "V", "name": "Voltage (Potential Difference)", "unit": "V (Volts)" },
+      { "symbol": "I", "name": "Electric Current", "unit": "A (Amperes)" },
+      { "symbol": "R", "name": "Electrical Resistance", "unit": "Ω (Ohms)" }
+    ],
+    "explanation": "States that current through an ideal linear resistor is directly proportional to the voltage across it and inversely proportional to its resistance.",
+    "relatedToolId": "calc_ohms_law"
+  },
+  {
+    "id": "form_dc_power",
+    "title": "DC Electrical Power",
+    "domain": "Electronics",
+    "expression": "P = V × I = I² × R = V² / R",
+    "variables": [
+      { "symbol": "P", "name": "Electrical Power", "unit": "W (Watts)" },
+      { "symbol": "V", "name": "Voltage", "unit": "V (Volts)" },
+      { "symbol": "I", "name": "Current", "unit": "A (Amperes)" },
+      { "symbol": "R", "name": "Resistance", "unit": "Ω (Ohms)" }
+    ],
+    "explanation": "Rate at which electrical energy is transferred or dissipated as heat in a DC resistive load.",
+    "relatedToolId": "calc_power"
+  },
+  {
+    "id": "form_voltage_divider",
+    "title": "Resistive Voltage Divider",
+    "domain": "Electronics",
+    "expression": "Vout = Vin × (R2 / (R1 + R2))",
+    "variables": [
+      { "symbol": "Vout", "name": "Output Voltage", "unit": "V (Volts)" },
+      { "symbol": "Vin", "name": "Input Voltage", "unit": "V (Volts)" },
+      { "symbol": "R1", "name": "Top Series Resistor", "unit": "Ω (Ohms)" },
+      { "symbol": "R2", "name": "Bottom Ground Resistor", "unit": "Ω (Ohms)" }
+    ],
+    "explanation": "Produces an output voltage that is a fraction of its input voltage. Assumes negligible load current drawn from Vout.",
+    "relatedToolId": "calc_voltage_divider"
+  },
+  {
+    "id": "form_resistors_series",
+    "title": "Resistors in Series",
+    "domain": "Electronics",
+    "expression": "R_total = R1 + R2 + ... + Rn",
+    "variables": [
+      { "symbol": "R_total", "name": "Total Equivalent Resistance", "unit": "Ω (Ohms)" },
+      { "symbol": "R1..Rn", "name": "Individual Resistor Values", "unit": "Ω (Ohms)" }
+    ],
+    "explanation": "In a series chain, the same current flows through every resistor, so their resistances add linearly.",
+    "relatedToolId": "calc_resistor_network"
+  },
+  {
+    "id": "form_resistors_parallel",
+    "title": "Resistors in Parallel",
+    "domain": "Electronics",
+    "expression": "1 / R_total = 1/R1 + 1/R2 + ... + 1/Rn",
+    "variables": [
+      { "symbol": "R_total", "name": "Total Equivalent Resistance", "unit": "Ω (Ohms)" },
+      { "symbol": "R1..Rn", "name": "Branch Resistances", "unit": "Ω (Ohms)" }
+    ],
+    "explanation": "Parallel branches share the same voltage. Total resistance is always smaller than the smallest individual branch resistor.",
+    "relatedToolId": "calc_resistor_network"
+  },
+  {
+    "id": "form_led_resistor",
+    "title": "LED Current-Limiting Resistor",
+    "domain": "Electronics",
+    "expression": "R = (Vs − Vf) / If",
+    "variables": [
+      { "symbol": "R", "name": "Limiting Resistance", "unit": "Ω (Ohms)" },
+      { "symbol": "Vs", "name": "Supply Voltage", "unit": "V (Volts)" },
+      { "symbol": "Vf", "name": "LED Forward Voltage", "unit": "V (Volts)" },
+      { "symbol": "If", "name": "Target Forward Current", "unit": "A (Amperes)" }
+    ],
+    "explanation": "Protects an LED from excessive current by dropping the remaining supply voltage (Vs − Vf) across a series resistor.",
+    "relatedToolId": "calc_led_resistor"
+  },
+  {
+    "id": "form_capacitor_reactance",
+    "title": "Capacitive Reactance",
+    "domain": "Electronics",
+    "expression": "Xc = 1 / (2π × f × C)",
+    "variables": [
+      { "symbol": "Xc", "name": "Capacitive Reactance", "unit": "Ω (Ohms)" },
+      { "symbol": "f", "name": "Signal Frequency", "unit": "Hz (Hertz)" },
+      { "symbol": "C", "name": "Capacitance", "unit": "F (Farads)" }
+    ],
+    "explanation": "Opposition of a capacitor to alternating current. Reactance decreases as frequency or capacitance increases.",
+    "relatedToolId": "calc_unit_converter"
+  },
+  {
+    "id": "form_rc_time_constant",
+    "title": "RC Time Constant",
+    "domain": "Electronics",
+    "expression": "τ = R × C",
+    "variables": [
+      { "symbol": "τ", "name": "Time Constant", "unit": "s (Seconds)" },
+      { "symbol": "R", "name": "Resistance", "unit": "Ω (Ohms)" },
+      { "symbol": "C", "name": "Capacitance", "unit": "F (Farads)" }
+    ],
+    "explanation": "Time required for a capacitor in an RC circuit to charge to ~63.2% of the supply voltage (or discharge to ~36.8%).",
+    "relatedToolId": null
+  },
+  {
+    "id": "form_electrical_energy",
+    "title": "Electrical Energy",
+    "domain": "Electrical",
+    "expression": "E = P × t",
+    "variables": [
+      { "symbol": "E", "name": "Electrical Energy", "unit": "Wh / kWh / J" },
+      { "symbol": "P", "name": "Power", "unit": "W or kW" },
+      { "symbol": "t", "name": "Duration", "unit": "h or s" }
+    ],
+    "explanation": "1 kWh equals 1,000 watts sustained for 1 hour, which is equivalent to 3,600,000 Joules (3.6 MJ).",
+    "relatedToolId": "calc_energy"
+  },
+  {
+    "id": "form_battery_runtime",
+    "title": "Battery Runtime Estimate",
+    "domain": "Electrical",
+    "expression": "t = (C / I_load) × η",
+    "variables": [
+      { "symbol": "t", "name": "Estimated Runtime", "unit": "h (Hours)" },
+      { "symbol": "C", "name": "Battery Capacity", "unit": "mAh or Ah" },
+      { "symbol": "I_load", "name": "Average Load Current", "unit": "mA or A" },
+      { "symbol": "η", "name": "Usable Efficiency Factor", "unit": "0.0 – 1.0" }
+    ],
+    "explanation": "Applies a realistic derating factor (typically 80–90%) to account for converter losses, voltage sag, and cutoff limits.",
+    "relatedToolId": "calc_battery_runtime"
+  },
+  {
+    "id": "form_dc_voltage_drop",
+    "title": "DC 2-Wire Voltage Drop",
+    "domain": "Electrical",
+    "expression": "V_drop = I × (2 × L × ρ / A)",
+    "variables": [
+      { "symbol": "V_drop", "name": "Voltage Drop", "unit": "V (Volts)" },
+      { "symbol": "I", "name": "Load Current", "unit": "A (Amperes)" },
+      { "symbol": "L", "name": "One-way Cable Length", "unit": "m (Meters)" },
+      { "symbol": "ρ", "name": "Conductor Resistivity", "unit": "Ω·mm²/m" },
+      { "symbol": "A", "name": "Cross-sectional Area", "unit": "mm²" }
+    ],
+    "explanation": "Calculates voltage lost across both supply and return conductors in a DC cable run.",
+    "relatedToolId": "calc_voltage_drop"
+  },
+  {
+    "id": "form_ipv4_hosts",
+    "title": "IPv4 Usable Hosts",
+    "domain": "Networking",
+    "expression": "Hosts = 2^(32 − prefix) − 2",
+    "variables": [
+      { "symbol": "prefix", "name": "CIDR Subnet Prefix", "unit": "bits (0–32)" },
+      { "symbol": "Hosts", "name": "Usable Host Addresses", "unit": "addresses" }
+    ],
+    "explanation": "Subtracts the network address and broadcast address for prefixes /0 through /30. Exceptions: /31 provides 2 host links (RFC 3021) and /32 represents 1 host.",
+    "relatedToolId": "calc_ipv4_subnet"
+  },
+  {
+    "id": "form_celsius_fahrenheit",
+    "title": "Temperature Offset Conversion",
+    "domain": "Physics & Units",
+    "expression": "°F = (°C × 9/5) + 32  |  K = °C + 273.15",
+    "variables": [
+      { "symbol": "°C", "name": "Degrees Celsius", "unit": "°C" },
+      { "symbol": "°F", "name": "Degrees Fahrenheit", "unit": "°F" },
+      { "symbol": "K", "name": "Kelvin", "unit": "K" }
+    ],
+    "explanation": "Unlike length or mass, temperature scales have different zero offsets in addition to scale factors.",
+    "relatedToolId": "calc_unit_converter"
+  },
+  {
+    "id": "form_percent_change",
+    "title": "Percentage Change",
+    "domain": "Mathematics",
+    "expression": "%Δ = ((New − Old) / |Old|) × 100%",
+    "variables": [
+      { "symbol": "Old", "name": "Baseline Value", "unit": "unitless" },
+      { "symbol": "New", "name": "Updated Value", "unit": "unitless" },
+      { "symbol": "%Δ", "name": "Relative Change", "unit": "%" }
+    ],
+    "explanation": "Measures relative increase or decrease compared to an initial reference quantity.",
+    "relatedToolId": "calc_percentage"
+  }
+]

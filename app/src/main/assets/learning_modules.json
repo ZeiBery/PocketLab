@@ -1,0 +1,134 @@
+[
+  {
+    "id": "mod_dc_basics",
+    "title": "DC Circuit Fundamentals",
+    "domain": "Electronics",
+    "summary": "Understand Voltage, Current, Resistance, and Power using intuitive physical analogies.",
+    "sections": [
+      {
+        "heading": "1. Voltage, Current, and Resistance",
+        "body": "Voltage (V) is electrical pressure pushing charge between two points. Current (I) is the rate of charge flow measured in Amperes (1 A = 1 Coulomb/sec). Resistance (R) opposes that flow and converts electrical energy into heat."
+      },
+      {
+        "heading": "2. How Ohm's Law Connects Them",
+        "body": "For any ideal resistor, V = I × R. Doubling the voltage across a fixed resistor doubles the current. Doubling the resistance for the same voltage cuts the current in half."
+      },
+      {
+        "heading": "3. Don't Forget Power Dissipation",
+        "body": "Power P = V × I = I² × R tells you how much heat a component must shed. A 1/4 W (0.25 W) resistor dissipating 0.4 W will overheat quickly—always check wattage margins."
+      }
+    ],
+    "relatedToolIds": ["calc_ohms_law", "calc_power"],
+    "relatedFormulaIds": ["form_ohms_law", "form_dc_power"]
+  },
+  {
+    "id": "mod_resistor_networks",
+    "title": "Series, Parallel & Voltage Dividers",
+    "domain": "Electronics",
+    "summary": "Learn how combining resistors changes total resistance and creates reference voltages.",
+    "sections": [
+      {
+        "heading": "1. Series Chains Add Up",
+        "body": "Resistors connected end-to-end share the exact same current. Total resistance is simply R1 + R2 + ... + Rn, which is always larger than the largest single resistor."
+      },
+      {
+        "heading": "2. Parallel Branches Share Voltage",
+        "body": "Connecting resistors across the same two nodes opens extra paths for current. Conductances add (1/R_total = 1/R1 + 1/R2), so R_total is always smaller than the smallest branch."
+      },
+      {
+        "heading": "3. Practical Voltage Dividers",
+        "body": "Two series resistors form a voltage divider: Vout = Vin × R2/(R1+R2). Use dividers for ADC sensing or reference levels, not for powering heavy loads—any load current pulls Vout downward."
+      }
+    ],
+    "relatedToolIds": ["calc_resistor_network", "calc_voltage_divider"],
+    "relatedFormulaIds": ["form_resistors_series", "form_resistors_parallel", "form_voltage_divider"]
+  },
+  {
+    "id": "mod_reading_resistors",
+    "title": "Reading Color Codes & SMD Markings",
+    "domain": "Electronics",
+    "summary": "Decode 4-band axial stripes, 5-band precision stripes, and SMD 3/4-digit & R-codes.",
+    "sections": [
+      {
+        "heading": "1. Axial 4-Band vs 5-Band Resistors",
+        "body": "On a 4-band resistor, bands 1–2 give digits, band 3 is the power-of-10 multiplier, and band 4 (usually Gold ±5% or Silver ±10%) is tolerance. On 5-band precision resistors (±1% Brown), bands 1–3 give three significant digits."
+      },
+      {
+        "heading": "2. SMD 3-Digit and 4-Digit Codes",
+        "body": "In 3-digit SMD markings (e.g., 472), the first two digits (47) are multiplied by 10^2 = 4,700 Ω (4.7 kΩ). 4-digit codes (e.g., 1002 = 100 × 10^2 = 10 kΩ) indicate tighter ±1% tolerance."
+      },
+      {
+        "heading": "3. R-Notation for Low Ohms",
+        "body": "Values below 10 Ω replace the decimal point with 'R': 4R7 means 4.7 Ω, 0R22 means 0.22 Ω, and R47 means 0.47 Ω."
+      }
+    ],
+    "relatedToolIds": ["calc_resistor_color", "calc_smd_resistor"],
+    "relatedFormulaIds": []
+  },
+  {
+    "id": "mod_power_wiring",
+    "title": "Energy, Battery Runtime & Cable Drop",
+    "domain": "Electrical",
+    "summary": "Size batteries and DC wiring safely by accounting for real-world losses and wire resistance.",
+    "sections": [
+      {
+        "heading": "1. Watts vs Watt-Hours",
+        "body": "Power (W) is instantaneous rate; Energy (Wh or kWh) is power accumulated over time. A 50 W router running 24 hours consumes 50 × 24 = 1,200 Wh = 1.2 kWh."
+      },
+      {
+        "heading": "2. Why Ideal Battery Math Overestimates",
+        "body": "Dividing mAh by load mA gives an ideal ceiling. Real packs lose energy in boost/buck regulators, internal resistance, and low-voltage cutoff, so applying an 80–85% efficiency factor gives safer estimates."
+      },
+      {
+        "heading": "3. Accounting for Both Wires in DC Drop",
+        "body": "Current travels out through the positive conductor and returns through ground, so total wire length is 2 × one-way distance. Keep drop under 3% for sensitive electronics."
+      }
+    ],
+    "relatedToolIds": ["calc_energy", "calc_battery_runtime", "calc_voltage_drop"],
+    "relatedFormulaIds": ["form_electrical_energy", "form_battery_runtime", "form_dc_voltage_drop"]
+  },
+  {
+    "id": "mod_ipv4_subnetting",
+    "title": "IPv4 Addressing & Subnetting",
+    "domain": "Networking",
+    "summary": "Master CIDR notation, subnet masks, network/broadcast boundaries, and /31 /32 edge cases.",
+    "sections": [
+      {
+        "heading": "1. Network Bits vs Host Bits",
+        "body": "An IPv4 address has 32 bits (4 octets of 8 bits). A CIDR prefix like /24 means the first 24 bits identify the network (mask 255.255.255.0) and the remaining 8 bits identify hosts."
+      },
+      {
+        "heading": "2. Network, Broadcast, and Usable Range",
+        "body": "All host bits set to 0 gives the Network Address; all host bits set to 1 gives the Broadcast Address. Standard subnets reserve those two addresses, leaving 2^(32−prefix) − 2 usable hosts."
+      },
+      {
+        "heading": "3. Special /31 and /32 Subnets",
+        "body": "/32 denotes a single host route (used in loopback interfaces and firewall rules). /31 (RFC 3021) allows both addresses to be used on point-to-point router links without wasting 4 addresses in a /30."
+      }
+    ],
+    "relatedToolIds": ["calc_ipv4_subnet", "calc_cidr_converter", "calc_binary_net_helper"],
+    "relatedFormulaIds": ["form_ipv4_hosts"]
+  },
+  {
+    "id": "mod_osi_troubleshooting",
+    "title": "OSI Model & Practical Troubleshooting",
+    "domain": "Networking",
+    "summary": "Use the 7-layer OSI model systematically to isolate cable, switching, routing, and service issues.",
+    "sections": [
+      {
+        "heading": "1. Bottom-Up Diagnostics (Layers 1 → 3)",
+        "body": "Start at Layer 1 (Physical): check link LEDs and cables. Layer 2 (Data Link): check VLANs and ARP/MAC tables. Layer 3 (Network): verify IP address, subnet mask, and default gateway via ping/traceroute."
+      },
+      {
+        "heading": "2. Transport & Ports (Layer 4)",
+        "body": "TCP provides reliable ordered delivery (SSH 22, HTTP 80, HTTPS 443), whereas UDP is lightweight and connectionless (DNS 53, DHCP 67/68, NTP 123). Firewalls commonly filter at Layer 4."
+      },
+      {
+        "heading": "3. Application Layer Checks (Layers 5–7)",
+        "body": "Once TCP connectivity succeeds, verify DNS resolution, TLS certificates, and application-level credentials or HTTP status codes."
+      }
+    ],
+    "relatedToolIds": ["ref_osi_model", "ref_common_ports"],
+    "relatedFormulaIds": []
+  }
+]

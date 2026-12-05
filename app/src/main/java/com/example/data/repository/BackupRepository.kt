@@ -1,0 +1,220 @@
+package com.example.data.repository
+
+import android.content.ContentResolver
+import android.net.Uri
+import com.example.data.local.CalculationHistoryEntity
+import com.example.data.local.FavoriteEntity
+import com.example.data.local.PocketLabDatabase
+import com.example.data.models.BackupFavoriteItem
+import com.example.data.models.BackupHistoryItem
+import com.example.data.models.BackupPayload
+import com.example.data.models.CalculationFieldItem
+import com.squareup.moshi.Moshi
+import com.squareup.moshi.Types
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.io.ByteArrayOutputStream
+import java.nio.charset.StandardCharsets
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
+
+data class BackupPreview(
+    val payload: BackupPayload,
+    val historyCount: Int,
+    val favoritesCount: Int,
+    val exportedAt: String,
+    val appVersion: String
+)
+
+class BackupRepository(
+    private val database: PocketLabDatabase,
+    private val moshi: Moshi
+) {
+    private val payloadAdapter = moshi.adapter(BackupPayload::class.java).indent("  ")
+    private val fieldListAdapter = moshi.adapter<List<CalculationFieldItem>>(
+        Types.newParameterizedType(List::class.java, CalculationFieldItem::class.java)
+    )
+
+    suspend fun buildBackupJson(appVersion: String): Result<String> = withContext(Dispatchers.IO) {
+        runCatching {
+            val historyEntities = database.historyDao().getAllOnce()
+            val favoriteEntities = database.favoriteDao().getAllOnce()
+
+            val payload = BackupPayload(
+                schemaVersion = SUPPORTED_SCHEMA_VERSION,
+                exportedAt = formatIso8601Utc(System.currentTimeMillis()),
+                appVersion = appVersion,
+                history = historyEntities.map {
+                    BackupHistoryItem(
+                        id = it.id,
+                        toolId = it.toolId,
+                        toolName = it.toolName,
+                        inputData = it.inputData,
+                        resultData = it.resultData,
+                        createdAt = it.createdAt,
+                        notes = it.notes
+                    )
+                },
+                favorites = favoriteEntities.map {
+                    BackupFavoriteItem(
+                        id = it.id,
+                        itemType = it.itemType,
+                        itemId = it.itemId,
+                        createdAt = it.createdAt
+                    )
+                }
+            )
+
+            val json = payloadAdapter.toJson(payload)
+            val byteSize = json.toByteArray(StandardCharsets.UTF_8).size
+            if (byteSize > MAX_BACKUP_BYTES) {
+                throw IllegalStateException("Backup file exceeds the 5 MB maximum limit.")
+            }
+            json
+        }
+    }
+
+    suspend fun exportToUri(
+        contentResolver: ContentResolver,
+        uri: Uri,
+        appVersion: String
+    ): Result<String> = withContext(Dispatchers.IO) {
+        buildBackupJson(appVersion).mapCatching { json ->
+            val outputStream = contentResolver.openOutputStream(uri)
+                ?: throw IllegalStateException("Unable to open destination file for writing.")
+            outputStream.use { stream ->
+                stream.write(json.toByteArray(StandardCharsets.UTF_8))
+                stream.flush()
+            }
+            json
+        }
+    }
+
+    suspend fun readAndValidateFromUri(
+        contentResolver: ContentResolver,
+        uri: Uri
+    ): Result<BackupPreview> = withContext(Dispatchers.IO) {
+        runCatching {
+            val bytes = contentResolver.openInputStream(uri)?.use { input ->
+                val buffer = ByteArrayOutputStream()
+                val chunk = ByteArray(8192)
+                var total = 0
+                while (true) {
+                    val read = input.read(chunk)
+                    if (read == -1) break
+                    total += read
+                    if (total > MAX_BACKUP_BYTES) {
+                        throw IllegalArgumentException(
+                            "Backup file exceeds the 5 MB limit and cannot be restored."
+                        )
+                    }
+                    buffer.write(chunk, 0, read)
+                }
+                buffer.toByteArray()
+            } ?: throw IllegalStateException("Unable to read the selected backup file.")
+
+            parseAndValidateBackupBytes(bytes).getOrThrow()
+        }
+    }
+
+    fun parseAndValidateBackupBytes(bytes: ByteArray): Result<BackupPreview> {
+        return runCatching {
+            if (bytes.size > MAX_BACKUP_BYTES) {
+                throw IllegalArgumentException(
+                    "Backup file exceeds the 5 MB limit (${bytes.size} bytes)."
+                )
+            }
+            if (bytes.isEmpty()) {
+                throw IllegalArgumentException("Backup file is empty.")
+            }
+
+            val jsonText = bytes.toString(StandardCharsets.UTF_8)
+            val payload = runCatching { payloadAdapter.fromJson(jsonText) }
+                .getOrElse { throw IllegalArgumentException("Invalid JSON format: ${it.message}") }
+                ?: throw IllegalArgumentException("Backup JSON could not be parsed.")
+
+            if (payload.schemaVersion != SUPPORTED_SCHEMA_VERSION) {
+                throw IllegalArgumentException(
+                    "Unsupported backup schemaVersion (${payload.schemaVersion}). Expected $SUPPORTED_SCHEMA_VERSION."
+                )
+            }
+
+            payload.history.forEachIndexed { index, item ->
+                if (item.toolId.isBlank() || item.toolName.isBlank()) {
+                    throw IllegalArgumentException("History entry #${index + 1} is missing toolId or toolName.")
+                }
+                val parsedInputs = runCatching { fieldListAdapter.fromJson(item.inputData) }.getOrNull()
+                val parsedResults = runCatching { fieldListAdapter.fromJson(item.resultData) }.getOrNull()
+                if (parsedInputs == null || parsedResults == null) {
+                    throw IllegalArgumentException(
+                        "History entry #${index + 1} has malformed inputData or resultData JSON."
+                    )
+                }
+            }
+
+            payload.favorites.forEachIndexed { index, fav ->
+                if (fav.itemType !in FavoriteItemTypes.ALL || fav.itemId.isBlank()) {
+                    throw IllegalArgumentException(
+                        "Favorite entry #${index + 1} has invalid itemType or empty itemId."
+                    )
+                }
+            }
+
+            BackupPreview(
+                payload = payload,
+                historyCount = payload.history.size.coerceAtMost(PocketLabDatabase.MAX_HISTORY_ENTRIES),
+                favoritesCount = payload.favorites.distinctBy { it.itemType to it.itemId }.size,
+                exportedAt = payload.exportedAt,
+                appVersion = payload.appVersion
+            )
+        }
+    }
+
+    suspend fun restoreAtomically(preview: BackupPreview): Result<Unit> = withContext(Dispatchers.IO) {
+        runCatching {
+            val historyEntities = preview.payload.history
+                .sortedByDescending { it.createdAt }
+                .take(PocketLabDatabase.MAX_HISTORY_ENTRIES)
+                .map {
+                    CalculationHistoryEntity(
+                        id = 0,
+                        toolId = it.toolId,
+                        toolName = it.toolName,
+                        inputData = it.inputData,
+                        resultData = it.resultData,
+                        createdAt = it.createdAt,
+                        notes = it.notes
+                    )
+                }
+
+            val favoriteEntities = preview.payload.favorites
+                .distinctBy { it.itemType to it.itemId }
+                .map {
+                    FavoriteEntity(
+                        id = 0,
+                        itemType = it.itemType,
+                        itemId = it.itemId,
+                        createdAt = it.createdAt
+                    )
+                }
+
+            database.replaceAllDataAtomically(
+                history = historyEntities,
+                favorites = favoriteEntities
+            )
+        }
+    }
+
+    companion object {
+        const val MAX_BACKUP_BYTES = 5 * 1024 * 1024 // 5 MB
+        const val SUPPORTED_SCHEMA_VERSION = 1
+
+        fun formatIso8601Utc(epochMillis: Long): String {
+            val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US)
+            sdf.timeZone = TimeZone.getTimeZone("UTC")
+            return sdf.format(Date(epochMillis))
+        }
+    }
+}

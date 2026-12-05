@@ -1,0 +1,144 @@
+[
+  {
+    "id": "comp_resistor",
+    "name": "Resistor",
+    "category": "Passive",
+    "symbolText": "—[ R ]—",
+    "description": "Two-terminal passive component that opposes electric current flow and drops voltage according to Ohm's Law.",
+    "keyParameters": [
+      "Resistance (Ω, kΩ, MΩ)",
+      "Power Rating (1/8 W, 1/4 W, 1/2 W, 1 W+)",
+      "Tolerance (±1%, ±5%)",
+      "Temperature Coefficient (ppm/°C)"
+    ],
+    "usageNotes": "Used for current limiting (LEDs), voltage dividers, pull-up/pull-down logic inputs, and RC timing networks. Always verify power dissipation P = I²R stays well below the rated wattage.",
+    "relatedToolId": "calc_resistor_color"
+  },
+  {
+    "id": "comp_capacitor",
+    "name": "Capacitor",
+    "category": "Passive",
+    "symbolText": "—| |—",
+    "description": "Stores energy in an electrostatic field between two conductive plates separated by a dielectric insulator.",
+    "keyParameters": [
+      "Capacitance (pF, nF, µF, mF)",
+      "Max Rated Voltage (V_DC)",
+      "Dielectric Type (Ceramic, Electrolytic, Film)",
+      "ESR (Equivalent Series Resistance)"
+    ],
+    "usageNotes": "Blocks steady-state DC while passing AC signals. Electrolytic capacitors are polarized (+ and −) and must never be reverse-biased. Ceramic capacitors (e.g., 100 nF) are standard for IC decoupling.",
+    "relatedToolId": "calc_unit_converter"
+  },
+  {
+    "id": "comp_inductor",
+    "name": "Inductor",
+    "category": "Passive",
+    "symbolText": "—(((—",
+    "description": "Coil of wire that stores energy in a magnetic field and opposes rapid changes in current.",
+    "keyParameters": [
+      "Inductance (µH, mH, H)",
+      "Saturation Current (I_sat)",
+      "DC Winding Resistance (DCR)"
+    ],
+    "usageNotes": "Common in buck/boost switching regulators, LC filters, and EMI chokes. Switching off current abruptly creates high voltage spikes (flyback), requiring a flyback diode.",
+    "relatedToolId": "calc_unit_converter"
+  },
+  {
+    "id": "comp_diode",
+    "name": "Rectifier Diode",
+    "category": "Semiconductor",
+    "symbolText": "—|>|—",
+    "description": "Allows electric current to flow primarily in one direction (Anode to Cathode) once forward threshold voltage is reached.",
+    "keyParameters": [
+      "Forward Voltage Drop (Vf ≈ 0.7 V Si, 0.3 V Schottky)",
+      "Max Average Forward Current (If)",
+      "Peak Inverse Voltage (PIV / VRRM)"
+    ],
+    "usageNotes": "Used in AC-to-DC bridge rectifiers, reverse-polarity protection, and flyback protection across inductive loads like relays and motors.",
+    "relatedToolId": "calc_ohms_law"
+  },
+  {
+    "id": "comp_zener",
+    "name": "Zener Diode",
+    "category": "Semiconductor",
+    "symbolText": "—|>z—",
+    "description": "Specialized diode engineered to conduct reliably in reverse breakdown at a precise Zener voltage (Vz).",
+    "keyParameters": [
+      "Zener Voltage (Vz, e.g. 3.3 V, 5.1 V, 12 V)",
+      "Power Dissipation Rating (e.g. 500 mW, 1 W)",
+      "Test Current (Izt)"
+    ],
+    "usageNotes": "Always pair with a series current-limiting resistor when creating simple voltage references or clamping overvoltage transients.",
+    "relatedToolId": "calc_ohms_law"
+  },
+  {
+    "id": "comp_led",
+    "name": "Light-Emitting Diode (LED)",
+    "category": "Optoelectronics",
+    "symbolText": "—|>|— ↗↗",
+    "description": "Semiconductor light source that emits photons when forward-biased above its bandgap forward voltage.",
+    "keyParameters": [
+      "Forward Voltage (Vf: Red ~1.8–2.1 V, Green/Blue/White ~3.0–3.3 V)",
+      "Typical Forward Current (5–20 mA for indicator LEDs)",
+      "Polarity (Longer leg = Anode +, Flat edge = Cathode −)"
+    ],
+    "usageNotes": "Never connect an LED directly to a voltage source without current limiting—current increases exponentially above Vf and will burn out the junction.",
+    "relatedToolId": "calc_led_resistor"
+  },
+  {
+    "id": "comp_bjt",
+    "name": "BJT Transistor (NPN / PNP)",
+    "category": "Semiconductor",
+    "symbolText": "B ─┤ C/E",
+    "description": "Current-controlled three-terminal semiconductor device (Base, Collector, Emitter) used for switching and linear amplification.",
+    "keyParameters": [
+      "DC Current Gain (hFE / β)",
+      "Max Collector Current (Ic)",
+      "Base-Emitter Saturation Voltage (Vbe ≈ 0.7 V)"
+    ],
+    "usageNotes": "Always include a Base resistor to limit Base-Emitter current from a microcontroller GPIO pin. For saturation switching, provide sufficient base current (Ib ≈ Ic / 10).",
+    "relatedToolId": "calc_ohms_law"
+  },
+  {
+    "id": "comp_mosfet",
+    "name": "MOSFET (N-Channel / P-Channel)",
+    "category": "Semiconductor",
+    "symbolText": "G ─|| D/S",
+    "description": "Voltage-controlled power switch (Gate, Drain, Source) with very low on-resistance and negligible steady-state gate current.",
+    "keyParameters": [
+      "Gate Threshold Voltage (Vgs(th))",
+      "On-Resistance (Rds(on) in mΩ)",
+      "Max Drain-Source Voltage (Vds) & Current (Id)"
+    ],
+    "usageNotes": "Use logic-level MOSFETs when driving from 3.3 V or 5 V microcontrollers. Add a 10 kΩ pull-down resistor on the Gate so it stays off during MCU boot.",
+    "relatedToolId": "calc_power"
+  },
+  {
+    "id": "comp_regulator",
+    "name": "Linear Voltage Regulator (e.g. 7805 / AMS1117)",
+    "category": "Power IC",
+    "symbolText": "[IN | GND | OUT]",
+    "description": "Produces a stable fixed or adjustable DC output voltage by dissipating excess input voltage as heat.",
+    "keyParameters": [
+      "Fixed/Adjustable Output Voltage (3.3 V, 5 V, 12 V)",
+      "Dropout Voltage (Vdo)",
+      "Max Output Current & Thermal Dissipation"
+    ],
+    "usageNotes": "Power wasted as heat is P_heat = (Vin − Vout) × I_load. Place recommended input and output decoupling capacitors close to the pins to prevent oscillation.",
+    "relatedToolId": "calc_power"
+  },
+  {
+    "id": "comp_fuse",
+    "name": "Fuse (Fast-Blow / Slow-Blow / PTC)",
+    "category": "Protection",
+    "symbolText": "—( ~ )—",
+    "description": "Overcurrent protection device that interrupts a circuit when sustained current exceeds its safe threshold.",
+    "keyParameters": [
+      "Rated Current (A or mA)",
+      "Max Breaking Voltage (V)",
+      "Trip Speed (Fast-acting vs Time-delay)"
+    ],
+    "usageNotes": "Select a fuse rating slightly above normal operating current (typically 125%–150%) and below the safe current limit of the wiring or PCB traces.",
+    "relatedToolId": "calc_power"
+  }
+]

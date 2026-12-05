@@ -1,0 +1,98 @@
+{
+  "osiLayers": [
+    {
+      "id": "net_osi_7",
+      "layerNumber": 7,
+      "name": "Application",
+      "pdu": "Data",
+      "protocols": ["HTTP/HTTPS", "DNS", "SMTP", "SSH", "FTP", "DHCP"],
+      "devices": ["Application Gateways", "End-User Software"],
+      "description": "Provides network services directly to user applications and APIs.",
+      "troubleshootingTip": "Test DNS resolution, service status, TLS certificates, and HTTP response codes."
+    },
+    {
+      "id": "net_osi_6",
+      "layerNumber": 6,
+      "name": "Presentation",
+      "pdu": "Data",
+      "protocols": ["TLS/SSL", "JPEG", "UTF-8", "JSON/ASCII"],
+      "devices": ["Encryption Offloaders", "Codecs"],
+      "description": "Handles data formatting, character encoding, compression, and encryption.",
+      "troubleshootingTip": "Verify TLS cipher compatibility, character encoding (UTF-8), and payload serialization."
+    },
+    {
+      "id": "net_osi_5",
+      "layerNumber": 5,
+      "name": "Session",
+      "pdu": "Data",
+      "protocols": ["NetBIOS", "RPC", "SMB Sessions", "PPTP"],
+      "devices": ["Session Proxies", "RPC Endpoints"],
+      "description": "Establishes, maintains, synchronizes, and tears down communication sessions.",
+      "troubleshootingTip": "Check session timeouts, keep-alives, and authentication token expirations."
+    },
+    {
+      "id": "net_osi_4",
+      "layerNumber": 4,
+      "name": "Transport",
+      "pdu": "Segment (TCP) / Datagram (UDP)",
+      "protocols": ["TCP", "UDP", "QUIC", "SCTP"],
+      "devices": ["Stateful Firewalls", "L4 Load Balancers"],
+      "description": "Provides end-to-end host-to-host delivery, port multiplexing, and optional reliability/flow control.",
+      "troubleshootingTip": "Verify listening ports, firewall rules, and TCP three-way handshake completion."
+    },
+    {
+      "id": "net_osi_3",
+      "layerNumber": 3,
+      "name": "Network",
+      "pdu": "Packet",
+      "protocols": ["IPv4", "IPv6", "ICMP", "OSPF", "BGP"],
+      "devices": ["Routers", "Layer 3 Switches"],
+      "description": "Determines logical addressing and best-path routing across interconnected networks.",
+      "troubleshootingTip": "Check IP/subnet mask, default gateway, routing table, and ICMP ping/traceroute."
+    },
+    {
+      "id": "net_osi_2",
+      "layerNumber": 2,
+      "name": "Data Link",
+      "pdu": "Frame",
+      "protocols": ["Ethernet (802.3)", "Wi-Fi (802.11)", "ARP", "VLAN (802.1Q)"],
+      "devices": ["Switches", "Bridges", "NICs", "Access Points"],
+      "description": "Manages physical MAC addressing, framing, error detection (FCS), and local media access.",
+      "troubleshootingTip": "Inspect MAC address table, VLAN tagging, ARP cache, and duplex mismatches."
+    },
+    {
+      "id": "net_osi_1",
+      "layerNumber": 1,
+      "name": "Physical",
+      "pdu": "Bit",
+      "protocols": ["1000BASE-T", "Fiber Optics", "RS-232", "RF Signals"],
+      "devices": ["Cables", "Repeaters", "Hubs", "Transceivers"],
+      "description": "Transmits raw bit streams as electrical voltages, light pulses, or radio waves.",
+      "troubleshootingTip": "Verify cable continuity, link LEDs, SFP modules, and RF signal strength."
+    }
+  ],
+  "commonPorts": [
+    { "id": "net_tcp_20", "port": 20, "protocol": "TCP", "service": "FTP Data", "category": "File Transfer", "description": "Transfers file data during active FTP sessions." },
+    { "id": "net_tcp_21", "port": 21, "protocol": "TCP", "service": "FTP Control", "category": "File Transfer", "description": "Command and authentication channel for FTP." },
+    { "id": "net_tcp_22", "port": 22, "protocol": "TCP", "service": "SSH / SFTP", "category": "Remote Access", "description": "Encrypted remote shell login and secure file transfer." },
+    { "id": "net_tcp_23", "port": 23, "protocol": "TCP", "service": "Telnet", "category": "Remote Access", "description": "Unencrypted remote terminal protocol (legacy; avoid on untrusted networks)." },
+    { "id": "net_tcp_25", "port": 25, "protocol": "TCP", "service": "SMTP", "category": "Email", "description": "Mail server-to-server email routing." },
+    { "id": "net_udp_53", "port": 53, "protocol": "TCP/UDP", "service": "DNS", "category": "Infrastructure", "description": "Resolves domain names to IP addresses (UDP for queries, TCP for zone transfers/large responses)." },
+    { "id": "net_udp_67", "port": 67, "protocol": "UDP", "service": "DHCP Server", "category": "Infrastructure", "description": "Receives client IP lease requests and assigns network configuration." },
+    { "id": "net_udp_68", "port": 68, "protocol": "UDP", "service": "DHCP Client", "category": "Infrastructure", "description": "Receives DHCP offers and acknowledgments from servers." },
+    { "id": "net_udp_69", "port": 69, "protocol": "UDP", "service": "TFTP", "category": "File Transfer", "description": "Lightweight unauthenticated file transfer often used for PXE boot and firmware." },
+    { "id": "net_tcp_80", "port": 80, "protocol": "TCP", "service": "HTTP", "category": "Web", "description": "Unencrypted Hypertext Transfer Protocol for web traffic." },
+    { "id": "net_tcp_110", "port": 110, "protocol": "TCP", "service": "POP3", "category": "Email", "description": "Downloads email messages from a mail server." },
+    { "id": "net_udp_123", "port": 123, "protocol": "UDP", "service": "NTP", "category": "Infrastructure", "description": "Synchronizes system clocks across devices on a network." },
+    { "id": "net_tcp_143", "port": 143, "protocol": "TCP", "service": "IMAP", "category": "Email", "description": "Synchronizes email folders across multiple clients." },
+    { "id": "net_udp_161", "port": 161, "protocol": "UDP", "service": "SNMP", "category": "Monitoring", "description": "Monitors and manages routers, switches, and servers." },
+    { "id": "net_tcp_389", "port": 389, "protocol": "TCP/UDP", "service": "LDAP", "category": "Directory", "description": "Queries and modifies directory services (e.g. Active Directory)." },
+    { "id": "net_tcp_443", "port": 443, "protocol": "TCP/UDP", "service": "HTTPS / QUIC", "category": "Web", "description": "Encrypted web communication over TLS (TCP) or HTTP/3 QUIC (UDP)." },
+    { "id": "net_tcp_445", "port": 445, "protocol": "TCP", "service": "SMB", "category": "File Sharing", "description": "Windows file and printer sharing over TCP/IP." },
+    { "id": "net_tcp_587", "port": 587, "protocol": "TCP", "service": "SMTP Submission", "category": "Email", "description": "Authenticated client-to-server email submission (STARTTLS)." },
+    { "id": "net_tcp_1883", "port": 1883, "protocol": "TCP", "service": "MQTT", "category": "IoT", "description": "Lightweight publish/subscribe messaging protocol for IoT sensors." },
+    { "id": "net_tcp_3306", "port": 3306, "protocol": "TCP", "service": "MySQL", "category": "Database", "description": "Default communication port for MySQL / MariaDB." },
+    { "id": "net_tcp_3389", "port": 3389, "protocol": "TCP/UDP", "service": "RDP", "category": "Remote Access", "description": "Microsoft Remote Desktop Protocol for graphical remote sessions." },
+    { "id": "net_tcp_5432", "port": 5432, "protocol": "TCP", "service": "PostgreSQL", "category": "Database", "description": "Default client-server port for PostgreSQL databases." }
+  ]
+}
