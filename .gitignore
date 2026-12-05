@@ -16,3 +16,7 @@
 local.properties
 .env
 debug.keystore
+*.jks
+*.keystore
+PocketLab-*.apk
+checksums-sha256.txt

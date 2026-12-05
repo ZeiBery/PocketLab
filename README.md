@@ -22,34 +22,72 @@ Repositori ini dibuat untuk membantu:
 | Komponen | Keterangan |
 | :--- | :--- |
 | **Nama Aplikasi** | PocketLab |
-| **Versi Saat Ini** | `1.0.0` (`versionCode: 1`) |
+| **Versi Saat Ini** | `1.1.0` (`versionCode: 2`) |
 | **Platform** | Android (Minimum SDK 24 / Android 7.0, Target SDK 36) |
+| **Bahasa Aplikasi** | Dwibahasa penuh: **Bahasa Indonesia** & **English** (mengikuti sistem atau pilih manual di Pengaturan) |
 | **Bahasa Pemrograman** | **Kotlin** (100% Kotlin + Gradle Kotlin DSL `.gradle.kts`) |
 | **UI Framework** | **Jetpack Compose** + **Material Design 3** |
 | **Arsitektur** | MVVM + Repository Pattern (`Domain` / `Data` / `UI`) |
 | **Penyimpanan Lokal** | **Room Database** (dengan KSP), **DataStore Preferences**, dan aset JSON offline (`assets/`) |
 | **Serialisasi JSON** | **Moshi** (`moshi-kotlin-codegen`) |
+| **Izin Perangkat** | **0 izin (`<uses-permission>` kosong)** — tidak mengakses internet, penyimpanan luas, kamera, lokasi, atau kontak |
 | **Mode Operasi** | 100% Offline-first (tanpa akun, tanpa iklan, tanpa backend) |
 
 ---
 
-## Cara Mengunduh & Menginstal APK (Tanpa Ribet)
+## Cara Mengunduh & Menginstal APK
 
-Anda tidak perlu meng-compile kode sendiri untuk mencoba aplikasi ini. Cukup unduh APK Debug hasil build otomatis **GitHub Actions** melalui halaman **GitHub Releases**:
+Anda tidak perlu meng-compile kode sendiri untuk menggunakan aplikasi ini. Unduh APK hasil build otomatis **GitHub Actions** melalui halaman **GitHub Releases**:
 
-1. Buka tab **[Releases](../../releases)** pada repositori GitHub ini (di sisi kanan halaman repo atau melalui menu Releases).
-2. Pilih rilis versi terbaru (misalnya **`PocketLab v1.0.0 (Debug Build)`**).
-3. Pada bagian **Assets**, klik dan unduh file **`PocketLab-v1.0.0-debug.apk`**.
+1. Buka tab **[Releases](../../releases)** pada repositori GitHub ini.
+2. Pilih rilis versi terbaru (misalnya **`PocketLab v1.1.0`**).
+3. Pada bagian **Assets**, unduh **`PocketLab-v1.1.0-release.apk`** jika tersedia (build rilis non-debuggable yang direkomendasikan), atau **`PocketLab-v1.1.0-debug.apk`**.
 4. Buka file `.apk` yang sudah terunduh di ponsel Android Anda.
-5. Jika muncul peringatan keamanan Android, pilih **Settings** → aktifkan **Allow from this source / Izinkan dari sumber ini**, lalu tekan **Install**.
-6. Setelah terinstal, buka **PocketLab** dan langsung gunakan semua kalkulator serta materi belajar secara offline.
+5. Jika muncul peringatan keamanan Android untuk sumber aplikasi, pilih **Settings** → aktifkan **Allow from this source / Izinkan dari sumber ini**, lalu tekan **Install**.
+6. Jika muncul dialog **Google Play Protect** (lihat bagian di bawah), pilih **`Tetap instal`** (*Install anyway*).
+7. Setelah terinstal, buka **PocketLab** dan gunakan seluruh fitur secara offline.
 
-> **Catatan:** Build yang disediakan di Release adalah **Debug APK** untuk pengujian dan penggunaan langsung. Jika sebelumnya Anda pernah menginstal versi debug dengan signature berbeda, hapus instalasi versi lama terlebih dahulu sebelum memasang APK baru.
+> **Catatan:** Jika Anda beralih dari build **Debug APK** ke **Signed Release APK** (atau sebaliknya) dengan kunci penandatangan yang berbeda, hapus instalasi versi lama terlebih dahulu agar tidak ditolak oleh installer Android akibat perbedaan sertifikat (*App not installed*).
 
 ---
 
-## Fitur Utama MVP
+## Mengatasi Peringatan Google Play Protect (Sideload APK)
 
+Jika saat memasang APK muncul pesan *"Aplikasi diblokir untuk melindungi perangkat Anda — Play Protect belum pernah melihat aplikasi dari developer ini sebelumnya"*:
+
+### 1. Mengapa Peringatan Ini Muncul?
+- Pesan tersebut **bukan deteksi malware**, melainkan pemeriksaan reputasi sertifikat pengembang Google Play Protect untuk APK yang diinstal langsung dari luar Google Play Store (*sideloading*).
+- Setiap pembaruan besar (seperti penambahan fitur dwibahasa Indonesia/Inggris beserta aset JSON dan kelas lokalisasi baru) menghasilkan **hash APK baru**, sehingga Play Protect melakukan verifikasi ulang terhadap APK dan sertifikat penandatangannya.
+- **PocketLab aman digunakan:** Aplikasi ini **100% offline** dan mendeklarasikan **nol `<uses-permission>`** di `AndroidManifest.xml`.
+
+### 2. Solusi Langsung untuk Pengguna
+Pastikan file `.apk` diunduh langsung dari halaman **[Releases](../../releases)** resmi repositori ini (dapat diverifikasi melalui `checksums-sha256.txt`), lalu ketuk **`Tetap instal`** (*Install anyway*) pada dialog Play Protect.
+
+### 3. Solusi Build Produksi untuk Pemilik Repositori
+Workflow GitHub Actions sudah mendukung build **Signed Release APK** (`debuggable = false`) secara otomatis apabila Anda menyimpan keystore rilis privat di **GitHub Repository Secrets**:
+
+1. Buat keystore rilis privat (cukup sekali dan simpan dengan aman, jangan di-commit ke repo):
+   ```bash
+   keytool -genkeypair -v -keystore my-upload-key.jks \
+     -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+   ```
+2. Konversi file keystore menjadi Base64:
+   ```bash
+   base64 -w 0 my-upload-key.jks
+   ```
+3. Tambahkan 3 secret di **GitHub Repo → Settings → Secrets and variables → Actions**:
+   - `RELEASE_KEYSTORE_BASE64`: isi string Base64 dari `my-upload-key.jks`
+   - `STORE_PASSWORD`: password keystore Anda
+   - `KEY_PASSWORD`: password key alias `upload`
+4. Jalankan ulang workflow untuk menghasilkan **`PocketLab-v<versi>-release.apk`** yang ditandatangani secara konsisten dan tidak berstatus `debuggable`.
+
+> **Catatan Penting:** Untuk menghilangkan peringatan *"developer belum dikenal"* secara menyeluruh di semua perangkat Android publik tanpa menekan *Tetap instal*, APK/AAB harus didaftarkan dan didistribusikan melalui **Google Play Console** menggunakan akun pengembang terverifikasi.
+
+---
+
+## Fitur Utama
+
+- **Dwibahasa Penuh (Indonesia & English):** Ganti bahasa kapan saja di halaman **Settings** (Ikuti Sistem / Bahasa Indonesia / English) dengan pemformatan angka sesuai pilihan pengguna.
 - **Dashboard & Global Search:** Pintasan kategori toolbox, akses cepat *Favorites*, dan pencarian lokal lintas alat, formula, komponen, modul, serta port jaringan.
 - **Electronics Toolbox:** Ohm's Law, Electrical Power, Voltage Divider, Resistor Series & Parallel, LED Resistor (dengan rekomendasi standar E24), Resistor Color Code (4-band & 5-band visual), SMD Resistor Decoder (3-digit, 4-digit, notasi `R`), dan SI Prefix Tool.
 - **Electrical Toolbox:** Energy Calculator (`Wh`, `kWh`, `J`), Electricity Cost Calculator, Battery Runtime Estimator (dengan faktor efisiensi & asumsi terbuka), serta Voltage Drop Calculator (Tembaga/Aluminium).
@@ -58,22 +96,22 @@ Anda tidak perlu meng-compile kode sendiri untuk mencoba aplikasi ini. Cukup und
 - **Unit Converter:** Konversi Panjang, Massa, Waktu, Suhu (dengan offset skala), Tekanan, dan Besaran Listrik (Kapasitansi, Frekuensi, Induktansi, Muatan).
 - **Engineering Library:** Kumpulan Formula, Referensi Komponen Elektronika, dan Modul Belajar ringkas offline dengan tautan langsung ke kalkulator terkait.
 - **Calculation History & Favorites:** Simpan riwayat secara manual lewat tombol **Save to History** (kapasitas maks. 200 entri dengan mekanisme FIFO, dilengkapi *Clear All History* dengan dialog konfirmasi).
-- **Settings & Full Backup/Restore:** Pilihan tema **Light / Dark / System**, ekspor **Full Backup** ke JSON UTF-8 (`schemaVersion = 1`, maks. 5 MB), dan **Restore** atomik dalam transaksi Room dengan pratinjau serta konfirmasi pengguna.
+- **Settings & Full Backup/Restore:** Pilihan tema **Light / Dark / System**, pilihan bahasa & format angka, ekspor **Full Backup** ke JSON UTF-8 (`schemaVersion = 1`, maks. 5 MB), dan **Restore** atomik dalam transaksi Room dengan pratinjau serta konfirmasi pengguna.
 
 ---
 
 ## Otomatisasi Build & Release (GitHub Actions)
 
 Repositori ini dilengkapi workflow CI/CD pada `.github/workflows/build-and-release.yml` yang berjalan otomatis saat:
-- Ada `push` ke branch `main` / `master` atau tag versi (`v*`, misalnya `v1.0.0`).
-- Ada `pull_request` ke `main` / `master` (hanya menjalankan test & build artifact).
-- Dijalankan secara manual melalui tab **Actions** → **Build Debug APK & GitHub Release** → **Run workflow**.
+- Ada `push` ke branch `main` / `master` atau tag versi (`v*`, misalnya `v1.1.0`).
+- Ada `pull_request` ke `main` / `master` (menjalankan unit test & build artifact).
+- Dijalankan secara manual melalui tab **Actions** → **Build APK & GitHub Release** → **Run workflow**.
 
 Alur workflow akan:
 1. Menjalankan unit test (`./gradlew :app:testDebugUnitTest`).
 2. Mem-build APK Debug (`./gradlew :app:assembleDebug`).
-3. Membaca `versionName` dan `versionCode` dari `app/build.gradle.kts`.
-4. Mengunggah `PocketLab-v<versi>-debug.apk` sebagai artifact dan mempublikasikannya ke **GitHub Releases**.
+3. Mem-build **Signed Release APK** (`./gradlew :app:assembleRelease`) secara otomatis jika GitHub Secrets (`RELEASE_KEYSTORE_BASE64`, `STORE_PASSWORD`, `KEY_PASSWORD`) tersedia.
+4. Membaca `versionName` dan `versionCode` dari `app/build.gradle.kts`, menghasilkan `checksums-sha256.txt`, dan mempublikasikannya ke **GitHub Releases**.
 
 ---
 
@@ -91,6 +129,9 @@ cd PocketLab
 
 # Build APK Debug
 ./gradlew :app:assembleDebug
+
+# Build Signed Release APK (setelah menyiapkan my-upload-key.jks dengan alias 'upload')
+KEYSTORE_PATH=./my-upload-key.jks STORE_PASSWORD=... KEY_PASSWORD=... ./gradlew :app:assembleRelease
 ```
 
-Hasil APK lokal akan berada di `app/build/outputs/apk/debug/app-debug.apk`.
+Hasil APK lokal berada di `app/build/outputs/apk/debug/app-debug.apk` dan `app/build/outputs/apk/release/app-release.apk`.
