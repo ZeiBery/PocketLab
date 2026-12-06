@@ -1,8 +1,21 @@
-# PocketLab
-
-**Your Pocket Engineering Laboratory** — *Calculate. Understand. Learn. Anywhere.*
+# PocketLab: Your Pocket Engineering Laboratory
 
 [![Android CI & Release](../../actions/workflows/build-and-release.yml/badge.svg)](../../actions/workflows/build-and-release.yml)
+![Version](https://img.shields.io/badge/version-v1.1.0-0F2942)
+![Platform](https://img.shields.io/badge/platform-Android%207.0%2B%20(API%2024)-3DDC84)
+![Language](https://img.shields.io/badge/Kotlin-100%25-7F52FF)
+![UI](https://img.shields.io/badge/UI-Jetpack%20Compose%20M3-4285F4)
+![Bilingual](https://img.shields.io/badge/language-ID%20%7C%20EN-00ACC1)
+![Offline](https://img.shields.io/badge/mode-100%25%20Offline--First-success)
+
+<p align="center">
+  <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png" alt="PocketLab App Logo" width="180" />
+</p>
+
+<p align="center">
+  <strong>Calculate. Understand. Learn. Anywhere.</strong><br/>
+  Aplikasi Android offline-first untuk kalkulator teknik, konverter satuan, dan pustaka referensi pembelajaran.
+</p>
 
 ---
 
