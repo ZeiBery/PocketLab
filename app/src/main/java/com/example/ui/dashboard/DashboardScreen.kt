@@ -24,6 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Calculate
+import androidx.compose.material.icons.filled.Construction
 import androidx.compose.material.icons.filled.ElectricBolt
 import androidx.compose.material.icons.filled.Functions
 import androidx.compose.material.icons.filled.Hub
@@ -237,8 +238,8 @@ fun DashboardScreen(
                                     Text(
                                         text = tr(
                                             locale,
-                                            "21 alat & referensi teknik siap digunakan kapan saja.",
-                                            "21 engineering tools & references ready anywhere."
+                                            "${ToolCatalog.allTools.size} alat & referensi teknik siap digunakan kapan saja.",
+                                            "${ToolCatalog.allTools.size} engineering tools & references ready anywhere."
                                         ),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = Color(0xFFCBD5E1)
@@ -482,6 +483,7 @@ private fun CategoryShortcutCard(
         ToolCategory.MATHEMATICS -> Icons.Filled.Functions
         ToolCategory.NETWORKING -> Icons.Filled.Hub
         ToolCategory.CONVERTER -> Icons.Filled.SwapHoriz
+        ToolCategory.WELDING -> Icons.Filled.Construction
     }
     Card(
         modifier = modifier

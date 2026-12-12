@@ -44,6 +44,13 @@ enum class ToolCategory(
         "Unit Converter",
         "Panjang, massa, waktu, suhu, tekanan & besaran listrik",
         "Length, mass, time, temperature, pressure & electrical"
+    ),
+    WELDING(
+        "welding",
+        "Pengelasan",
+        "Welding",
+        "Estimator elektroda, waktu las & kecepatan gerak",
+        "Electrode, welding time & travel speed"
     );
 
     fun title(locale: AppLocale): String = tr(locale, titleId, titleEn)
@@ -90,6 +97,9 @@ object ToolCatalog {
     const val COMMON_PORTS = "ref_common_ports"
 
     const val UNIT_CONVERTER = "calc_unit_converter"
+
+    const val WELDING_ELECTRODE_TIME = "calc_welding_electrode_time"
+    const val WELDING_TRAVEL_SPEED = "calc_welding_travel_speed"
 
     val allTools: List<ToolDescriptor> = listOf(
         ToolDescriptor(
@@ -282,6 +292,24 @@ object ToolCatalog {
             shortDescriptionEn = "Convert Length, Mass, Time, Temperature, Pressure & Electrical units.",
             category = ToolCategory.CONVERTER,
             keywords = listOf("satuan", "unit", "konversi", "suhu", "celcius", "tekanan", "panjang")
+        ),
+        ToolDescriptor(
+            id = WELDING_ELECTRODE_TIME,
+            titleId = "Estimator Elektroda & Waktu Las",
+            titleEn = "Electrode & Welding Time Estimator",
+            shortDescriptionId = "Perkirakan kebutuhan elektroda, sisa pakai, dan waktu aktif pengelasan.",
+            shortDescriptionEn = "Estimate electrode quantity, usable leftover, and active welding time.",
+            category = ToolCategory.WELDING,
+            keywords = listOf("las", "pengelasan", "welding", "elektroda", "electrode", "stub end", "layer", "waktu las")
+        ),
+        ToolDescriptor(
+            id = WELDING_TRAVEL_SPEED,
+            titleId = "Kalkulator Kecepatan Gerak Las",
+            titleEn = "Welding Travel Speed Calculator",
+            shortDescriptionId = "Hitung kecepatan gerak (mm/s & mm/min) atau perkirakan waktu aktif pengelasan.",
+            shortDescriptionEn = "Calculate travel speed (mm/s & mm/min) or estimate active welding time.",
+            category = ToolCategory.WELDING,
+            keywords = listOf("las", "pengelasan", "welding", "travel speed", "kecepatan gerak", "arc-on", "mm/min", "mm/s")
         )
     )
 

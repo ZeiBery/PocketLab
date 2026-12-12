@@ -40,6 +40,8 @@ import com.example.ui.tools.calculators.SmdResistorScreen
 import com.example.ui.tools.calculators.UnitConverterScreen
 import com.example.ui.tools.calculators.VoltageDividerScreen
 import com.example.ui.tools.calculators.VoltageDropScreen
+import com.example.ui.tools.calculators.WeldingElectrodeTimeScreen
+import com.example.ui.tools.calculators.WeldingTravelSpeedScreen
 
 @Composable
 fun ToolDetailScreen(
@@ -129,6 +131,9 @@ fun ToolDetailScreen(
                         ToolCatalog.BINARY_NET -> BinaryNetworkingScreen(showFormulasExpanded, saveFn)
 
                         ToolCatalog.UNIT_CONVERTER -> UnitConverterScreen(showFormulasExpanded, saveFn)
+
+                        ToolCatalog.WELDING_ELECTRODE_TIME -> WeldingElectrodeTimeScreen(showFormulasExpanded, saveFn)
+                        ToolCatalog.WELDING_TRAVEL_SPEED -> WeldingTravelSpeedScreen(showFormulasExpanded, saveFn)
 
                         else -> Text(tr(locale, "ID alat tidak dikenal: $toolId", "Unknown tool ID: $toolId"))
                     }

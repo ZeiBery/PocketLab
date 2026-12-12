@@ -117,7 +117,7 @@ class PocketLabLocalizationTest {
             assertTrue(cat.subtitle(AppLocale.EN).isNotBlank())
         }
 
-        assertEquals(21, ToolCatalog.allTools.size)
+        assertEquals(23, ToolCatalog.allTools.size)
         ToolCatalog.allTools.forEach { tool ->
             assertTrue(tool.title(AppLocale.ID).isNotBlank())
             assertTrue(tool.title(AppLocale.EN).isNotBlank())
