@@ -26,7 +26,7 @@
 Repositori ini dibuat untuk membantu:
 - **Siswa SMK** (termasuk jurusan Teknik Komputer dan Jaringan / Elektronika) memahami konsep dasar sambil melakukan perhitungan praktis.
 - **Mahasiswa bidang teknik** yang membutuhkan alat hitung cepat lengkap dengan rumus dan asumsi perhitungannya.
-- **Teknisi pemula, maker, dan penggemar elektronika** yang memerlukan referensi komponen, kode warna/SMD resistor, kalkulator daya/baterai, serta alat subnetting IPv4 di lapangan.
+- **Teknisi pemula, maker, praktisi pengelasan, dan penggemar elektronika** yang memerlukan referensi komponen, kode warna/SMD resistor, kalkulator daya/baterai, alat subnetting IPv4, serta estimator elektroda & kecepatan las di lapangan.
 
 ---
 
@@ -36,6 +36,7 @@ Repositori ini dibuat untuk membantu:
 | :--- | :--- |
 | **Nama Aplikasi** | PocketLab |
 | **Versi Saat Ini** | `1.1.0` (`versionCode: 2`) |
+| **Cakupan Alat** | **23 alat & referensi luring** dalam 6 kategori (Elektronika, Listrik, Matematika, Jaringan, Konverter Satuan, Pengelasan) |
 | **Platform** | Android (Minimum SDK 24 / Android 7.0, Target SDK 36) |
 | **Bahasa Aplikasi** | Dwibahasa penuh: **Bahasa Indonesia** & **English** (mengikuti sistem atau pilih manual di Pengaturan) |
 | **Bahasa Pemrograman** | **Kotlin** (100% Kotlin + Gradle Kotlin DSL `.gradle.kts`) |
@@ -107,6 +108,7 @@ Workflow GitHub Actions sudah mendukung build **Signed Release APK** (`debuggabl
 - **Mathematics Toolbox:** Scientific Calculator, Number Base Converter (`BIN`, `OCT`, `DEC`, `HEX`), dan Percentage Calculator.
 - **Networking Toolbox:** IPv4 Subnet Calculator (termasuk penjelasan `/31` RFC 3021 dan `/32`), CIDR Converter, Binary Networking Helper, Referensi Model OSI 7-Layer, dan Daftar Port TCP/UDP Umum.
 - **Unit Converter:** Konversi Panjang, Massa, Waktu, Suhu (dengan offset skala), Tekanan, dan Besaran Listrik (Kapasitansi, Frekuensi, Induktansi, Muatan).
+- **Welding Toolbox (Pengelasan):** *Electrode & Welding Time Estimator* (kebutuhan elektroda teoritis & fisik *ceiling*, sisa pakai di luar *stub end* default `50 mm`, dan estimasi waktu aktif) serta *Welding Travel Speed Calculator* (**Mode A**: kecepatan gerak terukur dalam `mm/s` & `mm/min`; **Mode B**: estimasi waktu aktif dari panjang total & kecepatan gerak). Kalkulator bersifat matematis murni tanpa rekomendasi parameter atau penilaian kualitas las.
 - **Engineering Library:** Kumpulan Formula, Referensi Komponen Elektronika, dan Modul Belajar ringkas offline dengan tautan langsung ke kalkulator terkait.
 - **Calculation History & Favorites:** Simpan riwayat secara manual lewat tombol **Save to History** (kapasitas maks. 200 entri dengan mekanisme FIFO, dilengkapi *Clear All History* dengan dialog konfirmasi).
 - **Settings & Full Backup/Restore:** Pilihan tema **Light / Dark / System**, pilihan bahasa & format angka, ekspor **Full Backup** ke JSON UTF-8 (`schemaVersion = 1`, maks. 5 MB), dan **Restore** atomik dalam transaksi Room dengan pratinjau serta konfirmasi pengguna.
