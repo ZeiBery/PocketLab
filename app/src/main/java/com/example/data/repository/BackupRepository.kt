@@ -6,9 +6,13 @@ import com.example.core.localization.AppLocale
 import com.example.core.localization.tr
 import com.example.data.local.CalculationHistoryEntity
 import com.example.data.local.FavoriteEntity
+import com.example.data.local.MeasurementEntryEntity
+import com.example.data.local.MeasurementLogEntity
 import com.example.data.local.PocketLabDatabase
 import com.example.data.models.BackupFavoriteItem
 import com.example.data.models.BackupHistoryItem
+import com.example.data.models.BackupMeasurementEntryItem
+import com.example.data.models.BackupMeasurementLogItem
 import com.example.data.models.BackupPayload
 import com.example.data.models.CalculationFieldItem
 import com.squareup.moshi.Moshi
@@ -26,9 +30,13 @@ data class BackupPreview(
     val payload: BackupPayload,
     val historyCount: Int,
     val favoritesCount: Int,
+    val measurementLogsCount: Int = 0,
+    val measurementEntriesCount: Int = 0,
     val exportedAt: String,
     val appVersion: String
-)
+) {
+    val schemaVersion: Int get() = payload.schemaVersion
+}
 
 class BackupRepository(
     private val database: PocketLabDatabase,
@@ -46,6 +54,7 @@ class BackupRepository(
         runCatching {
             val historyEntities = database.historyDao().getAllOnce()
             val favoriteEntities = database.favoriteDao().getAllOnce()
+            val logWithEntries = database.measurementLogDao().getAllLogsWithEntriesOnce()
 
             val payload = BackupPayload(
                 schemaVersion = SUPPORTED_SCHEMA_VERSION,
@@ -68,6 +77,31 @@ class BackupRepository(
                         itemType = it.itemType,
                         itemId = it.itemId,
                         createdAt = it.createdAt
+                    )
+                },
+                measurementLogs = logWithEntries.map { bundle ->
+                    val log = bundle.log
+                    BackupMeasurementLogItem(
+                        id = log.id,
+                        title = log.title,
+                        activityName = log.activityName,
+                        objectName = log.objectName,
+                        dateEpochMillis = log.dateEpochMillis,
+                        categoryId = log.categoryId,
+                        notes = log.notes,
+                        createdAt = log.createdAt,
+                        updatedAt = log.updatedAt,
+                        entries = bundle.sortedEntries.map { e ->
+                            BackupMeasurementEntryItem(
+                                id = e.id,
+                                logId = e.logId,
+                                label = e.label,
+                                value = e.value,
+                                unit = e.unit,
+                                notes = e.notes,
+                                sortOrder = e.sortOrder
+                            )
+                        }
                     )
                 }
             )
@@ -187,12 +221,12 @@ class BackupRepository(
                     )
                 )
 
-            if (payload.schemaVersion != SUPPORTED_SCHEMA_VERSION) {
+            if (payload.schemaVersion !in MIN_SUPPORTED_SCHEMA_VERSION..SUPPORTED_SCHEMA_VERSION) {
                 throw IllegalArgumentException(
                     tr(
                         locale,
-                        "Versi skema backup (${payload.schemaVersion}) tidak didukung. Diharapkan versi $SUPPORTED_SCHEMA_VERSION.",
-                        "Unsupported backup schemaVersion (${payload.schemaVersion}). Expected $SUPPORTED_SCHEMA_VERSION."
+                        "Versi skema backup (${payload.schemaVersion}) tidak didukung. Didukung versi $MIN_SUPPORTED_SCHEMA_VERSION–$SUPPORTED_SCHEMA_VERSION.",
+                        "Unsupported backup schemaVersion (${payload.schemaVersion}). Supported versions: $MIN_SUPPORTED_SCHEMA_VERSION–$SUPPORTED_SCHEMA_VERSION."
                     )
                 )
             }
@@ -232,10 +266,75 @@ class BackupRepository(
                 }
             }
 
+            val seenLogIds = HashSet<String>()
+            val seenEntryIds = HashSet<String>()
+            var totalEntries = 0
+            payload.measurementLogs.forEachIndexed { logIdx, log ->
+                if (log.id.isBlank() || log.title.isBlank()) {
+                    throw IllegalArgumentException(
+                        tr(
+                            locale,
+                            "Log pengukuran #${logIdx + 1} tidak memiliki ID atau judul yang valid.",
+                            "Measurement log #${logIdx + 1} is missing a valid ID or title."
+                        )
+                    )
+                }
+                if (!seenLogIds.add(log.id)) {
+                    throw IllegalArgumentException(
+                        tr(
+                            locale,
+                            "Ditemukan ID log pengukuran duplikat: ${log.id}.",
+                            "Duplicate measurement log ID found: ${log.id}."
+                        )
+                    )
+                }
+                log.entries.forEachIndexed { entryIdx, entry ->
+                    if (entry.id.isBlank() || entry.label.isBlank() || entry.unit.isBlank()) {
+                        throw IllegalArgumentException(
+                            tr(
+                                locale,
+                                "Baris pengukuran #${entryIdx + 1} pada log '${log.title}' tidak lengkap.",
+                                "Measurement entry #${entryIdx + 1} in log '${log.title}' is incomplete."
+                            )
+                        )
+                    }
+                    if (entry.logId != log.id) {
+                        throw IllegalArgumentException(
+                            tr(
+                                locale,
+                                "Baris pengukuran '${entry.label}' memiliki relasi parent log yang tidak cocok.",
+                                "Measurement entry '${entry.label}' has a mismatched parent logId."
+                            )
+                        )
+                    }
+                    if (!entry.value.isFinite()) {
+                        throw IllegalArgumentException(
+                            tr(
+                                locale,
+                                "Baris pengukuran '${entry.label}' memiliki nilai numerik tidak valid.",
+                                "Measurement entry '${entry.label}' has a non-finite numeric value."
+                            )
+                        )
+                    }
+                    if (!seenEntryIds.add(entry.id)) {
+                        throw IllegalArgumentException(
+                            tr(
+                                locale,
+                                "Ditemukan ID baris pengukuran duplikat: ${entry.id}.",
+                                "Duplicate measurement entry ID found: ${entry.id}."
+                            )
+                        )
+                    }
+                    totalEntries++
+                }
+            }
+
             BackupPreview(
                 payload = payload,
                 historyCount = payload.history.size.coerceAtMost(PocketLabDatabase.MAX_HISTORY_ENTRIES),
                 favoritesCount = payload.favorites.distinctBy { it.itemType to it.itemId }.size,
+                measurementLogsCount = payload.measurementLogs.size,
+                measurementEntriesCount = totalEntries,
                 exportedAt = payload.exportedAt,
                 appVersion = payload.appVersion
             )
@@ -270,16 +369,52 @@ class BackupRepository(
                     )
                 }
 
+            val logEntities = preview.payload.measurementLogs.map { log ->
+                MeasurementLogEntity(
+                    id = log.id,
+                    title = log.title.trim(),
+                    activityName = log.activityName?.trim()?.takeIf { it.isNotEmpty() },
+                    objectName = log.objectName?.trim()?.takeIf { it.isNotEmpty() },
+                    dateEpochMillis = log.dateEpochMillis,
+                    categoryId = log.categoryId?.trim()?.takeIf { it.isNotEmpty() },
+                    notes = log.notes?.trim()?.takeIf { it.isNotEmpty() },
+                    createdAt = log.createdAt,
+                    updatedAt = log.updatedAt
+                )
+            }
+
+            val validLogIds = logEntities.map { it.id }.toSet()
+            val entryEntities = preview.payload.measurementLogs.flatMap { log ->
+                log.entries.mapIndexedNotNull { idx, entry ->
+                    if (entry.logId != log.id || log.id !in validLogIds || !entry.value.isFinite()) {
+                        null
+                    } else {
+                        MeasurementEntryEntity(
+                            id = entry.id,
+                            logId = log.id,
+                            label = entry.label.trim(),
+                            value = entry.value,
+                            unit = entry.unit.trim(),
+                            notes = entry.notes?.trim()?.takeIf { it.isNotEmpty() },
+                            sortOrder = if (entry.sortOrder >= 0) entry.sortOrder else idx
+                        )
+                    }
+                }
+            }
+
             database.replaceAllDataAtomically(
                 history = historyEntities,
-                favorites = favoriteEntities
+                favorites = favoriteEntities,
+                measurementLogs = logEntities,
+                measurementEntries = entryEntities
             )
         }
     }
 
     companion object {
         const val MAX_BACKUP_BYTES = 5 * 1024 * 1024 // 5 MB
-        const val SUPPORTED_SCHEMA_VERSION = 1
+        const val MIN_SUPPORTED_SCHEMA_VERSION = 1
+        const val SUPPORTED_SCHEMA_VERSION = 2
 
         fun formatIso8601Utc(epochMillis: Long): String {
             val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US)

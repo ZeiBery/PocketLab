@@ -9,10 +9,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Assignment
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.outlined.Assignment
 import androidx.compose.material.icons.outlined.Build
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Home
@@ -35,6 +37,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -53,8 +56,13 @@ import com.example.ui.dashboard.DashboardScreen
 import com.example.ui.history.HistoryScreen
 import com.example.ui.library.ComponentDetailScreen
 import com.example.ui.library.FormulaDetailScreen
+import com.example.ui.library.LearnHubScreen
+import com.example.ui.library.LearningDetailScreen
 import com.example.ui.library.LearningModuleDetailScreen
 import com.example.ui.library.LibraryScreen
+import com.example.ui.measurement.MeasurementLogDetailScreen
+import com.example.ui.measurement.MeasurementLogEditorScreen
+import com.example.ui.measurement.MeasurementLogListScreen
 import com.example.ui.search.FavoritesScreen
 import com.example.ui.search.GlobalSearchScreen
 import com.example.ui.settings.SettingsScreen
@@ -72,6 +80,7 @@ private val topLevelDestinations = listOf(
     BottomNavDest(PocketLabRoutes.ROUTE_DASHBOARD, R.string.nav_dashboard, Icons.Filled.Home, Icons.Outlined.Home),
     BottomNavDest(PocketLabRoutes.ROUTE_TOOLS, R.string.nav_tools, Icons.Filled.Build, Icons.Outlined.Build),
     BottomNavDest(PocketLabRoutes.ROUTE_LIBRARY, R.string.nav_library, Icons.Filled.MenuBook, Icons.Outlined.MenuBook),
+    BottomNavDest(PocketLabRoutes.ROUTE_MEASUREMENT_LOGS, R.string.nav_measurements, Icons.Filled.Assignment, Icons.Outlined.Assignment),
     BottomNavDest(PocketLabRoutes.ROUTE_HISTORY, R.string.nav_history, Icons.Filled.History, Icons.Outlined.History)
 )
 
@@ -87,6 +96,7 @@ fun PocketLabApp(viewModel: PocketLabViewModel) {
     val showFormulasExpanded by viewModel.showFormulasExpanded.collectAsStateWithLifecycle()
     val historyItems by viewModel.historyItems.collectAsStateWithLifecycle()
     val favorites by viewModel.favorites.collectAsStateWithLifecycle()
+    val measurementLogs by viewModel.measurementLogs.collectAsStateWithLifecycle()
     val referenceState by viewModel.referenceState.collectAsStateWithLifecycle()
     val backupState by viewModel.backupState.collectAsStateWithLifecycle()
     val snackbarMessage by viewModel.snackbarMessage.collectAsStateWithLifecycle()
@@ -149,7 +159,13 @@ fun PocketLabApp(viewModel: PocketLabViewModel) {
                                         contentDescription = label
                                     )
                                 },
-                                label = { Text(label) },
+                                label = {
+                                    Text(
+                                        text = label,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                },
                                 modifier = Modifier.testTag("nav_${dest.route}")
                             )
                         }
@@ -192,6 +208,7 @@ fun PocketLabApp(viewModel: PocketLabViewModel) {
                             DashboardScreen(
                                 favorites = resolvedFavorites,
                                 historyCount = historyItems.size,
+                                measurementLogsCount = measurementLogs.size,
                                 onOpenSearch = { navController.navigate(PocketLabRoutes.ROUTE_SEARCH) },
                                 onOpenSettings = { navController.navigate(PocketLabRoutes.ROUTE_SETTINGS) },
                                 onOpenFavorites = { navController.navigate(PocketLabRoutes.ROUTE_FAVORITES) },
@@ -202,7 +219,9 @@ fun PocketLabApp(viewModel: PocketLabViewModel) {
                                     navController.navigate(PocketLabRoutes.toolDetail(toolId))
                                 },
                                 onOpenFavoriteItem = openResolvedFavorite,
-                                onOpenLibrary = { navigateTopLevel(PocketLabRoutes.ROUTE_LIBRARY) }
+                                onOpenLibrary = { navigateTopLevel(PocketLabRoutes.ROUTE_LIBRARY) },
+                                onOpenLearnHub = { navController.navigate(PocketLabRoutes.ROUTE_LEARN_HUB) },
+                                onOpenMeasurementLogs = { navigateTopLevel(PocketLabRoutes.ROUTE_MEASUREMENT_LOGS) }
                             )
                         }
 
@@ -254,6 +273,12 @@ fun PocketLabApp(viewModel: PocketLabViewModel) {
                                 onSaveHistory = { id, name, inputs, results, notes ->
                                     viewModel.saveToHistory(id, name, inputs, results, notes)
                                 },
+                                onOpenTool = { targetToolId ->
+                                    navController.navigate(PocketLabRoutes.toolDetail(targetToolId))
+                                },
+                                onOpenFormula = { formulaId ->
+                                    navController.navigate(PocketLabRoutes.formulaDetail(formulaId))
+                                },
                                 onNavigateBack = { navController.popBackStack() }
                             )
                         }
@@ -266,7 +291,8 @@ fun PocketLabApp(viewModel: PocketLabViewModel) {
                                 onToggleFavorite = { type, id -> viewModel.toggleFavorite(type, id) },
                                 onOpenFormula = { id -> navController.navigate(PocketLabRoutes.formulaDetail(id)) },
                                 onOpenComponent = { id -> navController.navigate(PocketLabRoutes.componentDetail(id)) },
-                                onOpenModule = { id -> navController.navigate(PocketLabRoutes.moduleDetail(id)) }
+                                onOpenModule = { id -> navController.navigate(PocketLabRoutes.moduleDetail(id)) },
+                                onOpenLearning = { id -> navController.navigate(PocketLabRoutes.learningDetail(id)) }
                             )
                         }
 
@@ -279,9 +305,13 @@ fun PocketLabApp(viewModel: PocketLabViewModel) {
                             val isFav = favorites.any { it.itemType == FavoriteItemTypes.FORMULA && it.itemId == id }
                             FormulaDetailScreen(
                                 formula = formula,
+                                allFormulas = referenceContent?.formulas.orEmpty(),
+                                learningContents = referenceContent?.learningContents.orEmpty(),
                                 isFavorite = isFav,
                                 onToggleFavorite = { viewModel.toggleFavorite(FavoriteItemTypes.FORMULA, id) },
                                 onOpenTool = { toolId -> navController.navigate(PocketLabRoutes.toolDetail(toolId)) },
+                                onOpenLearning = { learningId -> navController.navigate(PocketLabRoutes.learningDetail(learningId)) },
+                                onOpenFormula = { fId -> navController.navigate(PocketLabRoutes.formulaDetail(fId)) },
                                 onNavigateBack = { navController.popBackStack() }
                             )
                         }
@@ -319,6 +349,88 @@ fun PocketLabApp(viewModel: PocketLabViewModel) {
                             )
                         }
 
+                        composable(PocketLabRoutes.ROUTE_LEARN_HUB) {
+                            LearnHubScreen(
+                                referenceState = referenceState,
+                                onRetryLoad = { viewModel.loadReferences() },
+                                onOpenLearning = { id -> navController.navigate(PocketLabRoutes.learningDetail(id)) },
+                                onNavigateBack = { navController.popBackStack() }
+                            )
+                        }
+
+                        composable(
+                            route = PocketLabRoutes.ROUTE_LEARNING_DETAIL,
+                            arguments = listOf(navArgument("learningId") { type = NavType.StringType })
+                        ) { entry ->
+                            val id = entry.arguments?.getString("learningId").orEmpty()
+                            val learningItem = referenceContent?.learningContents?.find { it.id == id }
+                            LearningDetailScreen(
+                                learningItem = learningItem,
+                                allFormulas = referenceContent?.formulas.orEmpty(),
+                                onOpenTool = { toolId -> navController.navigate(PocketLabRoutes.toolDetail(toolId)) },
+                                onOpenFormula = { fId -> navController.navigate(PocketLabRoutes.formulaDetail(fId)) },
+                                onNavigateBack = { navController.popBackStack() }
+                            )
+                        }
+
+                        composable(PocketLabRoutes.ROUTE_MEASUREMENT_LOGS) {
+                            MeasurementLogListScreen(
+                                logs = measurementLogs,
+                                onCreateLog = { navController.navigate(PocketLabRoutes.ROUTE_MEASUREMENT_LOG_CREATE) },
+                                onOpenLog = { logId -> navController.navigate(PocketLabRoutes.measurementLogDetail(logId)) },
+                                onDeleteLog = { logId -> viewModel.deleteMeasurementLog(logId) }
+                            )
+                        }
+
+                        composable(
+                            route = PocketLabRoutes.ROUTE_MEASUREMENT_LOG_DETAIL,
+                            arguments = listOf(navArgument("logId") { type = NavType.StringType })
+                        ) { entry ->
+                            val logId = entry.arguments?.getString("logId").orEmpty()
+                            val item = measurementLogs.find { it.log.id == logId }
+                            MeasurementLogDetailScreen(
+                                logWithEntries = item,
+                                onEditLog = { id -> navController.navigate(PocketLabRoutes.measurementLogEdit(id)) },
+                                onDeleteLog = { id ->
+                                    viewModel.deleteMeasurementLog(id) {
+                                        navController.popBackStack()
+                                    }
+                                },
+                                onNavigateBack = { navController.popBackStack() }
+                            )
+                        }
+
+                        composable(PocketLabRoutes.ROUTE_MEASUREMENT_LOG_CREATE) {
+                            MeasurementLogEditorScreen(
+                                existingLog = null,
+                                onSave = { log, entries ->
+                                    viewModel.saveMeasurementLog(log, entries) { savedId ->
+                                        navController.navigate(PocketLabRoutes.measurementLogDetail(savedId)) {
+                                            popUpTo(PocketLabRoutes.ROUTE_MEASUREMENT_LOG_CREATE) { inclusive = true }
+                                        }
+                                    }
+                                },
+                                onNavigateBack = { navController.popBackStack() }
+                            )
+                        }
+
+                        composable(
+                            route = PocketLabRoutes.ROUTE_MEASUREMENT_LOG_EDIT,
+                            arguments = listOf(navArgument("logId") { type = NavType.StringType })
+                        ) { entry ->
+                            val logId = entry.arguments?.getString("logId").orEmpty()
+                            val item = measurementLogs.find { it.log.id == logId }
+                            MeasurementLogEditorScreen(
+                                existingLog = item,
+                                onSave = { log, entries ->
+                                    viewModel.saveMeasurementLog(log, entries) {
+                                        navController.popBackStack()
+                                    }
+                                },
+                                onNavigateBack = { navController.popBackStack() }
+                            )
+                        }
+
                         composable(PocketLabRoutes.ROUTE_HISTORY) {
                             HistoryScreen(
                                 items = historyItems,
@@ -337,6 +449,7 @@ fun PocketLabApp(viewModel: PocketLabViewModel) {
                                 onOpenFormula = { id -> navController.navigate(PocketLabRoutes.formulaDetail(id)) },
                                 onOpenComponent = { id -> navController.navigate(PocketLabRoutes.componentDetail(id)) },
                                 onOpenModule = { id -> navController.navigate(PocketLabRoutes.moduleDetail(id)) },
+                                onOpenLearning = { id -> navController.navigate(PocketLabRoutes.learningDetail(id)) },
                                 onNavigateBack = { navController.popBackStack() }
                             )
                         }
@@ -358,6 +471,7 @@ fun PocketLabApp(viewModel: PocketLabViewModel) {
                                 showFormulasExpanded = showFormulasExpanded,
                                 historyCount = historyItems.size,
                                 favoritesCount = favorites.size,
+                                measurementLogsCount = measurementLogs.size,
                                 backupState = backupState,
                                 onSetThemeMode = { viewModel.setThemeMode(it) },
                                 onSetAppLanguage = { viewModel.setAppLanguage(it) },

@@ -65,6 +65,7 @@ fun SettingsScreen(
     showFormulasExpanded: Boolean,
     historyCount: Int,
     favoritesCount: Int,
+    measurementLogsCount: Int = 0,
     backupState: BackupUiState,
     onSetThemeMode: (ThemeMode) -> Unit,
     onSetAppLanguage: (AppLanguage) -> Unit,
@@ -194,7 +195,7 @@ fun SettingsScreen(
                     }
                 }
 
-                // Full Backup & Restore (JSON UTF-8, schemaVersion = 1, max 5 MB)
+                // Full Backup & Restore (JSON UTF-8, schemaVersion = 2, max 5 MB; backward-compatible with v1)
                 Card(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
@@ -205,8 +206,8 @@ fun SettingsScreen(
                         Text(
                             text = tr(
                                 locale,
-                                "Ekspor semua riwayat tersimpan ($historyCount) dan favorit ($favoritesCount) ke berkas JSON UTF-8 terstruktur (maks 5 MB, schemaVersion = 1). Simpan berkas cadangan di lokasi aman.",
-                                "Export all saved history ($historyCount) and favorites ($favoritesCount) to a structured UTF-8 JSON file (max 5 MB, schemaVersion = 1). Store your backup file securely."
+                                "Ekspor semua riwayat ($historyCount), favorit ($favoritesCount), dan catatan pengukuran ($measurementLogsCount) ke JSON UTF-8 (maks 5 MB, schemaVersion = 2; tetap kompatibel memulihkan cadangan v1).",
+                                "Export all saved history ($historyCount), favorites ($favoritesCount), and measurement logs ($measurementLogsCount) to UTF-8 JSON (max 5 MB, schemaVersion = 2; also restores v1 backups)."
                             ),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -233,7 +234,7 @@ fun SettingsScreen(
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             Button(
                                 onClick = {
-                                    exportLauncher.launch("pocketlab_backup_v1.json")
+                                    exportLauncher.launch("pocketlab_backup_v2.json")
                                 },
                                 modifier = Modifier
                                     .weight(1f)
@@ -272,8 +273,8 @@ fun SettingsScreen(
                         Text(
                             text = tr(
                                 locale,
-                                "Riwayat Tersimpan: $historyCount / ${PocketLabDatabase.MAX_HISTORY_ENTRIES} (FIFO)\nFavorit Tersemat: $favoritesCount\nRiwayat hanya disimpan manual melalui 'Simpan ke Riwayat'.",
-                                "Saved History: $historyCount / ${PocketLabDatabase.MAX_HISTORY_ENTRIES} (FIFO)\nPinned Favorites: $favoritesCount\nHistory is only saved manually via 'Save to History'."
+                                "Riwayat Tersimpan: $historyCount / ${PocketLabDatabase.MAX_HISTORY_ENTRIES} (FIFO)\nFavorit Tersemat: $favoritesCount\nCatatan Pengukuran: $measurementLogsCount\nRiwayat hanya disimpan manual melalui 'Simpan ke Riwayat'.",
+                                "Saved History: $historyCount / ${PocketLabDatabase.MAX_HISTORY_ENTRIES} (FIFO)\nPinned Favorites: $favoritesCount\nMeasurement Logs: $measurementLogsCount\nHistory is only saved manually via 'Save to History'."
                             ),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -368,15 +369,15 @@ fun SettingsScreen(
                         title = tr(locale, "Peringatan: Strategi Penggantian", "Warning: Replace Strategy"),
                         message = tr(
                             locale,
-                            "Seluruh riwayat ($historyCount) dan favorit ($favoritesCount) lokal saat ini akan diganti secara atomik.",
-                            "All current local history ($historyCount) and favorites ($favoritesCount) will be replaced atomically."
+                            "Seluruh riwayat ($historyCount), favorit ($favoritesCount), dan catatan pengukuran ($measurementLogsCount) lokal saat ini akan diganti secara atomik.",
+                            "All current local history ($historyCount), favorites ($favoritesCount), and measurement logs ($measurementLogsCount) will be replaced atomically."
                         )
                     )
                     Text(
                         text = tr(
                             locale,
-                            "Ringkasan Cadangan:\n• Entri riwayat: ${preview.historyCount}\n• Favorit: ${preview.favoritesCount}\n• Diekspor pada: ${preview.exportedAt}\n• Versi aplikasi: ${preview.appVersion}",
-                            "Backup Summary:\n• History entries: ${preview.historyCount}\n• Favorites: ${preview.favoritesCount}\n• Exported at: ${preview.exportedAt}\n• App version: ${preview.appVersion}"
+                            "Ringkasan Cadangan (v${preview.schemaVersion}):\n• Entri riwayat: ${preview.historyCount}\n• Favorit: ${preview.favoritesCount}\n• Catatan pengukuran: ${preview.measurementLogsCount} (${preview.measurementEntriesCount} baris)\n• Diekspor pada: ${preview.exportedAt}\n• Versi aplikasi: ${preview.appVersion}",
+                            "Backup Summary (v${preview.schemaVersion}):\n• History entries: ${preview.historyCount}\n• Favorites: ${preview.favoritesCount}\n• Measurement logs: ${preview.measurementLogsCount} (${preview.measurementEntriesCount} rows)\n• Exported at: ${preview.exportedAt}\n• App version: ${preview.appVersion}"
                         ),
                         style = MaterialTheme.typography.bodySmall
                     )

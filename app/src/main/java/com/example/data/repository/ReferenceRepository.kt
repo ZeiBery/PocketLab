@@ -3,6 +3,7 @@ package com.example.data.repository
 import android.content.Context
 import com.example.data.models.ComponentItem
 import com.example.data.models.FormulaItem
+import com.example.data.models.LearningContentItem
 import com.example.data.models.LearningModuleItem
 import com.example.data.models.NetworkPortItem
 import com.example.data.models.NetworkReferencesBundle
@@ -17,7 +18,8 @@ data class ReferenceContent(
     val components: List<ComponentItem>,
     val learningModules: List<LearningModuleItem>,
     val osiLayers: List<OsiLayerItem>,
-    val commonPorts: List<NetworkPortItem>
+    val commonPorts: List<NetworkPortItem>,
+    val learningContents: List<LearningContentItem> = emptyList()
 )
 
 class ReferenceRepository(
@@ -34,13 +36,15 @@ class ReferenceRepository(
             val components = readAssetList<ComponentItem>("components.json")
             val modules = readAssetList<LearningModuleItem>("learning_modules.json")
             val networkBundle = readAssetObject<NetworkReferencesBundle>("network_references.json")
+            val learningContents = readAssetList<LearningContentItem>("learning_content.json")
 
             ReferenceContent(
                 formulas = formulas,
                 components = components,
                 learningModules = modules,
                 osiLayers = networkBundle.osiLayers.sortedByDescending { it.layerNumber },
-                commonPorts = networkBundle.commonPorts.sortedBy { it.port }
+                commonPorts = networkBundle.commonPorts.sortedBy { it.port },
+                learningContents = learningContents
             ).also { cached = it }
         }
     }

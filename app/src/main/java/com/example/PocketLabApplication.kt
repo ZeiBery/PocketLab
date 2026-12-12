@@ -6,6 +6,7 @@ import com.example.data.local.UserPreferencesDataStore
 import com.example.data.repository.BackupRepository
 import com.example.data.repository.FavoriteRepository
 import com.example.data.repository.HistoryRepository
+import com.example.data.repository.MeasurementLogRepository
 import com.example.data.repository.ReferenceRepository
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
@@ -31,6 +32,10 @@ class PocketLabApplication : Application() {
 
     val favoriteRepository: FavoriteRepository by lazy {
         FavoriteRepository(database.favoriteDao())
+    }
+
+    val measurementLogRepository: MeasurementLogRepository by lazy {
+        MeasurementLogRepository(database.measurementLogDao())
     }
 
     val backupRepository: BackupRepository by lazy {

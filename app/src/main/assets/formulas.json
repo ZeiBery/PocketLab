@@ -5,6 +5,8 @@
     "title_en": "Ohm's Law",
     "domain_id": "Elektronika",
     "domain_en": "Electronics",
+    "categoryId": "electronics",
+    "difficulty": "beginner",
     "expression": "V = I × R",
     "variables": [
       { "symbol": "V", "name_id": "Tegangan (Beda Potensial)", "name_en": "Voltage (Potential Difference)", "unit": "V (Volts)" },
@@ -13,7 +15,13 @@
     ],
     "explanation_id": "Menyatakan bahwa arus pada resistor linear ideal berbanding lurus dengan tegangan dan berbanding terbalik dengan hambatannya.",
     "explanation_en": "States that current through an ideal linear resistor is directly proportional to the voltage across it and inversely proportional to its resistance.",
-    "relatedToolId": "calc_ohms_law"
+    "keywords_id": ["ohm", "tegangan", "arus", "hambatan", "resistor", "dc"],
+    "keywords_en": ["ohm", "voltage", "current", "resistance", "resistor", "dc"],
+    "academicContext_id": "Digunakan pada analisis rangkaian DC dasar untuk mencari salah satu nilai V, I, atau R ketika dua nilai lainnya diketahui.",
+    "academicContext_en": "Used in foundational DC circuit analysis to solve for V, I, or R when any two quantities are known.",
+    "learningContentId": "learn_ohms_law",
+    "relatedToolId": "calc_ohms_law",
+    "relatedFormulaIds": ["form_dc_power", "form_voltage_divider", "form_led_resistor"]
   },
   {
     "id": "form_dc_power",
@@ -21,6 +29,8 @@
     "title_en": "DC Electrical Power",
     "domain_id": "Elektronika",
     "domain_en": "Electronics",
+    "categoryId": "electronics",
+    "difficulty": "beginner",
     "expression": "P = V × I = I² × R = V² / R",
     "variables": [
       { "symbol": "P", "name_id": "Daya Listrik", "name_en": "Electrical Power", "unit": "W (Watts)" },
@@ -30,7 +40,13 @@
     ],
     "explanation_id": "Laju transfer atau disipasi energi listrik menjadi panas pada beban resistif DC.",
     "explanation_en": "Rate at which electrical energy is transferred or dissipated as heat in a DC resistive load.",
-    "relatedToolId": "calc_power"
+    "keywords_id": ["daya", "watt", "disipasi", "panas", "listrik dc"],
+    "keywords_en": ["power", "watt", "dissipation", "heat", "dc power"],
+    "academicContext_id": "Digunakan saat memeriksa kapasitas daya beban atau rating watt resistor pada rangkaian praktik.",
+    "academicContext_en": "Used when checking load power demand or resistor wattage dissipation in lab circuits.",
+    "learningContentId": "learn_dc_power",
+    "relatedToolId": "calc_power",
+    "relatedFormulaIds": ["form_ohms_law", "form_electrical_energy"]
   },
   {
     "id": "form_voltage_divider",
@@ -38,6 +54,8 @@
     "title_en": "Resistive Voltage Divider",
     "domain_id": "Elektronika",
     "domain_en": "Electronics",
+    "categoryId": "electronics",
+    "difficulty": "beginner",
     "expression": "Vout = Vin × (R2 / (R1 + R2))",
     "variables": [
       { "symbol": "Vout", "name_id": "Tegangan Keluaran", "name_en": "Output Voltage", "unit": "V (Volts)" },
@@ -47,7 +65,13 @@
     ],
     "explanation_id": "Menghasilkan tegangan keluaran berupa pecahan dari tegangan masukan. Mengasumsikan arus beban pada Vout sangat kecil.",
     "explanation_en": "Produces an output voltage that is a fraction of its input voltage. Assumes negligible load current drawn from Vout.",
-    "relatedToolId": "calc_voltage_divider"
+    "keywords_id": ["pembagi tegangan", "vout", "vin", "sensor", "adc"],
+    "keywords_en": ["voltage divider", "vout", "vin", "sensor", "adc"],
+    "academicContext_id": "Sering digunakan untuk menurunkan tegangan sinyal referensi atau membaca sensor resistif seperti LDR dan termistor.",
+    "academicContext_en": "Commonly used for scaling reference signal voltages or reading resistive sensors such as LDRs and thermistors.",
+    "learningContentId": "learn_voltage_divider",
+    "relatedToolId": "calc_voltage_divider",
+    "relatedFormulaIds": ["form_ohms_law", "form_resistors_series"]
   },
   {
     "id": "form_resistors_series",
@@ -55,6 +79,8 @@
     "title_en": "Resistors in Series",
     "domain_id": "Elektronika",
     "domain_en": "Electronics",
+    "categoryId": "electronics",
+    "difficulty": "beginner",
     "expression": "R_total = R1 + R2 + ... + Rn",
     "variables": [
       { "symbol": "R_total", "name_id": "Resistansi Total Ekuivalen", "name_en": "Total Equivalent Resistance", "unit": "Ω (Ohms)" },
@@ -62,7 +88,13 @@
     ],
     "explanation_id": "Pada rangkaian seri, arus yang sama mengalir melewati setiap resistor sehingga nilai hambatannya dijumlahkan langsung.",
     "explanation_en": "In a series chain, the same current flows through every resistor, so their resistances add linearly.",
-    "relatedToolId": "calc_resistor_network"
+    "keywords_id": ["resistor seri", "ekuivalen", "hambatan total"],
+    "keywords_en": ["series resistors", "equivalent", "total resistance"],
+    "academicContext_id": "Dipakai dalam praktikum rangkaian dasar untuk menggabungkan beberapa resistor agar memperoleh hambatan yang lebih besar.",
+    "academicContext_en": "Used in basic circuit labs to combine multiple resistors for a higher total resistance.",
+    "learningContentId": "learn_resistors_series",
+    "relatedToolId": "calc_resistor_network",
+    "relatedFormulaIds": ["form_resistors_parallel", "form_ohms_law"]
   },
   {
     "id": "form_resistors_parallel",
@@ -70,6 +102,8 @@
     "title_en": "Resistors in Parallel",
     "domain_id": "Elektronika",
     "domain_en": "Electronics",
+    "categoryId": "electronics",
+    "difficulty": "beginner",
     "expression": "1 / R_total = 1/R1 + 1/R2 + ... + 1/Rn",
     "variables": [
       { "symbol": "R_total", "name_id": "Resistansi Total Ekuivalen", "name_en": "Total Equivalent Resistance", "unit": "Ω (Ohms)" },
@@ -77,7 +111,13 @@
     ],
     "explanation_id": "Cabang paralel memiliki tegangan yang sama. Resistansi total selalu lebih kecil daripada resistor cabang terkecil.",
     "explanation_en": "Parallel branches share the same voltage. Total resistance is always smaller than the smallest individual branch resistor.",
-    "relatedToolId": "calc_resistor_network"
+    "keywords_id": ["resistor paralel", "cabang", "konduktansi", "ekuivalen"],
+    "keywords_en": ["parallel resistors", "branch", "conductance", "equivalent"],
+    "academicContext_id": "Membantu memahami pembagian arus antar cabang paralel serta penyederhanaan jaringan resistor.",
+    "academicContext_en": "Helps analyze current division across parallel branches and simplify resistor networks.",
+    "learningContentId": "learn_resistors_parallel",
+    "relatedToolId": "calc_resistor_network",
+    "relatedFormulaIds": ["form_resistors_series", "form_ohms_law"]
   },
   {
     "id": "form_led_resistor",
@@ -85,6 +125,8 @@
     "title_en": "LED Current-Limiting Resistor",
     "domain_id": "Elektronika",
     "domain_en": "Electronics",
+    "categoryId": "electronics",
+    "difficulty": "beginner",
     "expression": "R = (Vs − Vf) / If",
     "variables": [
       { "symbol": "R", "name_id": "Resistansi Pembatas", "name_en": "Limiting Resistance", "unit": "Ω (Ohms)" },
@@ -94,7 +136,13 @@
     ],
     "explanation_id": "Melindungi LED dari arus berlebih dengan menjatuhkan sisa tegangan sumber (Vs − Vf) pada resistor seri.",
     "explanation_en": "Protects an LED from excessive current by dropping the remaining supply voltage (Vs − Vf) across a series resistor.",
-    "relatedToolId": "calc_led_resistor"
+    "keywords_id": ["led", "dioda", "resistor pembatas", "forward voltage"],
+    "keywords_en": ["led", "diode", "current limiting resistor", "forward voltage"],
+    "academicContext_id": "Latihan klasik elektronika dasar untuk menerapkan Hukum Ohm pada komponen semikonduktor non-linear sederhana.",
+    "academicContext_en": "Classic introductory electronics exercise applying Ohm's Law alongside a simple LED forward drop.",
+    "learningContentId": "learn_led_resistor",
+    "relatedToolId": "calc_led_resistor",
+    "relatedFormulaIds": ["form_ohms_law", "form_dc_power"]
   },
   {
     "id": "form_capacitor_reactance",
@@ -102,6 +150,8 @@
     "title_en": "Capacitive Reactance",
     "domain_id": "Elektronika",
     "domain_en": "Electronics",
+    "categoryId": "electronics",
+    "difficulty": "intermediate",
     "expression": "Xc = 1 / (2π × f × C)",
     "variables": [
       { "symbol": "Xc", "name_id": "Reaktansi Kapasitif", "name_en": "Capacitive Reactance", "unit": "Ω (Ohms)" },
@@ -110,7 +160,13 @@
     ],
     "explanation_id": "Hambatan kapasitor terhadap arus bolak-balik (AC). Reaktansi menurun saat frekuensi atau kapasitansi meningkat.",
     "explanation_en": "Opposition of a capacitor to alternating current. Reactance decreases as frequency or capacitance increases.",
-    "relatedToolId": "calc_unit_converter"
+    "keywords_id": ["kapasitor", "reaktansi", "ac", "frekuensi", "filter"],
+    "keywords_en": ["capacitor", "reactance", "ac", "frequency", "filter"],
+    "academicContext_id": "Materi analisis rangkaian AC dan rangkaian filter pasif tingkat menengah.",
+    "academicContext_en": "Intermediate AC circuit analysis and passive filter study topic.",
+    "learningContentId": "learn_capacitor_reactance",
+    "relatedToolId": "calc_unit_converter",
+    "relatedFormulaIds": ["form_rc_time_constant"]
   },
   {
     "id": "form_rc_time_constant",
@@ -118,6 +174,8 @@
     "title_en": "RC Time Constant",
     "domain_id": "Elektronika",
     "domain_en": "Electronics",
+    "categoryId": "electronics",
+    "difficulty": "intermediate",
     "expression": "τ = R × C",
     "variables": [
       { "symbol": "τ", "name_id": "Konstanta Waktu", "name_en": "Time Constant", "unit": "s (Seconds)" },
@@ -126,14 +184,22 @@
     ],
     "explanation_id": "Waktu yang dibutuhkan kapasitor pada rangkaian RC untuk mengisi hingga ~63,2% tegangan sumber (atau mengosong hingga ~36,8%).",
     "explanation_en": "Time required for a capacitor in an RC circuit to charge to ~63.2% of the supply voltage (or discharge to ~36.8%).",
-    "relatedToolId": null
+    "keywords_id": ["rc", "tau", "konstanta waktu", "kapasitor", "timing"],
+    "keywords_en": ["rc", "tau", "time constant", "capacitor", "timing"],
+    "academicContext_id": "Formula referensi untuk memahami respons transien pengisian/pengosongan kapasitor serta rangkaian penunda sederhana.",
+    "academicContext_en": "Reference formula for understanding capacitor charge/discharge transient response and basic timing circuits.",
+    "learningContentId": "learn_rc_time_constant",
+    "relatedToolId": null,
+    "relatedFormulaIds": ["form_capacitor_reactance"]
   },
   {
     "id": "form_electrical_energy",
     "title_id": "Energi Listrik",
     "title_en": "Electrical Energy",
-    "domain_id": "Listrik",
+    "domain_id": "Ketenagalistrikan",
     "domain_en": "Electrical",
+    "categoryId": "electrical",
+    "difficulty": "beginner",
     "expression": "E = P × t",
     "variables": [
       { "symbol": "E", "name_id": "Energi Listrik", "name_en": "Electrical Energy", "unit": "Wh / kWh / J" },
@@ -142,14 +208,22 @@
     ],
     "explanation_id": "1 kWh setara dengan 1.000 watt yang digunakan selama 1 jam, atau sama dengan 3.600.000 Joule (3,6 MJ).",
     "explanation_en": "1 kWh equals 1,000 watts sustained for 1 hour, which is equivalent to 3,600,000 Joules (3.6 MJ).",
-    "relatedToolId": "calc_energy"
+    "keywords_id": ["energi", "kwh", "wh", "joule", "konsumsi listrik"],
+    "keywords_en": ["energy", "kwh", "wh", "joule", "electricity consumption"],
+    "academicContext_id": "Membedakan konsep daya sesaat (Watt) dengan total energi terpakai selama durasi waktu (Wh/kWh/Joule).",
+    "academicContext_en": "Distinguishes instantaneous power (Watts) from cumulative energy consumed over time (Wh/kWh/Joules).",
+    "learningContentId": "learn_electrical_energy",
+    "relatedToolId": "calc_energy",
+    "relatedFormulaIds": ["form_dc_power", "form_battery_runtime"]
   },
   {
     "id": "form_battery_runtime",
     "title_id": "Estimasi Waktu Pakai Baterai",
     "title_en": "Battery Runtime Estimate",
-    "domain_id": "Listrik",
+    "domain_id": "Ketenagalistrikan",
     "domain_en": "Electrical",
+    "categoryId": "electrical",
+    "difficulty": "beginner",
     "expression": "t = (C / I_load) × η",
     "variables": [
       { "symbol": "t", "name_id": "Estimasi Durasi", "name_en": "Estimated Runtime", "unit": "h (Hours)" },
@@ -159,14 +233,22 @@
     ],
     "explanation_id": "Menerapkan faktor penurunan efisiensi (umumnya 80–90%) untuk memperhitungkan rugi regulator, jatuh tegangan, dan batas cutoff.",
     "explanation_en": "Applies a realistic derating factor (typically 80–90%) to account for converter losses, voltage sag, and cutoff limits.",
-    "relatedToolId": "calc_battery_runtime"
+    "keywords_id": ["baterai", "mah", "ah", "durasi", "efisiensi"],
+    "keywords_en": ["battery", "mah", "ah", "runtime", "efficiency"],
+    "academicContext_id": "Digunakan dalam studi sistem catu daya portabel untuk memperkirakan durasi operasi berdasarkan kapasitas muatan baterai.",
+    "academicContext_en": "Used in portable power system exercises to estimate operating duration from battery charge capacity.",
+    "learningContentId": "learn_battery_runtime",
+    "relatedToolId": "calc_battery_runtime",
+    "relatedFormulaIds": ["form_electrical_energy", "form_dc_voltage_drop"]
   },
   {
     "id": "form_dc_voltage_drop",
     "title_id": "Jatuh Tegangan Kabel DC 2-Kawat",
     "title_en": "DC 2-Wire Voltage Drop",
-    "domain_id": "Listrik",
+    "domain_id": "Ketenagalistrikan",
     "domain_en": "Electrical",
+    "categoryId": "electrical",
+    "difficulty": "intermediate",
     "expression": "V_drop = I × (2 × L × ρ / A)",
     "variables": [
       { "symbol": "V_drop", "name_id": "Jatuh Tegangan", "name_en": "Voltage Drop", "unit": "V (Volts)" },
@@ -177,7 +259,37 @@
     ],
     "explanation_id": "Menghitung tegangan yang hilang sepanjang jalur suplai dan jalur kembali pada kabel DC.",
     "explanation_en": "Calculates voltage lost across both supply and return conductors in a DC cable run.",
-    "relatedToolId": "calc_voltage_drop"
+    "keywords_id": ["jatuh tegangan", "kabel", "penampang", "resistivitas", "dc"],
+    "keywords_en": ["voltage drop", "cable", "cross section", "resistivity", "dc"],
+    "academicContext_id": "Menunjukkan hubungan antara panjang kabel, luas penampang konduktor, dan penurunan tegangan pada beban.",
+    "academicContext_en": "Demonstrates how cable length and conductor cross-section affect voltage loss at the load.",
+    "learningContentId": "learn_dc_voltage_drop",
+    "relatedToolId": "calc_voltage_drop",
+    "relatedFormulaIds": ["form_ohms_law", "form_dc_power"]
+  },
+  {
+    "id": "form_three_phase_apparent_power",
+    "title_id": "Daya Semu Listrik 3-Fasa",
+    "title_en": "Three-Phase Apparent Power",
+    "domain_id": "Ketenagalistrikan",
+    "domain_en": "Electrical",
+    "categoryId": "electrical",
+    "difficulty": "advanced",
+    "expression": "S = √3 × V_L × I_L",
+    "variables": [
+      { "symbol": "S", "name_id": "Daya Semu", "name_en": "Apparent Power", "unit": "VA (Volt-Amperes)" },
+      { "symbol": "V_L", "name_id": "Tegangan Antar Fasa (Line-to-Line)", "name_en": "Line-to-Line Voltage", "unit": "V (Volts)" },
+      { "symbol": "I_L", "name_id": "Arus Fasa (Line Current)", "name_en": "Line Current", "unit": "A (Amperes)" }
+    ],
+    "explanation_id": "Menghitung daya semu total pada sistem tenaga listrik 3-fasa seimbang menggunakan faktor akar 3.",
+    "explanation_en": "Calculates total apparent power in a balanced three-phase AC power system using the square-root-of-3 factor.",
+    "keywords_id": ["3 fasa", "tiga fasa", "daya semu", "va", "kva"],
+    "keywords_en": ["three phase", "apparent power", "va", "kva", "line voltage"],
+    "academicContext_id": "Referensi teori sistem tenaga 3-fasa tingkat lanjut untuk membandingkan daya semu (VA) terhadap daya aktif (W).",
+    "academicContext_en": "Advanced three-phase power systems reference comparing apparent power (VA) with real power (W).",
+    "learningContentId": null,
+    "relatedToolId": null,
+    "relatedFormulaIds": ["form_dc_power", "form_electrical_energy"]
   },
   {
     "id": "form_ipv4_hosts",
@@ -185,6 +297,8 @@
     "title_en": "IPv4 Usable Hosts",
     "domain_id": "Jaringan",
     "domain_en": "Networking",
+    "categoryId": "networking",
+    "difficulty": "intermediate",
     "expression": "Hosts = 2^(32 − prefix) − 2",
     "variables": [
       { "symbol": "prefix", "name_id": "Prefix Subnet CIDR", "name_en": "CIDR Subnet Prefix", "unit": "bits (0–32)" },
@@ -192,7 +306,13 @@
     ],
     "explanation_id": "Mengurangi alamat network dan broadcast untuk prefix /0 hingga /30. Pengecualian: /31 menyediakan 2 alamat point-to-point (RFC 3021) dan /32 adalah 1 host tunggal.",
     "explanation_en": "Subtracts the network address and broadcast address for prefixes /0 through /30. Exceptions: /31 provides 2 host links (RFC 3021) and /32 represents 1 host.",
-    "relatedToolId": "calc_ipv4_subnet"
+    "keywords_id": ["ipv4", "subnet", "cidr", "host", "network", "broadcast"],
+    "keywords_en": ["ipv4", "subnet", "cidr", "hosts", "network", "broadcast"],
+    "academicContext_id": "Dasar perencanaan pengalamatan IPv4 pada mata pelajaran Teknik Komputer dan Jaringan.",
+    "academicContext_en": "Foundational IPv4 addressing calculation for computer networking coursework.",
+    "learningContentId": "learn_ipv4_hosts",
+    "relatedToolId": "calc_ipv4_subnet",
+    "relatedFormulaIds": ["form_number_base_conversion"]
   },
   {
     "id": "form_celsius_fahrenheit",
@@ -200,6 +320,8 @@
     "title_en": "Temperature Offset Conversion",
     "domain_id": "Fisika & Satuan",
     "domain_en": "Physics & Units",
+    "categoryId": "laboratory",
+    "difficulty": "beginner",
     "expression": "°F = (°C × 9/5) + 32  |  K = °C + 273.15",
     "variables": [
       { "symbol": "°C", "name_id": "Derajat Celcius", "name_en": "Degrees Celsius", "unit": "°C" },
@@ -208,7 +330,37 @@
     ],
     "explanation_id": "Berbeda dengan panjang atau massa, skala suhu memiliki titik nol (offset) yang berbeda selain faktor skala.",
     "explanation_en": "Unlike length or mass, temperature scales have different zero offsets in addition to scale factors.",
-    "relatedToolId": "calc_unit_converter"
+    "keywords_id": ["suhu", "celcius", "fahrenheit", "kelvin", "konversi", "offset"],
+    "keywords_en": ["temperature", "celsius", "fahrenheit", "kelvin", "conversion", "offset"],
+    "academicContext_id": "Mempelajari konversi satuan yang memiliki pergeseran titik nol (affine transformation) di laboratorium fisika dan bengkel.",
+    "academicContext_en": "Teaches unit conversion involving zero-point offsets in physics and workshop labs.",
+    "learningContentId": "learn_celsius_fahrenheit",
+    "relatedToolId": "calc_unit_converter",
+    "relatedFormulaIds": ["form_si_prefix_scaling"]
+  },
+  {
+    "id": "form_si_prefix_scaling",
+    "title_id": "Skala Prefiks Satuan SI",
+    "title_en": "SI Unit Prefix Scaling",
+    "domain_id": "Fisika & Satuan",
+    "domain_en": "Physics & Units",
+    "categoryId": "mathematics",
+    "difficulty": "beginner",
+    "expression": "Value_target = Value_source × 10^(exp_source − exp_target)",
+    "variables": [
+      { "symbol": "Value", "name_id": "Nilai Besaran", "name_en": "Quantity Value", "unit": "Unit" },
+      { "symbol": "exp_source", "name_id": "Eksponen Prefiks Awal", "name_en": "Source Prefix Exponent", "unit": "10^n" },
+      { "symbol": "exp_target", "name_id": "Eksponen Prefiks Tujuan", "name_en": "Target Prefix Exponent", "unit": "10^m" }
+    ],
+    "explanation_id": "Mengubah besaran teknik antar orde pangkat 10 seperti mikro (10⁻⁶), mili (10⁻³), kilo (10³), dan mega (10⁶).",
+    "explanation_en": "Converts engineering quantities across powers of 10 such as micro (10⁻⁶), milli (10⁻³), kilo (10³), and mega (10⁶).",
+    "keywords_id": ["prefiks", "si", "mili", "mikro", "kilo", "mega", "konversi"],
+    "keywords_en": ["prefix", "si", "milli", "micro", "kilo", "mega", "conversion"],
+    "academicContext_id": "Wajib dikuasai agar tidak salah satuan saat memasukkan nilai mA, kΩ, atau µF ke dalam rumus teknik.",
+    "academicContext_en": "Essential for preventing order-of-magnitude errors when substituting mA, kΩ, or µF into engineering formulas.",
+    "learningContentId": "learn_si_prefix_scaling",
+    "relatedToolId": "calc_si_prefix",
+    "relatedFormulaIds": ["form_celsius_fahrenheit", "form_ohms_law"]
   },
   {
     "id": "form_percent_change",
@@ -216,6 +368,8 @@
     "title_en": "Percentage Change",
     "domain_id": "Matematika",
     "domain_en": "Mathematics",
+    "categoryId": "mathematics",
+    "difficulty": "beginner",
     "expression": "%Δ = ((New − Old) / |Old|) × 100%",
     "variables": [
       { "symbol": "Old", "name_id": "Nilai Awal", "name_en": "Baseline Value", "unit": "-" },
@@ -224,6 +378,112 @@
     ],
     "explanation_id": "Mengukur kenaikan atau penurunan relatif terhadap nilai referensi awal.",
     "explanation_en": "Measures relative increase or decrease compared to an initial reference quantity.",
-    "relatedToolId": "calc_percentage"
+    "keywords_id": ["persen", "perubahan", "rasio", "selisih", "matematika"],
+    "keywords_en": ["percent", "change", "ratio", "difference", "mathematics"],
+    "academicContext_id": "Digunakan untuk menghitung persentase selisih pengukuran praktik terhadap nilai acuan atau perubahan besaran.",
+    "academicContext_en": "Used to express relative difference between measured values and reference baselines.",
+    "learningContentId": "learn_percent_change",
+    "relatedToolId": "calc_percentage",
+    "relatedFormulaIds": ["form_trigonometry_right_triangle"]
+  },
+  {
+    "id": "form_trigonometry_right_triangle",
+    "title_id": "Trigonometri Segitiga Siku-Siku",
+    "title_en": "Right-Triangle Trigonometry",
+    "domain_id": "Matematika",
+    "domain_en": "Mathematics",
+    "categoryId": "mathematics",
+    "difficulty": "beginner",
+    "expression": "sin(θ) = a / c  |  cos(θ) = b / c  |  tan(θ) = a / b",
+    "variables": [
+      { "symbol": "θ", "name_id": "Sudut", "name_en": "Angle", "unit": "deg / rad" },
+      { "symbol": "a", "name_id": "Sisi Depan", "name_en": "Opposite Side", "unit": "unit panjang" },
+      { "symbol": "b", "name_id": "Sisi Samping", "name_en": "Adjacent Side", "unit": "unit panjang" },
+      { "symbol": "c", "name_id": "Sisi Miring (Hipotenusa)", "name_en": "Hypotenuse", "unit": "unit panjang" }
+    ],
+    "explanation_id": "Menghubungkan sudut dan perbandingan sisi pada segitiga siku-siku untuk perhitungan kemiringan, vektor, dan jarak.",
+    "explanation_en": "Relates angles and side ratios in a right triangle for slope, vector, and geometry calculations.",
+    "keywords_id": ["sin", "cos", "tan", "trigonometri", "sudut", "segitiga"],
+    "keywords_en": ["sin", "cos", "tan", "trigonometry", "angle", "triangle"],
+    "academicContext_id": "Dasar perhitungan sudut kemiringan bengkel, pemesinan, serta komponen vektor gaya dan listrik AC.",
+    "academicContext_en": "Foundational math for workshop angles, layout geometry, and force or AC vector components.",
+    "learningContentId": "learn_trigonometry_right_triangle",
+    "relatedToolId": "calc_scientific",
+    "relatedFormulaIds": ["form_percent_change"]
+  },
+  {
+    "id": "form_number_base_conversion",
+    "title_id": "Konversi Basis Bilangan Posisional",
+    "title_en": "Positional Number Base Value",
+    "domain_id": "Jaringan & Matematika",
+    "domain_en": "Networking & Math",
+    "categoryId": "mathematics",
+    "difficulty": "beginner",
+    "expression": "N = Σ (d_i × b^i)",
+    "variables": [
+      { "symbol": "N", "name_id": "Nilai Desimal (Basis 10)", "name_en": "Decimal Value (Base 10)", "unit": "DEC" },
+      { "symbol": "d_i", "name_id": "Digit pada Posisi ke-i", "name_en": "Digit at Position i", "unit": "0..(b-1)" },
+      { "symbol": "b", "name_id": "Basis Bilangan (2, 8, 10, 16)", "name_en": "Radix / Base (2, 8, 10, 16)", "unit": "-" }
+    ],
+    "explanation_id": "Setiap digit memiliki bobot pangkat dari basisnya (misal 2^i untuk biner, 16^i untuk heksadesimal).",
+    "explanation_en": "Each digit carries a positional weight equal to a power of the base (e.g., 2^i for binary, 16^i for hexadecimal).",
+    "keywords_id": ["biner", "oktal", "desimal", "heksadesimal", "basis"],
+    "keywords_en": ["binary", "octal", "decimal", "hexadecimal", "radix", "base"],
+    "academicContext_id": "Fundamental bagi siswa TKJ dan pemrograman mikrokontroler dalam membaca byte, register, dan oktet IP.",
+    "academicContext_en": "Essential for networking and microcontroller students interpreting bytes, registers, and IP octets.",
+    "learningContentId": "learn_number_base_conversion",
+    "relatedToolId": "calc_base_converter",
+    "relatedFormulaIds": ["form_ipv4_hosts"]
+  },
+  {
+    "id": "form_welding_electrode_time",
+    "title_id": "Estimator Kebutuhan Elektroda & Waktu Las",
+    "title_en": "Electrode Quantity & Active Welding Time",
+    "domain_id": "Pengelasan",
+    "domain_en": "Welding",
+    "categoryId": "welding",
+    "difficulty": "beginner",
+    "expression": "N_theo = (L_full × layers) / L_per_elec  |  N_phys = ceil(N_theo)  |  t = N_theo × t_per_elec",
+    "variables": [
+      { "symbol": "L_full", "name_id": "Panjang Jalur Las Penuh", "name_en": "Full Weld Length", "unit": "mm" },
+      { "symbol": "layers", "name_id": "Jumlah Layer", "name_en": "Number of Layers", "unit": "layer" },
+      { "symbol": "L_per_elec", "name_id": "Panjang Jalur per Elektroda", "name_en": "Weld Path Length per Electrode", "unit": "mm" },
+      { "symbol": "N_theo", "name_id": "Jumlah Elektroda Teoritis", "name_en": "Theoretical Electrode Quantity", "unit": "-" },
+      { "symbol": "N_phys", "name_id": "Jumlah Elektroda Fisik (Ceiling)", "name_en": "Physical Electrode Quantity", "unit": "pcs" },
+      { "symbol": "t_per_elec", "name_id": "Waktu Habis per Elektroda", "name_en": "Time Consumed per Electrode", "unit": "s" }
+    ],
+    "explanation_id": "Menghitung perkiraan kebutuhan elektroda teoritis dan fisik serta estimasi waktu arc-on aktif berdasarkan rasio panjang las dan panjang pakai elektroda (di luar stub end).",
+    "explanation_en": "Calculates theoretical and ceiling physical electrode requirements along with active arc-on time from weld length and usable electrode ratios (excluding stub end).",
+    "keywords_id": ["pengelasan", "elektroda", "stub end", "layer", "waktu las", "welding"],
+    "keywords_en": ["welding", "electrode", "stub end", "layers", "welding time"],
+    "academicContext_id": "Digunakan siswa pengelasan untuk merencanakan kebutuhan batang elektroda dan estimasi durasi arc-on latihan secara matematis.",
+    "academicContext_en": "Helps welding students plan electrode count and estimate mathematical active arc-on duration for practice jobs.",
+    "learningContentId": "learn_welding_electrode_time",
+    "relatedToolId": "calc_welding_electrode_time",
+    "relatedFormulaIds": ["form_welding_travel_speed"]
+  },
+  {
+    "id": "form_welding_travel_speed",
+    "title_id": "Kecepatan Gerak Pengelasan (Travel Speed)",
+    "title_en": "Welding Travel Speed",
+    "domain_id": "Pengelasan",
+    "domain_en": "Welding",
+    "categoryId": "welding",
+    "difficulty": "beginner",
+    "expression": "v(mm/s) = L / t  |  v(mm/min) = (L / t) × 60",
+    "variables": [
+      { "symbol": "v", "name_id": "Kecepatan Gerak Pengelasan", "name_en": "Travel Speed", "unit": "mm/s | mm/min" },
+      { "symbol": "L", "name_id": "Panjang Jalur Las", "name_en": "Weld Path Length", "unit": "mm" },
+      { "symbol": "t", "name_id": "Durasi Arc-On Aktif", "name_en": "Active Arc-On Duration", "unit": "s" }
+    ],
+    "explanation_id": "Menghubungkan panjang jalur pengelasan yang ditempuh dengan durasi arc-on aktif dalam satuan mm/s dan mm/min.",
+    "explanation_en": "Relates weld path length traveled to active arc-on duration in mm/s and mm/min.",
+    "keywords_id": ["kecepatan gerak", "travel speed", "pengelasan", "arc-on", "mm/min"],
+    "keywords_en": ["travel speed", "welding", "arc-on", "mm/min", "mm/s"],
+    "academicContext_id": "Melatih siswa memahami hubungan jarak terhadap waktu pada pencatatan hasil latihan las tanpa menilai kualitas prosedur.",
+    "academicContext_en": "Trains students on distance-time relationships in welding practice measurements without judging procedure quality.",
+    "learningContentId": "learn_welding_travel_speed",
+    "relatedToolId": "calc_welding_travel_speed",
+    "relatedFormulaIds": ["form_welding_electrode_time"]
   }
 ]

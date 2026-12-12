@@ -2,16 +2,35 @@ package com.example.ui.tools
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.School
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.example.R
 import com.example.core.localization.LocalAppLocale
 import com.example.core.localization.tr
 import com.example.data.models.CalculationFieldItem
@@ -19,6 +38,7 @@ import com.example.data.repository.ReferenceContent
 import com.example.domain.model.ToolCatalog
 import com.example.ui.components.FavoriteToggleButton
 import com.example.ui.components.PocketLabTopBar
+import com.example.ui.library.ToolLearningSheetContent
 import com.example.ui.tools.calculators.BaseConverterScreen
 import com.example.ui.tools.calculators.BatteryRuntimeScreen
 import com.example.ui.tools.calculators.BinaryNetworkingScreen
@@ -43,6 +63,7 @@ import com.example.ui.tools.calculators.VoltageDropScreen
 import com.example.ui.tools.calculators.WeldingElectrodeTimeScreen
 import com.example.ui.tools.calculators.WeldingTravelSpeedScreen
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ToolDetailScreen(
     toolId: String,
@@ -51,10 +72,13 @@ fun ToolDetailScreen(
     referenceContent: ReferenceContent?,
     onToggleFavorite: () -> Unit,
     onSaveHistory: (String, String, List<CalculationFieldItem>, List<CalculationFieldItem>, String?) -> Unit,
+    onOpenTool: (String) -> Unit = {},
+    onOpenFormula: (String) -> Unit = {},
     onNavigateBack: () -> Unit
 ) {
     val locale = LocalAppLocale.current
     val descriptor = ToolCatalog.findById(toolId)
+    var showLearningSheet by rememberSaveable { mutableStateOf(false) }
 
     Column(modifier = Modifier.fillMaxSize()) {
         PocketLabTopBar(
@@ -62,10 +86,26 @@ fun ToolDetailScreen(
             subtitle = descriptor?.category?.title(locale),
             onNavigateBack = onNavigateBack,
             actions = {
-                FavoriteToggleButton(
-                    isFavorite = isFavorite,
-                    onToggle = onToggleFavorite
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    FilledTonalButton(
+                        onClick = { showLearningSheet = true },
+                        modifier = Modifier
+                            .minimumInteractiveComponentSize()
+                            .testTag("tool_learn_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.School,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(Modifier.width(4.dp))
+                        Text(stringResource(R.string.action_learn))
+                    }
+                    FavoriteToggleButton(
+                        isFavorite = isFavorite,
+                        onToggle = onToggleFavorite
+                    )
+                }
             }
         )
 
@@ -139,6 +179,23 @@ fun ToolDetailScreen(
                     }
                 }
             }
+        }
+    }
+
+    if (showLearningSheet) {
+        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        ModalBottomSheet(
+            onDismissRequest = { showLearningSheet = false },
+            sheetState = sheetState
+        ) {
+            ToolLearningSheetContent(
+                toolId = toolId,
+                learningContents = referenceContent?.learningContents.orEmpty(),
+                allFormulas = referenceContent?.formulas.orEmpty(),
+                onOpenTool = onOpenTool,
+                onOpenFormula = onOpenFormula,
+                onClose = { showLearningSheet = false }
+            )
         }
     }
 }

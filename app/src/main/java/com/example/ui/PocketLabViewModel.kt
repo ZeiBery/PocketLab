@@ -13,6 +13,9 @@ import com.example.core.localization.LocaleResolver
 import com.example.core.localization.tr
 import com.example.data.local.CalculationHistoryEntity
 import com.example.data.local.FavoriteEntity
+import com.example.data.local.MeasurementEntryEntity
+import com.example.data.local.MeasurementLogEntity
+import com.example.data.local.MeasurementLogWithEntries
 import com.example.data.models.CalculationFieldItem
 import com.example.data.models.ComponentItem
 import com.example.data.models.FormulaItem
@@ -58,6 +61,7 @@ class PocketLabViewModel(application: Application) : AndroidViewModel(applicatio
     private val prefs = app.userPreferences
     val historyRepo = app.historyRepository
     private val favoriteRepo = app.favoriteRepository
+    private val measurementLogRepo = app.measurementLogRepository
     private val backupRepo = app.backupRepository
     private val referenceRepo = app.referenceRepository
 
@@ -94,6 +98,12 @@ class PocketLabViewModel(application: Application) : AndroidViewModel(applicatio
     )
 
     val favorites: StateFlow<List<FavoriteEntity>> = favoriteRepo.allFavorites.stateIn(
+        viewModelScope,
+        SharingStarted.WhileSubscribed(5000),
+        emptyList()
+    )
+
+    val measurementLogs: StateFlow<List<MeasurementLogWithEntries>> = measurementLogRepo.allLogs.stateIn(
         viewModelScope,
         SharingStarted.WhileSubscribed(5000),
         emptyList()
@@ -176,6 +186,36 @@ class PocketLabViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
+    fun saveMeasurementLog(
+        log: MeasurementLogEntity,
+        entries: List<MeasurementEntryEntity>,
+        onComplete: (String) -> Unit = {}
+    ) {
+        val locale = activeLocale.value
+        viewModelScope.launch {
+            measurementLogRepo.saveLog(log, entries)
+            _snackbarMessage.value = tr(
+                locale,
+                "Catatan pengukuran tersimpan",
+                "Measurement log saved"
+            )
+            onComplete(log.id)
+        }
+    }
+
+    fun deleteMeasurementLog(logId: String, onComplete: () -> Unit = {}) {
+        val locale = activeLocale.value
+        viewModelScope.launch {
+            measurementLogRepo.deleteLog(logId)
+            _snackbarMessage.value = tr(
+                locale,
+                "Catatan pengukuran dihapus",
+                "Measurement log deleted"
+            )
+            onComplete()
+        }
+    }
+
     fun clearSnackbar() {
         _snackbarMessage.value = null
     }
@@ -189,8 +229,8 @@ class PocketLabViewModel(application: Application) : AndroidViewModel(applicatio
                     _backupState.value = BackupUiState.Success(
                         tr(
                             locale,
-                            "Cadangan berhasil diekspor (JSON UTF-8, schemaVersion = 1). Simpan berkas ini di lokasi aman.",
-                            "Backup exported successfully (JSON UTF-8, schemaVersion = 1). Store this file securely."
+                            "Cadangan berhasil diekspor (JSON UTF-8, schemaVersion = 2). Simpan berkas ini di lokasi aman.",
+                            "Backup exported successfully (JSON UTF-8, schemaVersion = 2). Store this file securely."
                         )
                     )
                 }
@@ -229,8 +269,8 @@ class PocketLabViewModel(application: Application) : AndroidViewModel(applicatio
                     _backupState.value = BackupUiState.Success(
                         tr(
                             locale,
-                            "Pemulihan selesai: ${current.preview.historyCount} entri riwayat dan ${current.preview.favoritesCount} favorit dipulihkan.",
-                            "Restore complete: ${current.preview.historyCount} history entries and ${current.preview.favoritesCount} favorites restored."
+                            "Pemulihan selesai: ${current.preview.historyCount} riwayat, ${current.preview.favoritesCount} favorit, dan ${current.preview.measurementLogsCount} catatan pengukuran dipulihkan.",
+                            "Restore complete: ${current.preview.historyCount} history entries, ${current.preview.favoritesCount} favorites, and ${current.preview.measurementLogsCount} measurement logs restored."
                         )
                     )
                 }

@@ -3,12 +3,15 @@ package com.example
 import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
+import com.example.data.local.MeasurementEntryEntity
+import com.example.data.local.MeasurementLogEntity
 import com.example.data.local.PocketLabDatabase
 import com.example.data.models.CalculationFieldItem
 import com.example.data.repository.BackupRepository
 import com.example.data.repository.FavoriteItemTypes
 import com.example.data.repository.FavoriteRepository
 import com.example.data.repository.HistoryRepository
+import com.example.data.repository.MeasurementLogRepository
 import com.example.data.repository.ReferenceRepository
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
@@ -32,6 +35,7 @@ class PocketLabPersistenceAndBackupTest {
     private lateinit var moshi: Moshi
     private lateinit var historyRepo: HistoryRepository
     private lateinit var favoriteRepo: FavoriteRepository
+    private lateinit var measurementLogRepo: MeasurementLogRepository
     private lateinit var backupRepo: BackupRepository
     private lateinit var referenceRepo: ReferenceRepository
 
@@ -44,6 +48,7 @@ class PocketLabPersistenceAndBackupTest {
         moshi = Moshi.Builder().addLast(KotlinJsonAdapterFactory()).build()
         historyRepo = HistoryRepository(database.historyDao(), moshi)
         favoriteRepo = FavoriteRepository(database.favoriteDao())
+        measurementLogRepo = MeasurementLogRepository(database.measurementLogDao())
         backupRepo = BackupRepository(database, moshi)
         referenceRepo = ReferenceRepository(context, moshi)
     }
@@ -95,23 +100,52 @@ class PocketLabPersistenceAndBackupTest {
             results = listOf(CalculationFieldItem("Voltage (V)", "10", "V"))
         )
         favoriteRepo.toggleFavorite(FavoriteItemTypes.TOOL, "calc_ohms_law")
+        val log = MeasurementLogEntity(
+            id = "log_1",
+            title = "Weld Bead Width Check",
+            activityName = "SMAW Practice",
+            objectName = "Carbon Steel Plate",
+            dateEpochMillis = 1796482800000L,
+            categoryId = "welding",
+            notes = null,
+            createdAt = 1796482800000L,
+            updatedAt = 1796482800000L
+        )
+        val entry = MeasurementEntryEntity(
+            id = "entry_1",
+            logId = "log_1",
+            label = "Weld Length",
+            value = 150.5,
+            unit = "mm",
+            notes = null,
+            sortOrder = 0
+        )
+        measurementLogRepo.saveLog(log, listOf(entry))
 
-        val json = backupRepo.buildBackupJson("1.0.0").getOrThrow()
-        assertTrue(json.contains("\"schemaVersion\": 1"))
-        assertTrue(json.contains("\"appVersion\": \"1.0.0\""))
+        val json = backupRepo.buildBackupJson("1.2.0").getOrThrow()
+        assertTrue(json.contains("\"schemaVersion\": 2"))
+        assertTrue(json.contains("\"appVersion\": \"1.2.0\""))
 
         // Clear local data and restore
         historyRepo.clearAll()
         favoriteRepo.removeFavorite(FavoriteItemTypes.TOOL, "calc_ohms_law")
+        measurementLogRepo.deleteLog("log_1")
         assertEquals(0, historyRepo.allHistory.first().size)
+        assertEquals(0, measurementLogRepo.allLogs.first().size)
 
         val preview = backupRepo.parseAndValidateBackupBytes(json.toByteArray(StandardCharsets.UTF_8)).getOrThrow()
         assertEquals(1, preview.historyCount)
         assertEquals(1, preview.favoritesCount)
+        assertEquals(1, preview.measurementLogsCount)
+        assertEquals(1, preview.measurementEntriesCount)
 
         backupRepo.restoreAtomically(preview).getOrThrow()
         assertEquals(1, historyRepo.allHistory.first().size)
         assertEquals(1, favoriteRepo.allFavorites.first().size)
+        val restoredLogs = measurementLogRepo.allLogs.first()
+        assertEquals(1, restoredLogs.size)
+        assertEquals("Weld Bead Width Check", restoredLogs.first().log.title)
+        assertEquals(1, restoredLogs.first().entries.size)
     }
 
     @Test
@@ -133,6 +167,7 @@ class PocketLabPersistenceAndBackupTest {
         assertTrue(content.formulas.isNotEmpty())
         assertTrue(content.components.isNotEmpty())
         assertTrue(content.learningModules.isNotEmpty())
+        assertTrue(content.learningContents.isNotEmpty())
         assertEquals(7, content.osiLayers.size)
         assertTrue(content.commonPorts.isNotEmpty())
     }

@@ -1,0 +1,1074 @@
+[
+  {
+    "id": "learn_ohms_law",
+    "formulaId": "form_ohms_law",
+    "toolId": "calc_ohms_law",
+    "categoryId": "electronics",
+    "difficulty": "beginner",
+    "title_id": "Memahami Hukum Ohm (V = I × R)",
+    "title_en": "Understanding Ohm's Law (V = I × R)",
+    "concept_id": "Hukum Ohm menjelaskan hubungan dasar antara tegangan (V), arus listrik (I), dan hambatan (R) pada penghantar atau resistor linear. Jika hambatan tetap, menaikkan tegangan akan menaikkan arus secara sebanding.",
+    "concept_en": "Ohm's Law describes the fundamental relationship between voltage (V), current (I), and resistance (R) in a linear conductor or resistor. For a fixed resistance, increasing voltage increases current proportionally.",
+    "whenToUse_id": "Gunakan saat menganalisis rangkaian DC sederhana dan dua dari tiga besaran (V, I, atau R) sudah diketahui.",
+    "whenToUse_en": "Use when analyzing simple DC circuits where any two of V, I, or R are known.",
+    "formula": "V = I × R  |  I = V / R  |  R = V / I",
+    "variables": [
+      { "symbol": "V", "name_id": "Tegangan listrik", "name_en": "Voltage", "unit": "V" },
+      { "symbol": "I", "name_id": "Arus listrik", "name_en": "Current", "unit": "A" },
+      { "symbol": "R", "name_id": "Resistansi / hambatan", "name_en": "Resistance", "unit": "Ω" }
+    ],
+    "steps_id": [
+      "Pastikan satuan sudah berada pada satuan dasar (Volt, Ampere, Ohm) atau ubah prefiks terlebih dahulu (mis. mA ke A).",
+      "Identifikasi dua nilai yang diketahui dan nilai yang ingin dicari.",
+      "Pilih bentuk rumus yang sesuai: V = I × R, I = V / R, atau R = V / I.",
+      "Lakukan perhitungan lalu periksa satuan akhirnya."
+    ],
+    "steps_en": [
+      "Ensure values are converted to base units (Volts, Amperes, Ohms) before substituting (e.g. convert mA to A).",
+      "Identify which two quantities are given and which one is unknown.",
+      "Select the matching rearrangement: V = I × R, I = V / R, or R = V / I.",
+      "Compute the value and confirm the final unit."
+    ],
+    "interpretation_id": "Nilai R yang lebih besar membatasi arus lebih kuat pada tegangan yang sama. Jika R mendekati nol, arus bisa melonjak sangat besar (hubung singkat).",
+    "interpretation_en": "A larger R restricts current more strongly for the same voltage. As R approaches zero, current rises sharply (short circuit).",
+    "example_id": {
+      "problem": "Sebuah resistor 470 Ω dihubungkan ke sumber DC 9 V. Berapakah arus listrik yang mengalir?",
+      "solutionSteps": [
+        "Diketahui V = 9 V dan R = 470 Ω.",
+        "Gunakan I = V / R = 9 / 470.",
+        "Hasil = 0,01915 A = 19,15 mA."
+      ],
+      "answer": "I ≈ 19,15 mA (0,0191 A)"
+    },
+    "example_en": {
+      "problem": "A 470 Ω resistor is connected across a 9 V DC source. What current flows through it?",
+      "solutionSteps": [
+        "Given V = 9 V and R = 470 Ω.",
+        "Apply I = V / R = 9 / 470.",
+        "Result = 0.01915 A = 19.15 mA."
+      ],
+      "answer": "I ≈ 19.15 mA (0.0191 A)"
+    },
+    "commonMistakes_id": [
+      "Lupa mengubah miliampere (mA) menjadi Ampere (A) atau kilo-ohm (kΩ) menjadi Ohm (Ω).",
+      "Membagi R dengan V saat seharusnya mencari I = V / R."
+    ],
+    "commonMistakes_en": [
+      "Forgetting to convert milliamperes (mA) to Amperes (A) or kilo-ohms (kΩ) to Ohms (Ω).",
+      "Dividing R by V instead of computing I = V / R."
+    ],
+    "relatedToolIds": ["calc_ohms_law", "calc_power"],
+    "relatedFormulaIds": ["form_dc_power", "form_voltage_divider", "form_led_resistor"]
+  },
+  {
+    "id": "learn_dc_power",
+    "formulaId": "form_dc_power",
+    "toolId": "calc_power",
+    "categoryId": "electronics",
+    "difficulty": "beginner",
+    "title_id": "Daya Listrik pada Rangkaian DC",
+    "title_en": "Electrical Power in DC Circuits",
+    "concept_id": "Daya listrik (P) mengukur seberapa cepat energi listrik dikirim atau diubah menjadi panas/kerja setiap detik.",
+    "concept_en": "Electrical power (P) measures how rapidly electrical energy is delivered or converted into heat or work each second.",
+    "whenToUse_id": "Gunakan saat menghitung beban daya perangkat DC atau memeriksa panas disipasi pada resistor.",
+    "whenToUse_en": "Use when calculating DC load power consumption or checking heat dissipation in a resistor.",
+    "formula": "P = V × I  |  P = I² × R  |  P = V² / R",
+    "variables": [
+      { "symbol": "P", "name_id": "Daya listrik", "name_en": "Power", "unit": "W" },
+      { "symbol": "V", "name_id": "Tegangan", "name_en": "Voltage", "unit": "V" },
+      { "symbol": "I", "name_id": "Arus", "name_en": "Current", "unit": "A" },
+      { "symbol": "R", "name_id": "Resistansi", "name_en": "Resistance", "unit": "Ω" }
+    ],
+    "steps_id": [
+      "Tentukan dua besaran yang tersedia (misalnya V dan I, atau I dan R).",
+      "Substitusikan ke bentuk rumus daya yang paling langsung.",
+      "Evaluasi hasil dalam satuan Watt (W)."
+    ],
+    "steps_en": [
+      "Identify any two known quantities (such as V and I, or I and R).",
+      "Substitute into the most direct power equation.",
+      "Read the resulting power in Watts (W)."
+    ],
+    "interpretation_id": "Karena P = I² × R, menggandakan arus pada resistor yang sama meningkatkan daya panas menjadi empat kali lipat.",
+    "interpretation_en": "Because P = I² × R, doubling the current through a fixed resistor increases heat dissipation fourfold.",
+    "example_id": {
+      "problem": "Arus 0,2 A mengalir melalui resistor 100 Ω. Berapa daya yang didisipasikan?",
+      "solutionSteps": [
+        "Gunakan P = I² × R.",
+        "P = (0,2)² × 100 = 0,04 × 100 = 4 W."
+      ],
+      "answer": "P = 4 W"
+    },
+    "example_en": {
+      "problem": "A 0.2 A current flows through a 100 Ω resistor. How much power is dissipated?",
+      "solutionSteps": [
+        "Use P = I² × R.",
+        "P = (0.2)² × 100 = 0.04 × 100 = 4 W."
+      ],
+      "answer": "P = 4 W"
+    },
+    "commonMistakes_id": [
+      "Lupa mengkuadratkan arus atau tegangan pada rumus I²×R dan V²/R.",
+      "Menggunakan satuan mA langsung tanpa mengubahnya ke Ampere."
+    ],
+    "commonMistakes_en": [
+      "Forgetting to square current or voltage in I²×R or V²/R.",
+      "Plugging in mA directly without converting to Amperes."
+    ],
+    "relatedToolIds": ["calc_power", "calc_ohms_law"],
+    "relatedFormulaIds": ["form_ohms_law", "form_electrical_energy"]
+  },
+  {
+    "id": "learn_voltage_divider",
+    "formulaId": "form_voltage_divider",
+    "toolId": "calc_voltage_divider",
+    "categoryId": "electronics",
+    "difficulty": "beginner",
+    "title_id": "Cara Kerja Pembagi Tegangan Resistif",
+    "title_en": "How a Resistive Voltage Divider Works",
+    "concept_id": "Dua resistor yang dirangkai seri membagi tegangan sumber secara proporsional sesuai nilai hambatannya.",
+    "concept_en": "Two resistors connected in series split the input voltage in proportion to their resistance values.",
+    "whenToUse_id": "Digunakan pada rangkaian sinyal atau sensor berarus sangat kecil (beban impedansi tinggi).",
+    "whenToUse_en": "Used for reference signals or sensing circuits with very small load current (high-impedance loads).",
+    "formula": "Vout = Vin × (R2 / (R1 + R2))",
+    "variables": [
+      { "symbol": "Vin", "name_id": "Tegangan masukan", "name_en": "Input voltage", "unit": "V" },
+      { "symbol": "Vout", "name_id": "Tegangan keluaran", "name_en": "Output voltage", "unit": "V" },
+      { "symbol": "R1", "name_id": "Resistor atas", "name_en": "Top resistor", "unit": "Ω" },
+      { "symbol": "R2", "name_id": "Resistor bawah", "name_en": "Bottom resistor", "unit": "Ω" }
+    ],
+    "steps_id": [
+      "Jumlahkan R1 + R2 untuk memperoleh resistansi total seri.",
+      "Hitung rasio pembagian: R2 / (R1 + R2).",
+      "Kalikan rasio tersebut dengan Vin untuk mendapatkan Vout."
+    ],
+    "steps_en": [
+      "Add R1 + R2 to find total series resistance.",
+      "Compute the divider ratio: R2 / (R1 + R2).",
+      "Multiply the ratio by Vin to obtain Vout."
+    ],
+    "interpretation_id": "Jika R1 = R2, maka Vout tepat setengah dari Vin. Jika ada beban besar terhubung ke Vout, tegangan keluaran aktual akan turun.",
+    "interpretation_en": "When R1 = R2, Vout is exactly half of Vin. Connecting a heavy load to Vout will pull the actual output voltage lower.",
+    "example_id": {
+      "problem": "Diketahui Vin = 12 V, R1 = 10 kΩ, dan R2 = 10 kΩ. Hitung Vout.",
+      "solutionSteps": [
+        "R1 + R2 = 10 + 10 = 20 kΩ.",
+        "Rasio = 10 / 20 = 0,5.",
+        "Vout = 12 × 0,5 = 6 V."
+      ],
+      "answer": "Vout = 6 V"
+    },
+    "example_en": {
+      "problem": "Given Vin = 12 V, R1 = 10 kΩ, and R2 = 10 kΩ. Find Vout.",
+      "solutionSteps": [
+        "R1 + R2 = 10 + 10 = 20 kΩ.",
+        "Ratio = 10 / 20 = 0.5.",
+        "Vout = 12 × 0.5 = 6 V."
+      ],
+      "answer": "Vout = 6 V"
+    },
+    "commonMistakes_id": [
+      "Tertukar posisi R1 dan R2 pada pembilang rumus.",
+      "Menggunakan pembagi tegangan untuk menyuplai beban berdaya besar seperti motor."
+    ],
+    "commonMistakes_en": [
+      "Swapping R1 and R2 in the numerator.",
+      "Trying to power high-current loads like motors from a resistive divider."
+    ],
+    "relatedToolIds": ["calc_voltage_divider", "calc_resistor_network"],
+    "relatedFormulaIds": ["form_ohms_law", "form_resistors_series"]
+  },
+  {
+    "id": "learn_resistors_series",
+    "formulaId": "form_resistors_series",
+    "toolId": "calc_resistor_network",
+    "categoryId": "electronics",
+    "difficulty": "beginner",
+    "title_id": "Menghitung Resistor Rangkaian Seri",
+    "title_en": "Calculating Series Resistors",
+    "concept_id": "Resistor seri tersambung berurutan dalam satu jalur sehingga seluruh arus harus melewati setiap resistor.",
+    "concept_en": "Series resistors are chained end-to-end along a single path so the same current passes through each one.",
+    "whenToUse_id": "Gunakan saat menjumlahkan hambatan dalam satu jalur tunggal atau menaikkan nilai resistansi total.",
+    "whenToUse_en": "Use when summing resistances along a single current path or building a higher total resistance.",
+    "formula": "R_total = R1 + R2 + ... + Rn",
+    "variables": [
+      { "symbol": "R_total", "name_id": "Resistansi total", "name_en": "Total resistance", "unit": "Ω" },
+      { "symbol": "R1..Rn", "name_id": "Nilai resistor individual", "name_en": "Individual resistor values", "unit": "Ω" }
+    ],
+    "steps_id": [
+      "Samakan satuan semua resistor (misalnya semuanya dalam Ohm).",
+      "Jumlahkan seluruh nilai resistor secara langsung."
+    ],
+    "steps_en": [
+      "Convert all resistor values to a common unit (such as Ohms).",
+      "Add all values directly."
+    ],
+    "interpretation_id": "Resistansi total seri selalu lebih besar daripada nilai resistor terbesar di dalam rangkaian.",
+    "interpretation_en": "Total series resistance is always greater than the largest single resistor in the chain.",
+    "example_id": {
+      "problem": "Hitung hambatan total dari resistor seri 220 Ω, 330 Ω, dan 470 Ω.",
+      "solutionSteps": [
+        "R_total = 220 + 330 + 470 = 1.020 Ω."
+      ],
+      "answer": "R_total = 1.020 Ω (1,02 kΩ)"
+    },
+    "example_en": {
+      "problem": "Find the total resistance of 220 Ω, 330 Ω, and 470 Ω resistors in series.",
+      "solutionSteps": [
+        "R_total = 220 + 330 + 470 = 1,020 Ω."
+      ],
+      "answer": "R_total = 1,020 Ω (1.02 kΩ)"
+    },
+    "commonMistakes_id": [
+      "Menjumlahkan nilai Ohm langsung dengan nilai kΩ tanpa menyamakan satuan."
+    ],
+    "commonMistakes_en": [
+      "Adding Ohms and kΩ directly without converting to a matching unit."
+    ],
+    "relatedToolIds": ["calc_resistor_network"],
+    "relatedFormulaIds": ["form_resistors_parallel", "form_voltage_divider"]
+  },
+  {
+    "id": "learn_resistors_parallel",
+    "formulaId": "form_resistors_parallel",
+    "toolId": "calc_resistor_network",
+    "categoryId": "electronics",
+    "difficulty": "beginner",
+    "title_id": "Menghitung Resistor Rangkaian Paralel",
+    "title_en": "Calculating Parallel Resistors",
+    "concept_id": "Resistor paralel memberi beberapa jalur bagi arus untuk mengalir. Semakin banyak jalur paralel, total hambatan justru semakin kecil.",
+    "concept_en": "Parallel resistors provide multiple current paths. Adding more parallel paths reduces total equivalent resistance.",
+    "whenToUse_id": "Gunakan saat beberapa beban atau resistor terhubung pada dua titik simpul tegangan yang sama.",
+    "whenToUse_en": "Use when multiple branches share the same two voltage nodes.",
+    "formula": "1 / R_total = 1/R1 + 1/R2 + ... + 1/Rn",
+    "variables": [
+      { "symbol": "R_total", "name_id": "Resistansi ekuivalen", "name_en": "Equivalent resistance", "unit": "Ω" },
+      { "symbol": "R1..Rn", "name_id": "Resistansi cabang", "name_en": "Branch resistances", "unit": "Ω" }
+    ],
+    "steps_id": [
+      "Hitung kebalikan (1/Ri) untuk setiap resistor cabang.",
+      "Jumlahkan seluruh nilai kebalikan tersebut untuk memperoleh 1/R_total.",
+      "Ambil kebalikan dari jumlah tersebut (1 / sum) untuk mendapatkan R_total."
+    ],
+    "steps_en": [
+      "Take the reciprocal (1/Ri) of each branch resistor.",
+      "Sum all reciprocals to obtain 1/R_total.",
+      "Take the reciprocal of that sum (1 / sum) to get R_total."
+    ],
+    "interpretation_id": "Sebagai pemeriksaan cepat, nilai R_total paralel selalu lebih kecil dari nilai resistor cabang terkecil.",
+    "interpretation_en": "As a sanity check, parallel R_total is always smaller than the smallest individual branch resistance.",
+    "example_id": {
+      "problem": "Dua resistor 100 Ω dan 100 Ω dipasang paralel. Berapa resistansi ekuivalennya?",
+      "solutionSteps": [
+        "1 / R_total = 1/100 + 1/100 = 2/100 = 0,02.",
+        "R_total = 1 / 0,02 = 50 Ω."
+      ],
+      "answer": "R_total = 50 Ω"
+    },
+    "example_en": {
+      "problem": "Two 100 Ω resistors are connected in parallel. What is their equivalent resistance?",
+      "solutionSteps": [
+        "1 / R_total = 1/100 + 1/100 = 2/100 = 0.02.",
+        "R_total = 1 / 0.02 = 50 Ω."
+      ],
+      "answer": "R_total = 50 Ω"
+    },
+    "commonMistakes_id": [
+      "Lupa membalik hasil penjumlahan 1/R1 + 1/R2 pada langkah terakhir."
+    ],
+    "commonMistakes_en": [
+      "Forgetting the final reciprocal step after summing 1/R1 + 1/R2."
+    ],
+    "relatedToolIds": ["calc_resistor_network"],
+    "relatedFormulaIds": ["form_resistors_series", "form_ohms_law"]
+  },
+  {
+    "id": "learn_led_resistor",
+    "formulaId": "form_led_resistor",
+    "toolId": "calc_led_resistor",
+    "categoryId": "electronics",
+    "difficulty": "beginner",
+    "title_id": "Menentukan Resistor Pembatas LED",
+    "title_en": "Sizing an LED Current-Limiting Resistor",
+    "concept_id": "LED memiliki tegangan maju (Vf) hampir konstan dan tidak membatasi arusnya sendiri. Resistor seri bertugas menjatuhkan sisa tegangan (Vs − Vf) sehingga arus tetap sesuai target.",
+    "concept_en": "An LED holds a nearly constant forward voltage (Vf) and cannot limit its own current. A series resistor drops the remaining voltage (Vs − Vf) to set the target current.",
+    "whenToUse_id": "Gunakan saat menyalakan LED indikator dari sumber tegangan DC yang lebih besar daripada Vf LED.",
+    "whenToUse_en": "Use whenever driving an indicator LED from a DC supply higher than the LED's forward voltage.",
+    "formula": "R = (Vs − Vf) / If",
+    "variables": [
+      { "symbol": "Vs", "name_id": "Tegangan sumber", "name_en": "Supply voltage", "unit": "V" },
+      { "symbol": "Vf", "name_id": "Tegangan maju LED", "name_en": "LED forward voltage", "unit": "V" },
+      { "symbol": "If", "name_id": "Arus maju target", "name_en": "Target forward current", "unit": "A" },
+      { "symbol": "R", "name_id": "Nilai resistor seri", "name_en": "Series resistance", "unit": "Ω" }
+    ],
+    "steps_id": [
+      "Kurangi tegangan sumber dengan tegangan maju LED: V_res = Vs − Vf.",
+      "Ubah arus target If dari mA menjadi Ampere (bagi 1000).",
+      "Bagi V_res dengan If untuk memperoleh nilai resistor."
+    ],
+    "steps_en": [
+      "Subtract the LED forward drop from the supply: V_res = Vs − Vf.",
+      "Convert target current If from mA to Amperes (divide by 1000).",
+      "Divide V_res by If to find the required resistance."
+    ],
+    "interpretation_id": "Jika nilai resistor persis tidak tersedia di pasaran, memilih nilai standar terdekat yang sedikit lebih besar menjaga arus tetap lebih rendah dan aman.",
+    "interpretation_en": "When the exact resistance is not a standard value, picking the nearest slightly higher standard value keeps current conservatively lower.",
+    "example_id": {
+      "problem": "Sumber 5 V menyalakan LED dengan Vf = 2 V pada arus target 15 mA. Hitung resistor seri yang dibutuhkan.",
+      "solutionSteps": [
+        "V_res = 5 − 2 = 3 V.",
+        "If = 15 mA = 0,015 A.",
+        "R = 3 / 0,015 = 200 Ω."
+      ],
+      "answer": "R = 200 Ω"
+    },
+    "example_en": {
+      "problem": "A 5 V supply drives an LED with Vf = 2 V at 15 mA. Calculate the series resistor.",
+      "solutionSteps": [
+        "V_res = 5 − 2 = 3 V.",
+        "If = 15 mA = 0.015 A.",
+        "R = 3 / 0.015 = 200 Ω."
+      ],
+      "answer": "R = 200 Ω"
+    },
+    "commonMistakes_id": [
+      "Membagi Vs langsung dengan If tanpa mengurangkan Vf terlebih dahulu.",
+      "Lupa mengonversi mA ke Ampere."
+    ],
+    "commonMistakes_en": [
+      "Dividing Vs directly by If without subtracting Vf first.",
+      "Forgetting to convert mA into Amperes."
+    ],
+    "relatedToolIds": ["calc_led_resistor", "calc_ohms_law"],
+    "relatedFormulaIds": ["form_ohms_law", "form_dc_power"]
+  },
+  {
+    "id": "learn_capacitor_reactance",
+    "formulaId": "form_capacitor_reactance",
+    "toolId": "calc_unit_converter",
+    "categoryId": "electronics",
+    "difficulty": "intermediate",
+    "title_id": "Reaktansi Kapasitif pada Arus AC",
+    "title_en": "Capacitive Reactance in AC Signals",
+    "concept_id": "Reaktansi kapasitif (Xc) menggambarkan perlawanan kapasitor terhadap sinyal AC. Semakin tinggi frekuensi, semakin mudah sinyal melewati kapasitor (Xc mengecil).",
+    "concept_en": "Capacitive reactance (Xc) expresses a capacitor's opposition to AC signals. Higher frequencies pass more easily because Xc shrinks as frequency increases.",
+    "whenToUse_id": "Digunakan dalam pembelajaran rangkaian AC, filter frekuensi, dan kopling sinyal.",
+    "whenToUse_en": "Used when studying AC impedance, frequency filters, and signal coupling.",
+    "formula": "Xc = 1 / (2π × f × C)",
+    "variables": [
+      { "symbol": "Xc", "name_id": "Reaktansi kapasitif", "name_en": "Capacitive reactance", "unit": "Ω" },
+      { "symbol": "f", "name_id": "Frekuensi", "name_en": "Frequency", "unit": "Hz" },
+      { "symbol": "C", "name_id": "Kapasitansi", "name_en": "Capacitance", "unit": "F" }
+    ],
+    "steps_id": [
+      "Konversi kapasitansi ke Farad (mis. 1 µF = 10⁻⁶ F) dan frekuensi ke Hz.",
+      "Kalikan 2 × π × f × C.",
+      "Hitung kebalikannya (1 dibagi hasil kali tersebut)."
+    ],
+    "steps_en": [
+      "Convert capacitance to Farads (e.g. 1 µF = 10⁻⁶ F) and frequency to Hz.",
+      "Multiply 2 × π × f × C.",
+      "Take the reciprocal (1 divided by that product)."
+    ],
+    "interpretation_id": "Pada DC (f = 0 Hz), Xc menjadi tak hingga sehingga kapasitor ideal memblokir arus searah tunak.",
+    "interpretation_en": "At DC (f = 0 Hz), Xc becomes infinite, so an ideal capacitor blocks steady direct current.",
+    "example_id": {
+      "problem": "Hitung Xc untuk kapasitor 1 µF pada frekuensi 1 kHz.",
+      "solutionSteps": [
+        "C = 1 × 10⁻⁶ F, f = 1.000 Hz.",
+        "2π × 1000 × 10⁻⁶ ≈ 0,006283.",
+        "Xc ≈ 1 / 0,006283 ≈ 159,15 Ω."
+      ],
+      "answer": "Xc ≈ 159,15 Ω"
+    },
+    "example_en": {
+      "problem": "Find Xc for a 1 µF capacitor at 1 kHz.",
+      "solutionSteps": [
+        "C = 1 × 10⁻⁶ F, f = 1,000 Hz.",
+        "2π × 1000 × 10⁻⁶ ≈ 0.006283.",
+        "Xc ≈ 1 / 0.006283 ≈ 159.15 Ω."
+      ],
+      "answer": "Xc ≈ 159.15 Ω"
+    },
+    "commonMistakes_id": [
+      "Memasukkan nilai µF atau nF langsung tanpa mengubahnya ke Farad."
+    ],
+    "commonMistakes_en": [
+      "Substituting µF or nF directly without converting to Farads."
+    ],
+    "relatedToolIds": ["calc_unit_converter", "calc_si_prefix"],
+    "relatedFormulaIds": ["form_rc_time_constant"]
+  },
+  {
+    "id": "learn_rc_time_constant",
+    "formulaId": "form_rc_time_constant",
+    "toolId": null,
+    "categoryId": "electronics",
+    "difficulty": "intermediate",
+    "title_id": "Konstanta Waktu RC (τ = R × C)",
+    "title_en": "RC Time Constant (τ = R × C)",
+    "concept_id": "Konstanta waktu tau (τ) menyatakan skala waktu karakteristik pengisian dan pengosongan kapasitor melalui sebuah resistor.",
+    "concept_en": "The time constant tau (τ) defines the characteristic timescale over which a capacitor charges or discharges through a resistor.",
+    "whenToUse_id": "Digunakan dalam materi transien RC, rangkaian penunda (timer), dan filter sinyal.",
+    "whenToUse_en": "Used in studying RC transients, simple timing circuits, and signal smoothing filters.",
+    "formula": "τ = R × C",
+    "variables": [
+      { "symbol": "τ", "name_id": "Konstanta waktu", "name_en": "Time constant", "unit": "s" },
+      { "symbol": "R", "name_id": "Resistansi", "name_en": "Resistance", "unit": "Ω" },
+      { "symbol": "C", "name_id": "Kapasitansi", "name_en": "Capacitance", "unit": "F" }
+    ],
+    "steps_id": [
+      "Ubah R menjadi Ohm dan C menjadi Farad.",
+      "Kalikan R dengan C untuk mendapatkan τ dalam detik."
+    ],
+    "steps_en": [
+      "Convert R to Ohms and C to Farads.",
+      "Multiply R by C to get τ in seconds."
+    ],
+    "interpretation_id": "Setelah 1τ kapasitor terisi ~63,2%, dan setelah 5τ pengisian dianggap praktis penuh (~99,3%).",
+    "interpretation_en": "After 1τ the capacitor reaches ~63.2% charge, and after 5τ it is practically fully charged (~99.3%).",
+    "example_id": {
+      "problem": "Resistor 10 kΩ dirangkai seri dengan kapasitor 100 µF. Hitung τ.",
+      "solutionSteps": [
+        "R = 10.000 Ω, C = 100 × 10⁻⁶ F = 0,0001 F.",
+        "τ = 10.000 × 0,0001 = 1 detik."
+      ],
+      "answer": "τ = 1 s"
+    },
+    "example_en": {
+      "problem": "A 10 kΩ resistor is paired with a 100 µF capacitor. Compute τ.",
+      "solutionSteps": [
+        "R = 10,000 Ω, C = 100 × 10⁻⁶ F = 0.0001 F.",
+        "τ = 10,000 × 0.0001 = 1 second."
+      ],
+      "answer": "τ = 1 s"
+    },
+    "commonMistakes_id": [
+      "Mengira kapasitor penuh pada 1τ, padahal penuh praktis tercapai sekitar 5τ."
+    ],
+    "commonMistakes_en": [
+      "Assuming the capacitor is full at 1τ rather than ~5τ."
+    ],
+    "relatedToolIds": ["calc_si_prefix"],
+    "relatedFormulaIds": ["form_capacitor_reactance"]
+  },
+  {
+    "id": "learn_electrical_energy",
+    "formulaId": "form_electrical_energy",
+    "toolId": "calc_energy",
+    "categoryId": "electrical",
+    "difficulty": "beginner",
+    "title_id": "Menghitung Energi Listrik (E = P × t)",
+    "title_en": "Calculating Electrical Energy (E = P × t)",
+    "concept_id": "Energi listrik adalah hasil kali daya rata-rata dengan lama waktu pemakaian.",
+    "concept_en": "Electrical energy equals average power multiplied by operating duration.",
+    "whenToUse_id": "Gunakan saat menghitung pemakaian kWh alat listrik rumah tangga atau bengkel.",
+    "whenToUse_en": "Use when calculating kWh consumption of household or workshop appliances.",
+    "formula": "E(Wh) = P(W) × t(h)  |  E(kWh) = E(Wh) / 1000",
+    "variables": [
+      { "symbol": "E", "name_id": "Energi listrik", "name_en": "Electrical energy", "unit": "Wh / kWh" },
+      { "symbol": "P", "name_id": "Daya listrik", "name_en": "Electrical power", "unit": "W" },
+      { "symbol": "t", "name_id": "Durasi pemakaian", "name_en": "Usage duration", "unit": "h" }
+    ],
+    "steps_id": [
+      "Nyatakan daya dalam Watt (atau kW) dan waktu dalam jam.",
+      "Kalikan P dengan t untuk memperoleh Wh.",
+      "Bagi dengan 1.000 jika ingin mengubah ke kWh."
+    ],
+    "steps_en": [
+      "Express power in Watts and duration in hours.",
+      "Multiply P by t to obtain Watt-hours (Wh).",
+      "Divide by 1,000 to convert Wh to kilowatt-hours (kWh)."
+    ],
+    "interpretation_id": "Daya besar dalam waktu singkat dapat menghabiskan energi yang sama dengan daya kecil dalam waktu lama.",
+    "interpretation_en": "High power for a short time can consume the same total energy as low power over a longer duration.",
+    "example_id": {
+      "problem": "Sebuah lampu 60 W menyala selama 5 jam. Berapa energi yang digunakan dalam kWh?",
+      "solutionSteps": [
+        "E = 60 W × 5 h = 300 Wh.",
+        "E(kWh) = 300 / 1000 = 0,3 kWh."
+      ],
+      "answer": "0,3 kWh (300 Wh)"
+    },
+    "example_en": {
+      "problem": "A 60 W lamp runs for 5 hours. How much energy does it consume in kWh?",
+      "solutionSteps": [
+        "E = 60 W × 5 h = 300 Wh.",
+        "E(kWh) = 300 / 1000 = 0.3 kWh."
+      ],
+      "answer": "0.3 kWh (300 Wh)"
+    },
+    "commonMistakes_id": [
+      "Menukar satuan daya (kW) dan energi (kWh) sehingga mencampur antara laju dan jumlah total."
+    ],
+    "commonMistakes_en": [
+      "Confusing power (kW) with cumulative energy (kWh)."
+    ],
+    "relatedToolIds": ["calc_energy", "calc_electricity_cost"],
+    "relatedFormulaIds": ["form_dc_power", "form_battery_runtime"]
+  },
+  {
+    "id": "learn_battery_runtime",
+    "formulaId": "form_battery_runtime",
+    "toolId": "calc_battery_runtime",
+    "categoryId": "electrical",
+    "difficulty": "beginner",
+    "title_id": "Estimasi Lama Pakai Baterai",
+    "title_en": "Estimating Battery Runtime",
+    "concept_id": "Kapasitas baterai (mAh atau Ah) dibagi arus beban (mA atau A) menghasilkan waktu pakai teoritis, lalu dikalikan faktor efisiensi karena rugi sistem nyata.",
+    "concept_en": "Battery capacity (mAh or Ah) divided by load current (mA or A) gives ideal runtime, scaled by an efficiency factor to reflect real-world losses.",
+    "whenToUse_id": "Digunakan untuk memperkirakan lama kerja perangkat elektronik portabel secara konseptual.",
+    "whenToUse_en": "Used to conceptually estimate operating time for battery-powered devices.",
+    "formula": "t_est = (C / I_load) × η",
+    "variables": [
+      { "symbol": "C", "name_id": "Kapasitas baterai", "name_en": "Battery capacity", "unit": "mAh / Ah" },
+      { "symbol": "I_load", "name_id": "Arus beban", "name_en": "Load current", "unit": "mA / A" },
+      { "symbol": "η", "name_id": "Efisiensi terpakai", "name_en": "Usable efficiency factor", "unit": "0–1" },
+      { "symbol": "t_est", "name_id": "Estimasi durasi", "name_en": "Estimated duration", "unit": "h" }
+    ],
+    "steps_id": [
+      "Samakan satuan kapasitas dan arus (mAh dengan mA, atau Ah dengan A).",
+      "Bagi kapasitas dengan arus beban untuk mendapat jam ideal.",
+      "Kalikan dengan persentase efisiensi (mis. 0,85 untuk 85%)."
+    ],
+    "steps_en": [
+      "Match capacity and current units (mAh with mA, or Ah with A).",
+      "Divide capacity by load current for ideal hours.",
+      "Multiply by the efficiency fraction (e.g. 0.85 for 85%)."
+    ],
+    "interpretation_id": "Hasil merupakan perkiraan konstan matematis; beban puncak, suhu, dan usia baterai tetap memengaruhi kondisi nyata.",
+    "interpretation_en": "Result is a constant-load mathematical estimate; peak surges, temperature, and battery age affect real operation.",
+    "example_id": {
+      "problem": "Baterai 2000 mAh menyuplai beban 200 mA dengan efisiensi 85%. Berapa estimasi durasinya?",
+      "solutionSteps": [
+        "Durasi ideal = 2000 / 200 = 10 jam.",
+        "t_est = 10 × 0,85 = 8,5 jam (8 jam 30 menit)."
+      ],
+      "answer": "8,5 jam"
+    },
+    "example_en": {
+      "problem": "A 2000 mAh battery supplies a 200 mA load at 85% usable efficiency. What is the estimated runtime?",
+      "solutionSteps": [
+        "Ideal runtime = 2000 / 200 = 10 h.",
+        "t_est = 10 × 0.85 = 8.5 h (8 h 30 m)."
+      ],
+      "answer": "8.5 hours"
+    },
+    "commonMistakes_id": [
+      "Membagi mAh dengan Ampere langsung tanpa menyamakan satuan ke mA atau Ah."
+    ],
+    "commonMistakes_en": [
+      "Dividing mAh directly by Amperes without aligning units."
+    ],
+    "relatedToolIds": ["calc_battery_runtime", "calc_energy"],
+    "relatedFormulaIds": ["form_electrical_energy"]
+  },
+  {
+    "id": "learn_dc_voltage_drop",
+    "formulaId": "form_dc_voltage_drop",
+    "toolId": "calc_voltage_drop",
+    "categoryId": "electrical",
+    "difficulty": "intermediate",
+    "title_id": "Jatuh Tegangan pada Kabel DC",
+    "title_en": "Voltage Drop on a DC Cable",
+    "concept_id": "Kabel penghantar memiliki resistansi kecil bergantung pada bahan, panjang loop bolak-balik (2 × L), dan luas penampangnya. Arus yang mengalir menimbulkan rugi tegangan.",
+    "concept_en": "Every cable has small resistance depending on material resistivity, round-trip length (2 × L), and cross-sectional area, producing a voltage drop when current flows.",
+    "whenToUse_id": "Digunakan untuk memahami pengaruh panjang kabel dan penampang kawat pada instalasi DC.",
+    "whenToUse_en": "Used to study the impact of cable run length and wire gauge in DC wiring.",
+    "formula": "V_drop = I × (2 × L × ρ / A)",
+    "variables": [
+      { "symbol": "I", "name_id": "Arus beban", "name_en": "Load current", "unit": "A" },
+      { "symbol": "L", "name_id": "Panjang satu arah", "name_en": "One-way length", "unit": "m" },
+      { "symbol": "ρ", "name_id": "Resistivitas bahan", "name_en": "Resistivity", "unit": "Ω·mm²/m" },
+      { "symbol": "A", "name_id": "Luas penampang", "name_en": "Cross-section area", "unit": "mm²" }
+    ],
+    "steps_id": [
+      "Hitung resistansi total 2 kawat: R_loop = (2 × L × ρ) / A.",
+      "Kalikan R_loop dengan arus beban I untuk mendapat jatuh tegangan V_drop.",
+      "Kurangkan V_drop dari tegangan sumber untuk melihat tegangan di beban."
+    ],
+    "steps_en": [
+      "Compute 2-wire loop resistance: R_loop = (2 × L × ρ) / A.",
+      "Multiply R_loop by load current I to find V_drop.",
+      "Subtract V_drop from supply voltage to get load voltage."
+    ],
+    "interpretation_id": "Memperbesar luas penampang (A) atau memperpendek kabel (L) akan menurunkan V_drop secara proporsional.",
+    "interpretation_en": "Increasing wire cross-section (A) or shortening the run (L) proportionally reduces V_drop.",
+    "example_id": {
+      "problem": "Kabel tembaga (ρ = 0,01724) sepanjang 10 m dengan luas 2,5 mm² membawa arus 5 A. Hitung V_drop.",
+      "solutionSteps": [
+        "R_loop = (2 × 10 × 0,01724) / 2,5 = 0,13792 Ω.",
+        "V_drop = 5 × 0,13792 = 0,6896 V."
+      ],
+      "answer": "V_drop ≈ 0,69 V"
+    },
+    "example_en": {
+      "problem": "A 10 m copper run (ρ = 0.01724) of 2.5 mm² carries 5 A. Calculate V_drop.",
+      "solutionSteps": [
+        "R_loop = (2 × 10 × 0.01724) / 2.5 = 0.13792 Ω.",
+        "V_drop = 5 × 0.13792 = 0.6896 V."
+      ],
+      "answer": "V_drop ≈ 0.69 V"
+    },
+    "commonMistakes_id": [
+      "Lupa mengalikan panjang kabel satu arah dengan 2 untuk jalur pergi dan pulang."
+    ],
+    "commonMistakes_en": [
+      "Forgetting the factor of 2 for both supply and return conductors."
+    ],
+    "relatedToolIds": ["calc_voltage_drop"],
+    "relatedFormulaIds": ["form_ohms_law", "form_dc_power"]
+  },
+  {
+    "id": "learn_ipv4_hosts",
+    "formulaId": "form_ipv4_hosts",
+    "toolId": "calc_ipv4_subnet",
+    "categoryId": "networking",
+    "difficulty": "intermediate",
+    "title_id": "Menghitung Jumlah Host pada Subnet IPv4",
+    "title_en": "Calculating Usable Hosts in an IPv4 Subnet",
+    "concept_id": "Alamat IPv4 memiliki 32 bit. Jika prefix memakai p bit untuk network, sisa (32 − p) bit menjadi bagian host yang menentukan total alamat pada subnet.",
+    "concept_en": "An IPv4 address has 32 bits. When p bits define the network prefix, the remaining (32 − p) bits determine the host space size.",
+    "whenToUse_id": "Gunakan saat merencanakan ukuran subnet jaringan agar muat untuk jumlah perangkat yang dibutuhkan.",
+    "whenToUse_en": "Use when sizing a network subnet to accommodate a required number of hosts.",
+    "formula": "Hosts = 2^(32 − prefix) − 2  (untuk /0 s.d. /30)",
+    "variables": [
+      { "symbol": "prefix", "name_id": "Panjang prefix CIDR", "name_en": "CIDR prefix length", "unit": "bits" },
+      { "symbol": "Hosts", "name_id": "Jumlah host terpakai", "name_en": "Usable hosts", "unit": "addresses" }
+    ],
+    "steps_id": [
+      "Hitung jumlah bit host: h = 32 − prefix.",
+      "Hitung total alamat: 2^h.",
+      "Kurangi 2 (untuk alamat network dan broadcast) pada prefix /0 sampai /30."
+    ],
+    "steps_en": [
+      "Find host bit count: h = 32 − prefix.",
+      "Compute total addresses: 2^h.",
+      "Subtract 2 (network and broadcast addresses) for /0 through /30."
+    ],
+    "interpretation_id": "Subnet /24 memberi 2^8 − 2 = 254 host. Prefix /31 khusus link point-to-point (2 host) dan /32 adalah 1 alamat host tunggal.",
+    "interpretation_en": "A /24 subnet yields 2^8 − 2 = 254 usable hosts. Special cases: /31 provides 2 point-to-point addresses (RFC 3021) and /32 represents 1 host.",
+    "example_id": {
+      "problem": "Berapa jumlah host terpakai pada jaringan dengan prefix /26?",
+      "solutionSteps": [
+        "Bit host = 32 − 26 = 6 bit.",
+        "Total alamat = 2^6 = 64.",
+        "Host terpakai = 64 − 2 = 62."
+      ],
+      "answer": "62 host terpakai"
+    },
+    "example_en": {
+      "problem": "How many usable hosts fit in a /26 network?",
+      "solutionSteps": [
+        "Host bits = 32 − 26 = 6 bits.",
+        "Total addresses = 2^6 = 64.",
+        "Usable hosts = 64 − 2 = 62."
+      ],
+      "answer": "62 usable hosts"
+    },
+    "commonMistakes_id": [
+      "Lupa mengurangi 2 alamat untuk network ID dan broadcast ID pada subnet umum."
+    ],
+    "commonMistakes_en": [
+      "Forgetting to subtract 2 for the network and broadcast addresses on standard subnets."
+    ],
+    "relatedToolIds": ["calc_ipv4_subnet", "calc_cidr_converter"],
+    "relatedFormulaIds": ["form_number_base_conversion"]
+  },
+  {
+    "id": "learn_celsius_fahrenheit",
+    "formulaId": "form_celsius_fahrenheit",
+    "toolId": "calc_unit_converter",
+    "categoryId": "laboratory",
+    "difficulty": "beginner",
+    "title_id": "Konversi Satuan Suhu (°C, °F, dan K)",
+    "title_en": "Temperature Scale Conversion (°C, °F, and K)",
+    "concept_id": "Konversi suhu berbeda dari konversi panjang atau massa karena titik nol masing-masing skala tidak sama (offset berbeda).",
+    "concept_en": "Temperature conversion differs from length or mass because each scale starts at a different zero point (offset).",
+    "whenToUse_id": "Gunakan saat mengubah data pembacaan termometer atau lembar spesifikasi antar skala °C, °F, dan Kelvin.",
+    "whenToUse_en": "Use when translating thermometer readings or datasheets across °C, °F, and Kelvin.",
+    "formula": "°F = (°C × 9/5) + 32  |  K = °C + 273.15",
+    "variables": [
+      { "symbol": "°C", "name_id": "Celcius", "name_en": "Celsius", "unit": "°C" },
+      { "symbol": "°F", "name_id": "Fahrenheit", "name_en": "Fahrenheit", "unit": "°F" },
+      { "symbol": "K", "name_id": "Kelvin", "name_en": "Kelvin", "unit": "K" }
+    ],
+    "steps_id": [
+      "Untuk °C ke °F: kalikan nilai °C dengan 1,8 (9/5), lalu tambahkan 32.",
+      "Untuk °C ke K: tambahkan 273,15.",
+      "Untuk °F ke °C: kurangi 32 terlebih dahulu, baru kalikan 5/9."
+    ],
+    "steps_en": [
+      "For °C to °F: multiply °C by 1.8 (9/5), then add 32.",
+      "For °C to K: add 273.15.",
+      "For °F to °C: subtract 32 first, then multiply by 5/9."
+    ],
+    "interpretation_id": "Suhu Kelvin tidak pernah bernilai negatif karena 0 K adalah nol mutlak. Perubahan 1 °C sama besar dengan perubahan 1 K.",
+    "interpretation_en": "Kelvin temperatures cannot be negative because 0 K is absolute zero. A change of 1 °C equals a change of 1 K.",
+    "example_id": {
+      "problem": "Ubah 25 °C ke dalam satuan °F dan Kelvin.",
+      "solutionSteps": [
+        "°F = (25 × 1,8) + 32 = 45 + 32 = 77 °F.",
+        "K = 25 + 273,15 = 298,15 K."
+      ],
+      "answer": "77 °F dan 298,15 K"
+    },
+    "example_en": {
+      "problem": "Convert 25 °C into °F and Kelvin.",
+      "solutionSteps": [
+        "°F = (25 × 1.8) + 32 = 45 + 32 = 77 °F.",
+        "K = 25 + 273.15 = 298.15 K."
+      ],
+      "answer": "77 °F and 298.15 K"
+    },
+    "commonMistakes_id": [
+      "Mengubah selisih suhu dengan ikut menambahkan +32 (padahal selisih suhu hanya dikali faktor 9/5)."
+    ],
+    "commonMistakes_en": [
+      "Adding +32 when converting a temperature difference rather than an absolute temperature."
+    ],
+    "relatedToolIds": ["calc_unit_converter"],
+    "relatedFormulaIds": ["form_si_prefix_scaling"]
+  },
+  {
+    "id": "learn_si_prefix_scaling",
+    "formulaId": "form_si_prefix_scaling",
+    "toolId": "calc_si_prefix",
+    "categoryId": "mathematics",
+    "difficulty": "beginner",
+    "title_id": "Mengubah Prefiks Satuan SI",
+    "title_en": "Scaling SI Unit Prefixes",
+    "concept_id": "Prefiks SI menyederhanakan penulisan angka sangat besar atau sangat kecil dengan mengalikan satuan dasar dengan pangkat 10 tertentu.",
+    "concept_en": "SI prefixes simplify very large or very small numbers by scaling a base unit by powers of 10.",
+    "whenToUse_id": "Gunakan sebelum melakukan perhitungan rumus teknik agar semua besaran memiliki satuan yang konsisten.",
+    "whenToUse_en": "Use prior to formula substitution so every quantity matches consistent base or target units.",
+    "formula": "Value_target = Value_source × 10^(exp_source − exp_target)",
+    "variables": [
+      { "symbol": "Value", "name_id": "Angka pengukuran", "name_en": "Numeric value", "unit": "-" },
+      { "symbol": "exp", "name_id": "Pangkat 10 prefiks", "name_en": "Prefix exponent", "unit": "-" }
+    ],
+    "steps_id": [
+      "Tentukan pangkat 10 prefiks asal (mis. milli = -3, kilo = +3).",
+      "Tentukan pangkat 10 prefiks tujuan (mis. satuan dasar = 0).",
+      "Kalikan nilai dengan 10^(pangkat_asal − pangkat_tujuan)."
+    ],
+    "steps_en": [
+      "Note the power of 10 of the source prefix (e.g. milli = -3, kilo = +3).",
+      "Note the power of 10 of the target prefix (e.g. base unit = 0).",
+      "Multiply the value by 10^(source_exp − target_exp)."
+    ],
+    "interpretation_id": "Mengubah ke prefiks lebih kecil menghasilkan angka lebih besar, sedangkan mengubah ke prefiks lebih besar menghasilkan angka lebih kecil.",
+    "interpretation_en": "Converting to a smaller prefix yields a larger number; converting to a larger prefix yields a smaller number.",
+    "example_id": {
+      "problem": "Ubah 4,7 kΩ ke dalam Ohm (Ω) dan mili-ohm (mΩ).",
+      "solutionSteps": [
+        "kilo (10³) ke dasar (10⁰): 4,7 × 10^(3−0) = 4.700 Ω.",
+        "kilo (10³) ke milli (10⁻³): 4,7 × 10^(3−(-3)) = 4.700.000 mΩ."
+      ],
+      "answer": "4.700 Ω"
+    },
+    "example_en": {
+      "problem": "Convert 4.7 kΩ to Ohms (Ω) and milliohms (mΩ).",
+      "solutionSteps": [
+        "kilo (10³) to base (10⁰): 4.7 × 10^(3−0) = 4,700 Ω.",
+        "kilo (10³) to milli (10⁻³): 4.7 × 10^(3−(-3)) = 4,700,000 mΩ."
+      ],
+      "answer": "4,700 Ω"
+    },
+    "commonMistakes_id": [
+      "Tertukar arah penggeseran koma desimal antara milli (10⁻³) dan mega (10⁶)."
+    ],
+    "commonMistakes_en": [
+      "Shifting the decimal point in the wrong direction when moving between small and large prefixes."
+    ],
+    "relatedToolIds": ["calc_si_prefix", "calc_unit_converter"],
+    "relatedFormulaIds": ["form_celsius_fahrenheit"]
+  },
+  {
+    "id": "learn_percent_change",
+    "formulaId": "form_percent_change",
+    "toolId": "calc_percentage",
+    "categoryId": "mathematics",
+    "difficulty": "beginner",
+    "title_id": "Menghitung Persentase Perubahan",
+    "title_en": "Calculating Percentage Change",
+    "concept_id": "Persentase perubahan menunjukkan seberapa besar kenaikan atau penurunan nilai baru dibandingkan nilai awal.",
+    "concept_en": "Percentage change shows how much an updated value increased or decreased relative to the original baseline.",
+    "whenToUse_id": "Gunakan untuk membandingkan selisih dua hasil ukur terhadap acuan awal.",
+    "whenToUse_en": "Use when comparing the difference between two measurements relative to a starting baseline.",
+    "formula": "%Δ = ((New − Old) / |Old|) × 100%",
+    "variables": [
+      { "symbol": "Old", "name_id": "Nilai awal", "name_en": "Baseline value", "unit": "-" },
+      { "symbol": "New", "name_id": "Nilai baru", "name_en": "Updated value", "unit": "-" }
+    ],
+    "steps_id": [
+      "Kurangkan nilai baru dengan nilai awal (New − Old).",
+      "Bagi selisih tersebut dengan nilai mutlak nilai awal (|Old|).",
+      "Kalikan dengan 100%."
+    ],
+    "steps_en": [
+      "Subtract the old value from the new value (New − Old).",
+      "Divide the difference by the absolute baseline value (|Old|).",
+      "Multiply by 100%."
+    ],
+    "interpretation_id": "Tanda positif berarti kenaikan, sedangkan tanda negatif berarti penurunan relatif terhadap nilai awal.",
+    "interpretation_en": "A positive result indicates an increase; a negative result indicates a decrease relative to the baseline.",
+    "example_id": {
+      "problem": "Tegangan terukur berubah dari 12,0 V menjadi 11,4 V. Berapa persentase perubahannya?",
+      "solutionSteps": [
+        "Selisih = 11,4 − 12,0 = −0,6 V.",
+        "%Δ = (−0,6 / 12,0) × 100% = −5%."
+      ],
+      "answer": "−5% (turun 5%)"
+    },
+    "example_en": {
+      "problem": "A measured voltage changes from 12.0 V to 11.4 V. What is the percentage change?",
+      "solutionSteps": [
+        "Difference = 11.4 − 12.0 = −0.6 V.",
+        "%Δ = (−0.6 / 12.0) × 100% = −5%."
+      ],
+      "answer": "−5% (5% decrease)"
+    },
+    "commonMistakes_id": [
+      "Membagi selisih dengan nilai baru (New), bukan nilai awal (Old)."
+    ],
+    "commonMistakes_en": [
+      "Dividing the difference by the new value instead of the original baseline."
+    ],
+    "relatedToolIds": ["calc_percentage"],
+    "relatedFormulaIds": ["form_trigonometry_right_triangle"]
+  },
+  {
+    "id": "learn_trigonometry_right_triangle",
+    "formulaId": "form_trigonometry_right_triangle",
+    "toolId": "calc_scientific",
+    "categoryId": "mathematics",
+    "difficulty": "beginner",
+    "title_id": "Trigonometri Dasar pada Kalkulator Ilmiah",
+    "title_en": "Basic Right-Triangle Trigonometry",
+    "concept_id": "Fungsi sinus, kosinus, dan tangen menghubungkan besar sudut pada segitiga siku-siku dengan perbandingan panjang kedua sisinya.",
+    "concept_en": "Sine, cosine, and tangent link an angle in a right triangle to ratios of its side lengths.",
+    "whenToUse_id": "Digunakan dalam perhitungan sudut kemiringan, jarak proyeksi, atau soal teknik dasar.",
+    "whenToUse_en": "Used for slope angles, component projections, and basic engineering geometry problems.",
+    "formula": "sin(θ) = a / c  |  cos(θ) = b / c  |  tan(θ) = a / b",
+    "variables": [
+      { "symbol": "θ", "name_id": "Sudut", "name_en": "Angle", "unit": "deg / rad" },
+      { "symbol": "a", "name_id": "Sisi depan sudut", "name_en": "Opposite side", "unit": "-" },
+      { "symbol": "b", "name_id": "Sisi samping sudut", "name_en": "Adjacent side", "unit": "-" },
+      { "symbol": "c", "name_id": "Sisi miring", "name_en": "Hypotenuse", "unit": "-" }
+    ],
+    "steps_id": [
+      "Pastikan mode sudut kalkulator (Derajat / Radian) sesuai dengan soal.",
+      "Tentukan sisi depan, samping, dan miring relatif terhadap sudut θ.",
+      "Hitung perbandingan menggunakan sin, cos, atau tan."
+    ],
+    "steps_en": [
+      "Verify whether your angle is in Degrees or Radians.",
+      "Identify opposite, adjacent, and hypotenuse sides relative to angle θ.",
+      "Apply sin, cos, or tan to compute the unknown length or ratio."
+    ],
+    "interpretation_id": "Nilai sin dan cos untuk sudut lancip selalu berada di antara 0 dan 1 karena sisi siku-siku tidak pernah lebih panjang dari hipotenusa.",
+    "interpretation_en": "For acute angles, sin and cos are always between 0 and 1 because legs are shorter than the hypotenuse.",
+    "example_id": {
+      "problem": "Sebuah tangga miring memiliki panjang c = 4 m dengan sudut θ = 30° terhadap lantai. Berapa tinggi ujung atasnya (a)?",
+      "solutionSteps": [
+        "Gunakan sin(30°) = a / 4.",
+        "a = 4 × sin(30°) = 4 × 0,5 = 2 m."
+      ],
+      "answer": "a = 2 m"
+    },
+    "example_en": {
+      "problem": "A 4 m brace leans at θ = 30° from the horizontal floor. How high is its top edge (a)?",
+      "solutionSteps": [
+        "Use sin(30°) = a / 4.",
+        "a = 4 × sin(30°) = 4 × 0.5 = 2 m."
+      ],
+      "answer": "a = 2 m"
+    },
+    "commonMistakes_id": [
+      "Memasukkan nilai sudut dalam derajat saat kalkulator diset ke mode radian (atau sebaliknya)."
+    ],
+    "commonMistakes_en": [
+      "Evaluating degrees in radian mode or vice versa."
+    ],
+    "relatedToolIds": ["calc_scientific"],
+    "relatedFormulaIds": ["form_percent_change"]
+  },
+  {
+    "id": "learn_number_base_conversion",
+    "formulaId": "form_number_base_conversion",
+    "toolId": "calc_base_converter",
+    "categoryId": "mathematics",
+    "difficulty": "beginner",
+    "title_id": "Sistem Bilangan Biner, Oktal, Desimal & Heksadesimal",
+    "title_en": "Binary, Octal, Decimal & Hexadecimal Bases",
+    "concept_id": "Sistem bilangan posisional merepresentasikan angka yang sama menggunakan bobot basis berbeda (2, 8, 10, atau 16).",
+    "concept_en": "Positional number systems represent the same numerical quantity using different base weights (2, 8, 10, or 16).",
+    "whenToUse_id": "Digunakan pada pembelajaran jaringan komputer, elektronika digital, dan mikrokontroler.",
+    "whenToUse_en": "Used in computer networking, digital logic, and microcontroller coursework.",
+    "formula": "N = Σ (d_i × b^i)",
+    "variables": [
+      { "symbol": "b", "name_id": "Basis (2, 8, 10, 16)", "name_en": "Base (2, 8, 10, 16)", "unit": "-" },
+      { "symbol": "d_i", "name_id": "Digit pada indeks i", "name_en": "Digit at index i", "unit": "-" }
+    ],
+    "steps_id": [
+      "Tuliskan posisi indeks digit dari kanan ke kiri mulai dari i = 0.",
+      "Kalikan tiap digit dengan b^i.",
+      "Jumlahkan seluruh hasil perkalian untuk memperoleh nilai desimal."
+    ],
+    "steps_en": [
+      "Index digits from right to left starting at i = 0.",
+      "Multiply each digit by b^i.",
+      "Sum all terms to find the decimal value."
+    ],
+    "interpretation_id": "Setiap 4 bit biner tepat mewakili 1 digit heksadesimal (0–F), sehingga heksadesimal banyak dipakai sebagai penyingkat biner.",
+    "interpretation_en": "Every 4 binary bits map cleanly to 1 hexadecimal digit (0–F), making hex a compact shorthand for binary.",
+    "example_id": {
+      "problem": "Ubah bilangan biner 1101₂ menjadi desimal.",
+      "solutionSteps": [
+        "1×2³ + 1×2² + 0×2¹ + 1×2⁰ = 8 + 4 + 0 + 1 = 13."
+      ],
+      "answer": "13 (desimal) / D (heksadesimal)"
+    },
+    "example_en": {
+      "problem": "Convert binary 1101₂ to decimal.",
+      "solutionSteps": [
+        "1×2³ + 1×2² + 0×2¹ + 1×2⁰ = 8 + 4 + 0 + 1 = 13."
+      ],
+      "answer": "13 (decimal) / D (hexadecimal)"
+    },
+    "commonMistakes_id": [
+      "Memulai pangkat indeks dari 1 alih-alih 0 pada digit paling kanan."
+    ],
+    "commonMistakes_en": [
+      "Starting the exponent index at 1 instead of 0 on the rightmost digit."
+    ],
+    "relatedToolIds": ["calc_base_converter", "calc_binary_net_helper"],
+    "relatedFormulaIds": ["form_ipv4_hosts"]
+  },
+  {
+    "id": "learn_welding_electrode_time",
+    "formulaId": "form_welding_electrode_time",
+    "toolId": "calc_welding_electrode_time",
+    "categoryId": "welding",
+    "difficulty": "beginner",
+    "title_id": "Estimasi Elektroda, Sisa Pakai & Waktu Aktif Las",
+    "title_en": "Electrode Quantity, Leftover & Active Welding Time",
+    "concept_id": "Estimator ini membagi total panjang jalur las di seluruh layer dengan panjang jalur yang dihasilkan satu batang elektroda, lalu membulatkan jumlah elektroda fisik ke atas (ceiling). Sisa pakai dihitung hanya dari bagian elektroda yang dapat dipakai (setelah dikurangi stub end).",
+    "concept_en": "This estimator divides total weld path length across all layers by the weld path per electrode, rounding physical electrode count up (ceiling). Leftover length considers only usable electrode length (after subtracting the stub end).",
+    "whenToUse_id": "Gunakan saat berlatih merencanakan kebutuhan jumlah batang elektroda dan estimasi durasi arc-on berdasarkan rasio input pengguna.",
+    "whenToUse_en": "Use when practicing how to calculate electrode counts and theoretical active arc-on time from measured or given ratios.",
+    "formula": "usable = L_init − L_stub\nL_total = L_full × layers\nN_theo = L_total / L_per_elec\nN_phys = ceil(N_theo)\nleftover = (N_phys − N_theo) × usable\nt_active = N_theo × t_per_elec",
+    "variables": [
+      { "symbol": "L_init", "name_id": "Panjang awal elektroda", "name_en": "Initial electrode length", "unit": "mm" },
+      { "symbol": "L_stub", "name_id": "Panjang stub end", "name_en": "Stub end length", "unit": "mm" },
+      { "symbol": "L_full", "name_id": "Panjang jalur las penuh", "name_en": "Full weld length", "unit": "mm" },
+      { "symbol": "layers", "name_id": "Jumlah layer", "name_en": "Number of layers", "unit": "layer" },
+      { "symbol": "L_per_elec", "name_id": "Panjang las per elektroda", "name_en": "Weld path per electrode", "unit": "mm" },
+      { "symbol": "t_per_elec", "name_id": "Waktu habis per elektroda", "name_en": "Time per electrode", "unit": "s" }
+    ],
+    "steps_id": [
+      "Kurangi panjang awal elektroda dengan stub end untuk memperoleh panjang pakai (usable).",
+      "Kalikan panjang jalur penuh dengan jumlah layer untuk mendapat total panjang jalur las.",
+      "Bagi total panjang jalur dengan panjang jalur per elektroda (N_theo, tanpa membulatkan lebih dulu).",
+      "Bulatkan N_theo ke atas (ceiling) untuk memperoleh jumlah elektroda fisik yang harus disiapkan.",
+      "Hitung estimasi sisa = (N_phys − N_theo) × usable, dan waktu aktif = N_theo × waktu per elektroda."
+    ],
+    "steps_en": [
+      "Subtract stub end from initial electrode length to get usable length.",
+      "Multiply full weld length by number of layers for total weld path length.",
+      "Divide total path length by path per electrode (N_theo, keeping full precision).",
+      "Apply ceiling to N_theo to determine physical electrodes to provide.",
+      "Compute leftover = (N_phys − N_theo) × usable, and active time = N_theo × time per electrode."
+    ],
+    "interpretation_id": "Perhitungan hanya mencerminkan rasio matematis input pengguna; waktu jeda, persiapan, penggantian elektroda, dan kelayakan parameter tidak dinilai.",
+    "interpretation_en": "Results reflect purely mathematical input ratios; pauses, preparation, electrode changes, and welding parameter suitability are not evaluated.",
+    "example_id": {
+      "problem": "Contoh akademik: Elektroda 350 mm (stub 50 mm) menempuh 120 mm/batang dalam 60 s untuk panjang las 1000 mm × 1 layer.",
+      "solutionSteps": [
+        "usable = 350 − 50 = 300 mm.",
+        "L_total = 1000 × 1 = 1000 mm.",
+        "N_theo = 1000 / 120 = 8,3333... batang → N_phys = ceil(8,3333...) = 9 batang.",
+        "Sisa = (9 − 8,3333...) × 300 = 200,00 mm (di luar stub end).",
+        "Waktu aktif = 8,3333... × 60 = 500 s (8 menit 20 detik)."
+      ],
+      "answer": "9 elektroda, sisa pakai 200,00 mm, waktu aktif 8 menit 20 detik"
+    },
+    "example_en": {
+      "problem": "Academic example: 350 mm electrode (50 mm stub) yields 120 mm/rod in 60 s over a 1000 mm × 1 layer weld.",
+      "solutionSteps": [
+        "usable = 350 − 50 = 300 mm.",
+        "L_total = 1000 × 1 = 1000 mm.",
+        "N_theo = 1000 / 120 = 8.3333... → N_phys = ceil(8.3333...) = 9 electrodes.",
+        "Leftover = (9 − 8.3333...) × 300 = 200.00 mm (excluding stub end).",
+        "Active time = 8.3333... × 60 = 500 s (8 min 20 s)."
+      ],
+      "answer": "9 electrodes, 200.00 mm leftover, 8 min 20 s active time"
+    },
+    "commonMistakes_id": [
+      "Membulatkan N_theo menjadi 2 desimal sebelum dikurangi dari N_phys, yang mengubah hasil sisa elektroda.",
+      "Menjumlahkan stub end ke dalam sisa pakai elektroda."
+    ],
+    "commonMistakes_en": [
+      "Rounding N_theo to 2 decimals before subtracting from N_phys, which skews the leftover calculation.",
+      "Adding stub end back into the usable leftover length."
+    ],
+    "relatedToolIds": ["calc_welding_electrode_time", "calc_welding_travel_speed"],
+    "relatedFormulaIds": ["form_welding_travel_speed"]
+  },
+  {
+    "id": "learn_welding_travel_speed",
+    "formulaId": "form_welding_travel_speed",
+    "toolId": "calc_welding_travel_speed",
+    "categoryId": "welding",
+    "difficulty": "beginner",
+    "title_id": "Menghitung Kecepatan Gerak Las (Travel Speed)",
+    "title_en": "Calculating Welding Travel Speed",
+    "concept_id": "Travel speed adalah perbandingan antara panjang jalur las yang ditempuh dengan waktu aktif busur menyala (arc-on).",
+    "concept_en": "Travel speed is the ratio between weld path length traveled and active arc-on duration.",
+    "whenToUse_id": "Gunakan untuk mengonversi hasil pengukuran panjang & durasi arc-on menjadi kecepatan mm/s dan mm/min, atau memperkirakan waktu arc-on dari total jalur dan kecepatan.",
+    "whenToUse_en": "Use to convert measured weld length & arc-on time into mm/s and mm/min, or estimate active arc-on time from total path and speed.",
+    "formula": "v(mm/s) = L / t  |  v(mm/min) = v(mm/s) × 60\nt_active(s) = (L_total / v(mm/min)) × 60",
+    "variables": [
+      { "symbol": "L", "name_id": "Panjang jalur las", "name_en": "Weld path length", "unit": "mm" },
+      { "symbol": "t", "name_id": "Durasi arc-on aktif", "name_en": "Active arc-on duration", "unit": "s" },
+      { "symbol": "v", "name_id": "Kecepatan gerak", "name_en": "Travel speed", "unit": "mm/s | mm/min" }
+    ],
+    "steps_id": [
+      "Mode A: Bagi panjang terukur (mm) dengan durasi arc-on (detik) untuk memperoleh mm/s, lalu kali 60 untuk mm/min.",
+      "Mode B: Bagi panjang total seluruh layer (mm) dengan kecepatan (mm/min), lalu kali 60 untuk memperoleh estimasi detik aktif."
+    ],
+    "steps_en": [
+      "Mode A: Divide measured length (mm) by active arc-on duration (s) for mm/s, then multiply by 60 for mm/min.",
+      "Mode B: Divide total length across all layers (mm) by speed (mm/min), then multiply by 60 for active seconds."
+    ],
+    "interpretation_id": "Durasi aktif tidak memasukkan waktu jeda, restart, persiapan, atau penggantian elektroda. Kalkulator tidak menilai kecocokan kecepatan terhadap material atau posisi.",
+    "interpretation_en": "Active duration excludes pauses, restarts, preparation, and electrode changes. The calculator does not judge whether a speed suits any material or position.",
+    "example_id": {
+      "problem": "Contoh akademik: Jalur sepanjang 150 mm ditempuh selama 50 detik arc-on aktif. Berapakah kecepatannya?",
+      "solutionSteps": [
+        "v(mm/s) = 150 / 50 = 3,00 mm/s.",
+        "v(mm/min) = 3,00 × 60 = 180,00 mm/min."
+      ],
+      "answer": "3,00 mm/s (180,00 mm/min)"
+    },
+    "example_en": {
+      "problem": "Academic example: A 150 mm weld bead takes 50 seconds of active arc-on time. What is the travel speed?",
+      "solutionSteps": [
+        "v(mm/s) = 150 / 50 = 3.00 mm/s.",
+        "v(mm/min) = 3.00 × 60 = 180.00 mm/min."
+      ],
+      "answer": "3.00 mm/s (180.00 mm/min)"
+    },
+    "commonMistakes_id": [
+      "Memasukkan waktu istirahat atau penggantian elektroda ke dalam durasi arc-on.",
+      "Lupa menjumlahkan panjang seluruh layer sebelum menggunakan Mode B."
+    ],
+    "commonMistakes_en": [
+      "Including rest pauses or electrode-change time inside arc-on duration.",
+      "Forgetting to sum all layer lengths before using Mode B."
+    ],
+    "relatedToolIds": ["calc_welding_travel_speed", "calc_welding_electrode_time"],
+    "relatedFormulaIds": ["form_welding_electrode_time"]
+  }
+]

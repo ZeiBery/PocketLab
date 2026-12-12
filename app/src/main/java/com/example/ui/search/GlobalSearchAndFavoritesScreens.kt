@@ -60,6 +60,8 @@ sealed class SearchResultItem(
         SearchResultItem(id, badge, title, subtitle)
     class NetworkPortResult(id: String, badge: String, title: String, subtitle: String) :
         SearchResultItem(id, badge, title, subtitle)
+    class LearningResult(id: String, badge: String, title: String, subtitle: String) :
+        SearchResultItem(id, badge, title, subtitle)
 }
 
 @Composable
@@ -69,6 +71,7 @@ fun GlobalSearchScreen(
     onOpenFormula: (String) -> Unit,
     onOpenComponent: (String) -> Unit,
     onOpenModule: (String) -> Unit,
+    onOpenLearning: (String) -> Unit = {},
     onNavigateBack: () -> Unit
 ) {
     val locale = LocalAppLocale.current
@@ -97,18 +100,26 @@ fun GlobalSearchScreen(
             }
 
             referenceContent?.formulas?.filter {
+                val field = it.engineeringField()
                 it.title_id.lowercase().contains(q) ||
                     it.title_en.lowercase().contains(q) ||
                     it.expression.lowercase().contains(q) ||
                     it.domain_id.lowercase().contains(q) ||
-                    it.domain_en.lowercase().contains(q)
+                    it.domain_en.lowercase().contains(q) ||
+                    field.labelId.lowercase().contains(q) ||
+                    field.labelEn.lowercase().contains(q) ||
+                    it.explanation_id.lowercase().contains(q) ||
+                    it.explanation_en.lowercase().contains(q) ||
+                    it.keywords_id.any { kw -> kw.lowercase().contains(q) } ||
+                    it.keywords_en.any { kw -> kw.lowercase().contains(q) } ||
+                    it.variables.any { v -> v.symbol.lowercase().contains(q) }
             }?.forEach {
                 add(
                     SearchResultItem.FormulaResult(
                         it.id,
                         tr(locale, "Rumus", "Formula"),
                         it.title(locale),
-                        "${it.domain(locale)} — ${it.expression}"
+                        "${it.engineeringField().label(locale)} — ${it.expression}"
                     )
                 )
             }
@@ -145,6 +156,25 @@ fun GlobalSearchScreen(
                         tr(locale, "Modul", "Module"),
                         it.title(locale),
                         "${it.domain(locale)} — ${it.summary(locale)}"
+                    )
+                )
+            }
+
+            referenceContent?.learningContents?.filter {
+                it.title_id.lowercase().contains(q) ||
+                    it.title_en.lowercase().contains(q) ||
+                    it.concept_id.lowercase().contains(q) ||
+                    it.concept_en.lowercase().contains(q) ||
+                    it.formula.lowercase().contains(q) ||
+                    it.engineeringField().labelId.lowercase().contains(q) ||
+                    it.engineeringField().labelEn.lowercase().contains(q)
+            }?.forEach {
+                add(
+                    SearchResultItem.LearningResult(
+                        it.id,
+                        tr(locale, "Mode Belajar", "Learning Guide"),
+                        it.title(locale),
+                        "${it.engineeringField().label(locale)} (${it.difficultyLevel().label(locale)}) — ${it.formula}"
                     )
                 )
             }
@@ -233,6 +263,7 @@ fun GlobalSearchScreen(
                                             is SearchResultItem.ComponentResult -> onOpenComponent(item.id)
                                             is SearchResultItem.ModuleResult -> onOpenModule(item.id)
                                             is SearchResultItem.NetworkPortResult -> onOpenTool(ToolCatalog.COMMON_PORTS)
+                                            is SearchResultItem.LearningResult -> onOpenLearning(item.id)
                                         }
                                     },
                                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),

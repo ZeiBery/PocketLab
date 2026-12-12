@@ -23,6 +23,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.Assignment
 import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.Construction
 import androidx.compose.material.icons.filled.ElectricBolt
@@ -30,6 +31,7 @@ import androidx.compose.material.icons.filled.Functions
 import androidx.compose.material.icons.filled.Hub
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Star
@@ -74,13 +76,16 @@ import com.example.ui.ResolvedFavorite
 fun DashboardScreen(
     favorites: List<ResolvedFavorite>,
     historyCount: Int,
+    measurementLogsCount: Int = 0,
     onOpenSearch: () -> Unit,
     onOpenSettings: () -> Unit,
     onOpenFavorites: () -> Unit,
     onOpenCategory: (ToolCategory) -> Unit,
     onOpenTool: (String) -> Unit,
     onOpenFavoriteItem: (ResolvedFavorite) -> Unit,
-    onOpenLibrary: () -> Unit
+    onOpenLibrary: () -> Unit,
+    onOpenLearnHub: () -> Unit = {},
+    onOpenMeasurementLogs: () -> Unit = {}
 ) {
     val locale = LocalAppLocale.current
 
@@ -271,6 +276,95 @@ fun DashboardScreen(
                                         Text(tr(locale, "Pustaka Belajar", "Study Library"))
                                     }
                                 }
+                            }
+                        }
+                    }
+                }
+
+                // Learning & Measurement Quick Workspace (PocketLab 1.1)
+                item {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Card(
+                            modifier = Modifier
+                                .weight(1f)
+                                .clickable(onClick = onOpenLearnHub)
+                                .testTag("dashboard_learn_hub_card"),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(14.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.School,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.primary
+                                )
+                                Text(
+                                    text = tr(locale, "Mode Belajar", "Learning Mode"),
+                                    style = MaterialTheme.typography.titleMedium
+                                )
+                                Text(
+                                    text = tr(
+                                        locale,
+                                        "Konsep, langkah hitung & contoh soal",
+                                        "Concepts, steps & worked examples"
+                                    ),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
+
+                        Card(
+                            modifier = Modifier
+                                .weight(1f)
+                                .clickable(onClick = onOpenMeasurementLogs)
+                                .testTag("dashboard_measurement_logs_card"),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(14.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Filled.Assignment,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.secondary
+                                    )
+                                    Text(
+                                        text = "$measurementLogsCount",
+                                        style = MaterialTheme.typography.labelLarge,
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                }
+                                Text(
+                                    text = tr(locale, "Log Pengukuran", "Measurement Log"),
+                                    style = MaterialTheme.typography.titleMedium
+                                )
+                                Text(
+                                    text = tr(
+                                        locale,
+                                        "Catat data praktik & statistik",
+                                        "Record lab rows & statistics"
+                                    ),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis
+                                )
                             }
                         }
                     }
